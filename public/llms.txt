@@ -1,0 +1,18 @@
+# Conservatorio de Música de Carabobo (Consermuca)
+
+> Sitio web institucional del Conservatorio de Música de Carabobo: formación musical académica, vida artística y comunidad en Carabobo, Venezuela.
+
+## Secciones principales
+
+- [Inicio](/): propuesta de valor, accesos rápidos a admisión, conciertos y pensum, y destacados editoriales.
+- [El Conservatorio](/conservatorio): misión, visión, valores, reseña histórica, organigrama y normativa.
+- [Vida Musical](/vida-musical): agrupaciones estables y agenda de conciertos.
+- [Nuestra Gente](/nuestra-gente): claustro docente y personal administrativo.
+- [Formación](/formacion): pensum académico, Consermuca 360 y proceso de admisión.
+- [Notas del Conservatorio](/notas): noticias, talento, blog cultural, eventos y logros.
+
+## Contenido editorial en Markdown
+
+Cada entrada de Notas del Conservatorio tiene una versión en Markdown limpio y semántico, pensada para indexación por buscadores con IA:
+
+- Patrón: `/notas/<slug>.md` (por ejemplo, la versión `.md` de cualquier entrada enlazada desde [/notas](/notas)).

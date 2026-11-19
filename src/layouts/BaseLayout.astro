@@ -1,6 +1,41 @@
 ---
 import "../styles/global.css";
-const { title = "Conservatorio de Música de Carabobo", description = "Formación musical, excelencia académica y sensibilidad artística." } = Astro.props;
+import { getImage } from "astro:assets";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import logoClaro from "../assets/brand/logo-claro.png";
+import logoOscuro from "../assets/brand/logo-oscuro.png";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: "website" | "article";
+  ogImage?: string;
+}
+
+const {
+  title = "Conservatorio de Música de Carabobo",
+  description = "Formación musical, excelencia académica y sensibilidad artística en Carabobo, Venezuela.",
+  ogType = "website",
+  ogImage,
+} = Astro.props;
+
+const siteName = "Conservatorio de Música de Carabobo";
+const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+
+const favicon = await getImage({ src: logoOscuro, width: 64, height: 64, format: "png" });
+const defaultOg = await getImage({ src: logoClaro, width: 1200, format: "png" });
+const ogImageUrl = ogImage ?? (Astro.site ? new URL(defaultOg.src, Astro.site).href : defaultOg.src);
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: siteName,
+  alternateName: "Consermuca",
+  url: Astro.site?.href,
+  logo: Astro.site ? new URL(defaultOg.src, Astro.site).href : undefined,
+};
 ---
 <!doctype html>
 <html lang="es">
@@ -9,12 +44,33 @@ const { title = "Conservatorio de Música de Carabobo", description = "Formació
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#040708" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={favicon.src} />
+
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="es_VE" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
   </head>
-  <body>
-    <slot />
+  <body class="flex min-h-screen flex-col">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-brand-yellow focus:px-4 focus:py-3 focus:text-sm focus:font-bold">Saltar al contenido</a>
+    <SiteHeader />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter />
   </body>
 </html>

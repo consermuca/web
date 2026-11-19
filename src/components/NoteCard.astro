@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ArrowUpRight } from "@lucide/astro";
+import { CATEGORIES, formatDate } from "../lib/labels";
+
+interface Props {
+  entry: CollectionEntry<"notas">;
+}
+
+const { entry } = Astro.props;
+const category = CATEGORIES[entry.data.category] ?? CATEGORIES.blog;
+---
+<article
+  class:list={[
+    "note-card group relative flex min-h-64 flex-col rounded-2xl border border-line border-t-4 bg-paper p-7 transition hover:-translate-y-1 hover:shadow-lift",
+    category.bar,
+  ]}
+  data-tags={entry.data.tags.join(" ")}
+  data-category={entry.data.category}
+>
+  <div class="flex items-center gap-2 text-xs font-bold text-muted">
+    <span class:list={["h-2 w-2 rounded-full", category.dot]} aria-hidden="true"></span>
+    {category.label}
+    <span aria-hidden="true">·</span>
+    <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+  </div>
+  <h3 class="display-title mt-4 text-3xl leading-tight">
+    <a href={`/notas/${entry.id}`} class="transition group-hover:text-brand-red">
+      {entry.data.title}
+      <span class="absolute inset-0" aria-hidden="true"></span>
+    </a>
+  </h3>
+  <p class="mt-3 line-clamp-3 text-sm leading-7 text-muted">{entry.data.description}</p>
+  <div class="mt-auto flex items-center justify-between pt-6">
+    <ul class="flex flex-wrap gap-2" aria-label="Etiquetas">
+      {entry.data.tags.slice(0, 3).map((tag) => (
+        <li class="rounded-full bg-surface px-3 py-1 text-[11px] font-bold text-muted">#{tag}</li>
+      ))}
+    </ul>
+    <ArrowUpRight size={18} class="shrink-0 text-muted transition group-hover:text-brand-red" aria-hidden="true" />
+  </div>
+</article>

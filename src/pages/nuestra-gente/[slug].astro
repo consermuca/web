@@ -1,0 +1,97 @@
+---
+import { getCollection, getEntries, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PlaceholderNote from "../../components/PlaceholderNote.astro";
+import { ROLES_PERSONA } from "../../lib/labels";
+import { ArrowUpRight, ArrowLeft, UserRound, Link2, Play } from "@lucide/astro";
+
+export const getStaticPaths = (async () => {
+  const personas = await getCollection("personas");
+  return personas.map((persona) => ({ params: { slug: persona.id }, props: { persona } }));
+}) satisfies GetStaticPaths;
+
+const { persona } = Astro.props;
+const { Content } = await render(persona);
+const catedras = await getEntries(persona.data.catedras);
+---
+<BaseLayout title={persona.data.nombre} description={persona.data.resumen}>
+  <article class="container-shell py-16 md:py-24">
+    <a href="/nuestra-gente" class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
+      <ArrowLeft size={16} aria-hidden="true" /> Volver a Nuestra Gente
+    </a>
+
+    <header class="mt-10 flex flex-col gap-8 sm:flex-row sm:items-center">
+      <span class="grid h-32 w-32 shrink-0 place-items-center rounded-full bg-surface text-muted" aria-hidden="true">
+        <UserRound size={56} stroke-width={1.2} />
+      </span>
+      <div>
+        <p class="eyebrow mb-3 text-brand-cyan">{ROLES_PERSONA[persona.data.rol]}</p>
+        <h1 class="display-title text-4xl sm:text-6xl">{persona.data.nombre}</h1>
+      </div>
+    </header>
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
+      <div>
+        <section>
+          <h2 class="eyebrow text-muted">Trayectoria</h2>
+          <p class="mt-4 text-base leading-8 text-ink/80">{persona.data.resumen}</p>
+        </section>
+        <section class="richtext mt-10">
+          <Content />
+        </section>
+        <div class="mt-10"><PlaceholderNote /></div>
+      </div>
+
+      <aside class="flex flex-col gap-8">
+        {catedras.length > 0 && (
+          <section class="rounded-2xl border border-line bg-paper p-7">
+            <h2 class="eyebrow text-muted">Cátedras que imparte</h2>
+            <ul class="mt-5 flex flex-col gap-3">
+              {catedras.map((catedra) => (
+                <li>
+                  <a href={`/formacion/catedras/${catedra.id}`} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
+                    {catedra.data.nombre}
+                    <ArrowUpRight size={15} class="text-muted transition group-hover:text-brand-red" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {persona.data.redes.length > 0 && (
+          <section class="rounded-2xl border border-line bg-paper p-7">
+            <h2 class="eyebrow flex items-center gap-2 text-muted"><Link2 size={16} aria-hidden="true" /> Redes profesionales</h2>
+            <ul class="mt-5 flex flex-col gap-3">
+              {persona.data.redes.map((red) => (
+                <li>
+                  <a href={red.url} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-red hover:text-white">
+                    {red.etiqueta}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {persona.data.videos.length > 0 && (
+          <section class="rounded-2xl border border-line bg-paper p-7">
+            <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> Videos de ejecución</h2>
+            <ul class="mt-5 flex flex-col gap-3">
+              {persona.data.videos.map((video) => (
+                <li>
+                  <a href={video.url} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-red hover:text-white">
+                    {video.titulo}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

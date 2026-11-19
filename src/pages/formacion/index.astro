@@ -1,0 +1,102 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import PlaceholderNote from "../../components/PlaceholderNote.astro";
+import { AREAS_CATEDRA } from "../../lib/labels";
+import { ArrowUpRight, BookOpen, Sparkles, GraduationCap, BadgeCheck } from "@lucide/astro";
+
+const catedras = (await getCollection("catedras")).sort((a, b) => a.data.orden - b.data.orden);
+---
+<BaseLayout
+  title="Formación"
+  description="Pensum académico, programa Consermuca 360 y proceso de admisión del Conservatorio de Música de Carabobo."
+>
+  <section class="bg-ink py-24 text-white md:py-32">
+    <div class="container-shell">
+      <p class="eyebrow mb-4 text-brand-yellow">Academia</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Una formación que inspira.</h1>
+      <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
+        Pensum académico, formación continua con Consermuca 360 y toda la información para ingresar al Conservatorio.
+      </p>
+    </div>
+  </section>
+
+  <section id="pensum" class="container-shell scroll-mt-24 py-24 md:py-32">
+    <SectionHeading
+      eyebrow="Pensum académico"
+      title="Materias y cátedras."
+      description="Cada cátedra presenta sus objetivos y los profesores que la imparten."
+    />
+    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {catedras.map((catedra) => (
+        <a href={`/formacion/catedras/${catedra.id}`} class="group flex min-h-56 flex-col rounded-2xl border border-line bg-paper p-7 transition hover:-translate-y-1 hover:shadow-lift">
+          <span class="mb-8 grid h-11 w-11 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan"><BookOpen size={20} aria-hidden="true" /></span>
+          <p class="eyebrow text-muted">{AREAS_CATEDRA[catedra.data.area]}</p>
+          <h3 class="display-title mt-2 text-3xl leading-tight transition group-hover:text-brand-red">{catedra.data.nombre}</h3>
+          <span class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold transition group-hover:text-brand-red">
+            Ver cátedra <ArrowUpRight size={15} aria-hidden="true" />
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="mt-8"><PlaceholderNote /></div>
+  </section>
+
+  <section class="bg-surface py-24 md:py-32">
+    <div class="container-shell grid gap-12 md:grid-cols-2">
+      <div>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-orange"><Sparkles size={16} aria-hidden="true" /> Extensión</p>
+        <h2 class="display-title text-5xl">Consermuca 360.</h2>
+        <p class="mt-6 text-base leading-8 text-muted">
+          Programa de extensión y formación continua: talleres, clases magistrales, charlas y cursos especiales abiertos a la comunidad.
+        </p>
+        <a href="/formacion/consermuca-360" class="group mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red">
+          Explorar Consermuca 360 <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+      <div>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-red"><GraduationCap size={16} aria-hidden="true" /> Ingreso</p>
+        <h2 class="display-title text-5xl">Admisión.</h2>
+        <p class="mt-6 text-base leading-8 text-muted">
+          Guía paso a paso del proceso de ingreso y audiciones, con requisitos por nivel e instrumento y recomendaciones de preparación.
+        </p>
+        <a href="/formacion/admision" class="group mt-8 inline-flex items-center gap-3 rounded-full border border-ink/20 px-6 py-4 text-sm font-extrabold transition hover:bg-paper">
+          Ver proceso de admisión <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-shell py-24 md:py-32">
+    <SectionHeading
+      eyebrow="Respaldo y certificación"
+      title="Estudios con validez oficial."
+      description="Información sobre acreditación, validez legal y convenios educativos."
+    />
+    <div class="mt-14 grid gap-4 md:grid-cols-3">
+      <article class="rounded-2xl border border-line bg-paper p-8">
+        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-green/10 text-brand-green"><BadgeCheck size={22} aria-hidden="true" /></span>
+        <h3 class="display-title mt-8 text-3xl">Acreditación</h3>
+        <p class="mt-4 text-sm leading-7 text-muted">
+          Información pendiente: detalle de la acreditación ante el MPPE, la validez legal de los estudios y las opciones de apostilla.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-line bg-paper p-8">
+        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan"><BadgeCheck size={22} aria-hidden="true" /></span>
+        <h3 class="display-title mt-8 text-3xl">Convenios</h3>
+        <p class="mt-4 text-sm leading-7 text-muted">
+          Información pendiente: convenios educativos vigentes, su alcance y requisitos, previa validación institucional.
+        </p>
+      </article>
+      <article class="rounded-2xl border border-line bg-paper p-8">
+        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-yellow/30 text-ink"><BadgeCheck size={22} aria-hidden="true" /></span>
+        <h3 class="display-title mt-8 text-3xl">Certificados</h3>
+        <p class="mt-4 text-sm leading-7 text-muted">
+          Información pendiente: tipos de certificación que otorga el Conservatorio y el procedimiento para solicitarlos.
+        </p>
+      </article>
+    </div>
+    <div class="mt-8"><PlaceholderNote /></div>
+  </section>
+</BaseLayout>

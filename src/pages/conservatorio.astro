@@ -1,0 +1,96 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import PlaceholderNote from "../components/PlaceholderNote.astro";
+import { Landmark, Clock, Network, FileText, ArrowUpRight } from "@lucide/astro";
+---
+<BaseLayout
+  title="El Conservatorio"
+  description="Identidad institucional, reseña histórica, estructura y marco normativo del Conservatorio de Música de Carabobo."
+>
+  <section class="bg-ink py-24 text-white md:py-32">
+    <div class="container-shell">
+      <p class="eyebrow mb-4 text-brand-yellow">Institución</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Una institución al servicio de la música.</h1>
+      <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
+        Respaldo institucional, trayectoria y marco normativo del Conservatorio de Música de Carabobo.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-shell py-24 md:py-32">
+    <SectionHeading
+      eyebrow="Identidad institucional"
+      title="Misión, visión y valores."
+      description="Los textos oficiales de misión, visión y valores serán publicados fielmente según los documentos institucionales del CMC."
+    />
+    <div class="mt-14 grid gap-4 md:grid-cols-3">
+      <article class="rounded-2xl border border-line bg-paper p-8">
+        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-red text-white"><Landmark size={22} aria-hidden="true" /></span>
+        <h3 class="display-title mt-8 text-3xl">Misión</h3>
+        <p class="mt-4 text-sm leading-7 text-muted">Texto oficial pendiente. La misión institucional se transcribirá desde los documentos del Conservatorio, sin parafrasear.</p>
+      </article>
+      <article class="rounded-2xl border border-line bg-paper p-8">
+        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan"><Landmark size={22} aria-hidden="true" /></span>
+        <h3 class="display-title mt-8 text-3xl">Visión</h3>
+        <p class="mt-4 text-sm leading-7 text-muted">Texto oficial pendiente. La visión institucional se transcribirá desde los documentos del Conservatorio, sin parafrasear.</p>
+      </article>
+      <article class="rounded-2xl border border-line bg-paper p-8">
+        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-yellow/30 text-ink"><Landmark size={22} aria-hidden="true" /></span>
+        <h3 class="display-title mt-8 text-3xl">Valores</h3>
+        <p class="mt-4 text-sm leading-7 text-muted">Texto oficial pendiente. Los valores institucionales se transcribirán desde los documentos del Conservatorio, sin parafrasear.</p>
+      </article>
+    </div>
+    <div class="mt-8"><PlaceholderNote /></div>
+  </section>
+
+  <section class="bg-surface py-24 md:py-32">
+    <div class="container-shell grid gap-12 md:grid-cols-[.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-red"><Clock size={16} aria-hidden="true" /> Reseña histórica</p>
+        <h2 class="display-title text-5xl sm:text-6xl">Nuestra trayectoria.</h2>
+      </div>
+      <div class="flex flex-col justify-end">
+        <p class="text-base leading-8 text-muted">
+          Contenido pendiente: un recorrido por la fundación, los hitos y la evolución del Conservatorio de Música de Carabobo,
+          redactado a partir de la documentación histórica oficial.
+        </p>
+        <p class="mt-6 text-sm leading-7 text-muted">
+          Mientras tanto, esta sección funciona como reserva editorial para la cronología institucional.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-shell grid gap-12 py-24 md:grid-cols-2 md:py-32">
+    <div>
+      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-cyan"><Network size={16} aria-hidden="true" /> Estructura</p>
+      <h2 class="display-title text-5xl">Organigrama institucional.</h2>
+      <p class="mt-6 text-base leading-8 text-muted">
+        El organigrama actualizado se publicará en este espacio cuando sea entregado por la dirección del Conservatorio.
+      </p>
+      <div class="mt-10 grid min-h-56 place-items-center rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
+        <p class="text-sm font-semibold text-muted">Organigrama oficial pendiente de publicación</p>
+      </div>
+    </div>
+    <div id="normativa">
+      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-green"><FileText size={16} aria-hidden="true" /> Normativa</p>
+      <h2 class="display-title text-5xl">Marco normativo.</h2>
+      <p class="mt-6 text-base leading-8 text-muted">
+        Acceso a los documentos normativos vigentes del Conservatorio. El Reglamento Interno se publicará aquí en formato PDF
+        cuando la versión oficial esté disponible para consulta pública.
+      </p>
+      <ul class="mt-10 flex flex-col gap-3">
+        <li class="flex items-center justify-between gap-4 rounded-2xl border border-line bg-paper p-6">
+          <div>
+            <p class="font-bold">Reglamento Interno</p>
+            <p class="mt-1 text-sm text-muted">Documento oficial pendiente de publicación.</p>
+          </div>
+          <span class="inline-flex shrink-0 items-center gap-2 rounded-full bg-surface px-4 py-2 text-xs font-bold text-muted">
+            Próximamente <ArrowUpRight size={14} aria-hidden="true" />
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

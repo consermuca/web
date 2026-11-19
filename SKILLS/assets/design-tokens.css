@@ -1,0 +1,115 @@
+/*
+ * Conservatorio de Música de Carabobo
+ * Design tokens iniciales para el sitio web.
+ *
+ * Los colores de marca son oficiales según el manual.
+ * Los roles semánticos, espaciados, tamaños, radios y sombras
+ * son propuestas iniciales del sistema web y deben validarse
+ * con la implementación y las pruebas de accesibilidad.
+ */
+
+:root {
+  /* Brand palette — official */
+  --brand-ink: #040708;
+  --brand-white: #FFFFFF;
+  --brand-red: #E11E25;
+  --brand-cyan: #0DA3DD;
+  --brand-yellow: #F2EB0B;
+  --brand-emerald: #029D4A;
+  --brand-amber: #EB8722;
+
+  /* Semantic UI — proposed */
+  --color-background: var(--brand-white);
+  --color-surface: var(--brand-white);
+  --color-text-primary: var(--brand-ink);
+  --color-text-secondary: #555B60;
+  --color-border: #E5E7EB;
+  --color-focus: #155EEF;
+
+  /* Status colors — independent from brand accents */
+  --color-success: #167A45;
+  --color-warning: #8A5A00;
+  --color-danger: #B42318;
+  --color-info: #175CD3;
+
+  /* Typography */
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", Arial, sans-serif;
+
+  /* Type scale */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+
+  /* Spacing — 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-content: 75rem;
+  --container-editorial: 47.5rem;
+  --container-wide: 87.5rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgb(4 7 8 / 6%);
+  --shadow-md: 0 8px 24px rgb(4 7 8 / 8%);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgb(21 94 239 / 35%);
+}
+
+/* Optional font loading. Prefer self-hosting in production when practical. */
+html {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background: var(--color-background);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

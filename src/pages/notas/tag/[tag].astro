@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import NoteCard from "../../../components/NoteCard.astro";
+import { ArrowLeft } from "@lucide/astro";
+
+export const getStaticPaths = (async () => {
+  const notas = await getCollection("notas", ({ data }) => !data.draft);
+  const tags = [...new Set(notas.flatMap((nota) => nota.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, notas: notas.filter((nota) => nota.data.tags.includes(tag)) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, notas } = Astro.props;
+const ordenadas = [...notas].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<BaseLayout title={`Etiqueta #${tag}`} description={`Publicaciones de Notas del Conservatorio con la etiqueta #${tag}.`}>
+  <section class="container-shell py-16 md:py-24">
+    <a href="/notas" class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
+      <ArrowLeft size={16} aria-hidden="true" /> Volver a Notas
+    </a>
+    <header class="mt-10">
+      <p class="eyebrow mb-4 text-brand-red">Etiqueta</p>
+      <h1 class="display-title text-5xl sm:text-6xl">#{tag}</h1>
+      <p class="mt-4 text-sm font-semibold text-muted">
+        {ordenadas.length} {ordenadas.length === 1 ? "publicación" : "publicaciones"}
+      </p>
+    </header>
+    <div class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {ordenadas.map((nota) => <NoteCard entry={nota} />)}
+    </div>
+  </section>
+</BaseLayout>

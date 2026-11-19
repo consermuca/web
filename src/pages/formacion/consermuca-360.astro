@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import PlaceholderNote from "../../components/PlaceholderNote.astro";
+import { TIPOS_TALLER } from "../../lib/labels";
+import { Sparkles, UserRound } from "@lucide/astro";
+
+const talleres = (await getCollection("talleres360")).sort((a, b) => a.data.orden - b.data.orden);
+---
+<BaseLayout
+  title="Consermuca 360"
+  description="Programa de extensión y formación continua del Conservatorio de Música de Carabobo: talleres, masterclasses, charlas y cursos."
+>
+  <section class="bg-ink py-24 text-white md:py-32">
+    <div class="container-shell">
+      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-yellow"><Sparkles size={16} aria-hidden="true" /> Formación continua</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Consermuca 360.</h1>
+      <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
+        Programa de extensión del Conservatorio: formación musical abierta a toda la comunidad, más allá del pensum regular.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-shell py-24 md:py-32">
+    <SectionHeading
+      eyebrow="Catálogo"
+      title="Talleres, masterclasses y cursos."
+      description="Cada actividad presenta sus objetivos y el perfil de quien la facilita, con la misma claridad del pensum regular."
+    />
+    <div class="mt-14 grid gap-4 md:grid-cols-3">
+      {talleres.map((taller) => (
+        <article class="flex min-h-64 flex-col rounded-2xl border border-line bg-paper p-8">
+          <p class="eyebrow text-brand-orange">{TIPOS_TALLER[taller.data.tipo]}</p>
+          <h3 class="display-title mt-3 text-3xl leading-tight">{taller.data.nombre}</h3>
+          <p class="mt-4 text-sm leading-7 text-muted">{taller.data.descripcion}</p>
+          <p class="mt-auto flex items-center gap-2 pt-6 text-sm font-bold text-ink/70">
+            <UserRound size={16} aria-hidden="true" /> {taller.data.profesor ?? "Facilitador por confirmar"}
+          </p>
+        </article>
+      ))}
+    </div>
+    <div class="mt-8"><PlaceholderNote /></div>
+  </section>
+
+  <section class="bg-surface py-24 md:py-32">
+    <div class="container-editorial text-center">
+      <h2 class="display-title text-4xl sm:text-5xl">¿Quieres proponer o recibir información de una actividad?</h2>
+      <p class="mx-auto mt-6 max-w-lg text-base leading-8 text-muted">
+        Los períodos de inscripción de Consermuca 360 se anuncian en Notas del Conservatorio y por los canales oficiales.
+      </p>
+      <a href="/notas" class="mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red">
+        Ver anuncios recientes
+      </a>
+    </div>
+  </section>
+</BaseLayout>

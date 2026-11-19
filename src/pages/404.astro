@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { ArrowUpRight } from "@lucide/astro";
+---
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe o fue movida.">
+  <section class="container-shell flex min-h-[60vh] flex-col items-start justify-center py-24">
+    <p class="eyebrow mb-4 text-brand-red">Error 404</p>
+    <h1 class="display-title max-w-2xl text-6xl sm:text-7xl">Esta partitura no está en nuestro archivo.</h1>
+    <p class="mt-6 max-w-lg text-base leading-8 text-muted">
+      La página que buscas no existe, fue movida o el enlace está incompleto.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href="/" class="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red">
+        Volver al inicio <ArrowUpRight size={17} aria-hidden="true" />
+      </a>
+      <a href="/notas" class="inline-flex items-center gap-3 rounded-full border border-ink/20 px-7 py-4 text-sm font-bold transition hover:bg-surface">
+        Leer Notas del Conservatorio
+      </a>
+    </div>
+  </section>
+</BaseLayout>

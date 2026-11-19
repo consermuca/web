@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight } from "@lucide/astro";
+import logoOscuro from "../assets/brand/logo-oscuro.png";
+
+const columns = [
+  {
+    title: "Institución",
+    links: [
+      { href: "/conservatorio", label: "El Conservatorio" },
+      { href: "/nuestra-gente", label: "Nuestra Gente" },
+      { href: "/conservatorio#normativa", label: "Normativa" },
+    ],
+  },
+  {
+    title: "Formación",
+    links: [
+      { href: "/formacion#pensum", label: "Pensum académico" },
+      { href: "/formacion/consermuca-360", label: "Consermuca 360" },
+      { href: "/formacion/admision", label: "Admisión" },
+    ],
+  },
+  {
+    title: "Comunidad",
+    links: [
+      { href: "/vida-musical", label: "Vida Musical" },
+      { href: "/vida-musical#agenda", label: "Conciertos y Agenda" },
+      { href: "/notas", label: "Notas del Conservatorio" },
+    ],
+  },
+];
+---
+<footer class="bg-ink text-white">
+  <div class="container-shell grid gap-12 py-16 md:grid-cols-[1.2fr_2fr] md:py-20">
+    <div>
+      <a href="/" class="inline-block" aria-label="Conservatorio de Música de Carabobo, inicio">
+        <Image src={logoOscuro} alt="Conservatorio de Música de Carabobo" width={210} class="h-16 w-auto" loading="lazy" />
+      </a>
+      <p class="mt-6 max-w-xs text-sm leading-7 text-white/55">
+        Formación musical, excelencia académica y sensibilidad artística en el estado Carabobo, Venezuela.
+      </p>
+      <!-- TODO: sustituir por datos de contacto oficiales verificados -->
+      <p class="mt-6 text-xs leading-6 text-white/40">
+        Dirección, teléfono y correo institucional: pendientes de confirmación oficial.
+      </p>
+    </div>
+    <nav class="grid gap-10 sm:grid-cols-3" aria-label="Navegación del pie de página">
+      {columns.map((col) => (
+        <div>
+          <p class="eyebrow text-white/40">{col.title}</p>
+          <ul class="mt-5 flex flex-col gap-3">
+            {col.links.map((link) => (
+              <li>
+                <a href={link.href} class="text-sm font-semibold text-white/75 transition hover:text-brand-yellow">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-shell flex flex-col justify-between gap-4 py-6 text-xs text-white/40 sm:flex-row sm:items-center">
+      <p>© {new Date().getFullYear()} Conservatorio de Música de Carabobo. Todos los derechos reservados.</p>
+      <a href="/formacion/admision" class="inline-flex w-fit items-center gap-2 font-bold text-white/70 transition hover:text-brand-yellow">
+        Proceso de admisión <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import PlaceholderNote from "../../components/PlaceholderNote.astro";
+import { ROLES_PERSONA } from "../../lib/labels";
+import { ArrowUpRight, UserRound } from "@lucide/astro";
+
+const personas = (await getCollection("personas")).sort((a, b) => a.data.orden - b.data.orden);
+const docentes = personas.filter(({ data }) => data.rol === "docente");
+const equipo = personas.filter(({ data }) => data.rol !== "docente");
+---
+<BaseLayout
+  title="Nuestra Gente"
+  description="Claustro docente y personal del Conservatorio de Música de Carabobo."
+>
+  <section class="bg-ink py-24 text-white md:py-32">
+    <div class="container-shell">
+      <p class="eyebrow mb-4 text-brand-yellow">Comunidad</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Las personas que hacen escuela.</h1>
+      <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
+        La excelencia del claustro docente y el compromiso del personal administrativo sostienen la formación musical del Conservatorio.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-shell py-24 md:py-32">
+    <SectionHeading eyebrow="Claustro" title="Docentes." description="Perfiles académicos y artísticos de nuestros profesores." />
+    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {docentes.map((persona) => (
+        <a href={`/nuestra-gente/${persona.id}`} class="group flex min-h-72 flex-col rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-1 hover:shadow-lift">
+          <span class="grid h-20 w-20 place-items-center rounded-full bg-surface text-muted" aria-hidden="true">
+            <UserRound size={36} stroke-width={1.4} />
+          </span>
+          <p class="eyebrow mt-8 text-muted">{ROLES_PERSONA[persona.data.rol]}</p>
+          <h3 class="display-title mt-3 text-3xl leading-tight transition group-hover:text-brand-red">{persona.data.nombre}</h3>
+          <p class="mt-4 line-clamp-3 text-sm leading-7 text-muted">{persona.data.resumen}</p>
+          <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-ink transition group-hover:text-brand-red">
+            Ver perfil <ArrowUpRight size={16} aria-hidden="true" />
+          </span>
+        </a>
+      ))}
+    </div>
+
+    {equipo.length > 0 && (
+      <div class="mt-20">
+        <SectionHeading eyebrow="Equipo" title="Dirección y administración." />
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {equipo.map((persona) => (
+            <a href={`/nuestra-gente/${persona.id}`} class="group flex flex-col rounded-2xl border border-line bg-surface p-8 transition hover:-translate-y-1 hover:shadow-lift">
+              <p class="eyebrow text-muted">{ROLES_PERSONA[persona.data.rol]}</p>
+              <h3 class="display-title mt-3 text-2xl leading-tight transition group-hover:text-brand-red">{persona.data.nombre}</h3>
+              <p class="mt-3 line-clamp-2 text-sm leading-7 text-muted">{persona.data.resumen}</p>
+              <span class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold transition group-hover:text-brand-red">
+                Ver perfil <ArrowUpRight size={16} aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="mt-10"><PlaceholderNote /></div>
+  </section>
+</BaseLayout>

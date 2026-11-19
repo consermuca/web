@@ -1,37 +1,154 @@
 ---
-import { Menu, ArrowUpRight } from "@lucide/astro";
+import { Image } from "astro:assets";
+import { Menu, X, ArrowUpRight, ChevronDown } from "@lucide/astro";
+import logoClaro from "../assets/brand/logo-claro.png";
+import logoOscuro from "../assets/brand/logo-oscuro.png";
+
+interface NavChild { href: string; label: string; }
+interface NavItem extends NavChild { children?: NavChild[]; }
+
+const nav: NavItem[] = [
+  { href: "/", label: "Inicio" },
+  { href: "/conservatorio", label: "El Conservatorio" },
+  {
+    href: "/vida-musical",
+    label: "Vida Musical",
+    children: [
+      { href: "/vida-musical#agrupaciones", label: "Agrupaciones" },
+      { href: "/vida-musical#agenda", label: "Conciertos y Agenda" },
+    ],
+  },
+  { href: "/nuestra-gente", label: "Nuestra Gente" },
+  {
+    href: "/formacion",
+    label: "Formación",
+    children: [
+      { href: "/formacion#pensum", label: "Pensum académico" },
+      { href: "/formacion/consermuca-360", label: "Consermuca 360" },
+      { href: "/formacion/admision", label: "Admisión" },
+    ],
+  },
+  { href: "/notas", label: "Notas" },
+];
+
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isCurrent = (href: string) => {
+  const clean = href.split("#")[0].replace(/\/+$/, "") || "/";
+  if (clean === "/") return pathname === "/";
+  return pathname === clean || pathname.startsWith(`${clean}/`);
+};
 ---
-<header class="absolute inset-x-0 top-0 z-20 border-b border-white/15 text-white">
-  <div class="container-shell flex h-20 items-center justify-between">
-    <a href="/" class="flex items-center gap-3" aria-label="Conservatorio de Música de Carabobo, inicio">
-      <span class="grid h-10 w-10 place-items-center rounded-full border border-white/50 font-display text-xl">C</span>
-      <span class="text-xs font-extrabold uppercase leading-tight tracking-[.13em]">Conservatorio<br />de Música de Carabobo</span>
+<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+  <div class="container-shell flex h-20 items-center justify-between gap-6">
+    <a href="/" class="flex shrink-0 items-center gap-3" aria-label="Conservatorio de Música de Carabobo, inicio">
+      <Image src={logoClaro} alt="Conservatorio de Música de Carabobo" width={190} class="h-12 w-auto" loading="eager" />
     </a>
-    <nav class="hidden items-center gap-8 text-sm font-semibold md:flex" aria-label="Navegación principal">
-      <a class="transition hover:text-brand-yellow" href="#conservatorio">Conservatorio</a>
-      <a class="transition hover:text-brand-yellow" href="#formacion">Formación</a>
-      <a class="transition hover:text-brand-yellow" href="#vida">Vida musical</a>
-      <a class="transition hover:text-brand-yellow" href="#contacto">Contacto</a>
+
+    <nav class="hidden items-center gap-7 text-sm font-semibold lg:flex" aria-label="Navegación principal">
+      {nav.map((item) => (
+        <div class="group relative">
+          <a
+            href={item.href}
+            aria-current={isCurrent(item.href) ? "page" : undefined}
+            class:list={[
+              "inline-flex items-center gap-1 py-8 transition hover:text-brand-red",
+              { "font-extrabold underline decoration-brand-red decoration-2 underline-offset-8": isCurrent(item.href) },
+            ]}
+          >
+            {item.label}
+            {item.children && <ChevronDown size={14} aria-hidden="true" />}
+          </a>
+          {item.children && (
+            <div class="invisible absolute left-1/2 top-full z-10 w-56 -translate-x-1/2 pt-0 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <ul class="rounded-xl border border-line bg-paper py-2 shadow-lift">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href} class="block px-5 py-2.5 text-[13px] font-semibold transition hover:bg-surface hover:text-brand-red">
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ))}
     </nav>
-    <a href="#contacto" class="hidden items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-extrabold text-ink transition hover:bg-brand-yellow md:flex">Conócenos <ArrowUpRight size={15} /></a>
-    <button id="menu-toggle" class="rounded-full border border-white/30 p-3 md:hidden" aria-label="Abrir menú" aria-expanded="false"><Menu /></button>
+
+    <a href="/formacion/admision" class="hidden shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-3 text-xs font-extrabold text-white transition hover:bg-brand-red lg:inline-flex">
+      Admisión <ArrowUpRight size={15} aria-hidden="true" />
+    </a>
+
+    <button id="menu-open" type="button" class="rounded-full border border-ink/20 p-3 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-panel">
+      <Menu size={20} aria-hidden="true" />
+    </button>
   </div>
-  <nav id="mobile-menu" class="hidden border-t border-white/15 bg-ink px-6 py-5 md:hidden" aria-label="Navegación móvil">
-    <div class="container-shell flex flex-col gap-5 text-sm font-semibold">
-      <a href="#conservatorio">Conservatorio</a><a href="#formacion">Formación</a><a href="#vida">Vida musical</a><a href="#contacto">Contacto</a>
-    </div>
-  </nav>
 </header>
+
+<div id="mobile-panel" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Menú">
+  <div id="menu-backdrop" class="absolute inset-0 bg-ink/60"></div>
+  <div class="absolute inset-y-0 right-0 flex w-[min(22rem,88vw)] translate-x-0 flex-col bg-ink text-white">
+    <div class="flex items-center justify-between border-b border-white/15 px-6 py-5">
+      <Image src={logoOscuro} alt="Conservatorio de Música de Carabobo" width={150} class="h-10 w-auto" loading="eager" />
+      <button id="menu-close" type="button" class="rounded-full border border-white/30 p-2.5" aria-label="Cerrar menú">
+        <X size={18} aria-hidden="true" />
+      </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-6 py-6" aria-label="Navegación móvil">
+      <ul class="flex flex-col gap-1">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              class:list={[
+                "block rounded-lg px-3 py-3 text-base font-semibold transition hover:bg-white/10",
+                { "bg-white/10 font-extrabold": isCurrent(item.href) },
+              ]}
+            >
+              {item.label}
+            </a>
+            {item.children && (
+              <ul class="mb-2 ml-4 border-l border-white/15 pl-3">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href} class="block rounded-lg px-3 py-2 text-sm text-white/70 transition hover:bg-white/10 hover:text-white">
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="border-t border-white/15 px-6 py-5">
+      <a href="/formacion/admision" class="flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-5 py-3.5 text-sm font-extrabold text-ink transition hover:bg-white">
+        Admisión <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</div>
+
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>("#menu-toggle");
-  const menu = document.querySelector<HTMLElement>("#mobile-menu");
-  toggle?.addEventListener("click", () => {
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!expanded));
-    menu?.classList.toggle("hidden", expanded);
+  const openBtn = document.querySelector<HTMLButtonElement>("#menu-open");
+  const closeBtn = document.querySelector<HTMLButtonElement>("#menu-close");
+  const panel = document.querySelector<HTMLElement>("#mobile-panel");
+  const backdrop = document.querySelector<HTMLElement>("#menu-backdrop");
+
+  const setOpen = (open: boolean) => {
+    panel?.classList.toggle("hidden", !open);
+    openBtn?.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) closeBtn?.focus();
+  };
+
+  openBtn?.addEventListener("click", () => setOpen(true));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  backdrop?.addEventListener("click", () => setOpen(false));
+  panel?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel && !panel.classList.contains("hidden")) setOpen(false);
   });
-  menu?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-    menu.classList.add("hidden");
-    toggle?.setAttribute("aria-expanded", "false");
-  }));
 </script>

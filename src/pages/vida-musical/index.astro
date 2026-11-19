@@ -1,0 +1,102 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import PlaceholderNote from "../../components/PlaceholderNote.astro";
+import { TIPOS_AGRUPACION, formatDateTime } from "../../lib/labels";
+import { ArrowUpRight, Users, CalendarDays, Clock } from "@lucide/astro";
+
+const agrupaciones = (await getCollection("agrupaciones")).sort((a, b) => a.data.orden - b.data.orden);
+const conciertos = await getCollection("conciertos");
+const ahora = new Date();
+const proximos = conciertos
+  .filter(({ data }) => data.fecha >= ahora)
+  .sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime());
+const pasados = conciertos
+  .filter(({ data }) => data.fecha < ahora)
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+---
+<BaseLayout
+  title="Vida Musical"
+  description="Agrupaciones estables, conciertos y agenda del Conservatorio de Música de Carabobo."
+>
+  <section class="bg-ink py-24 text-white md:py-32">
+    <div class="container-shell">
+      <p class="eyebrow mb-4 text-brand-yellow">Escenario</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">La música sucede cuando la compartimos.</h1>
+      <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
+        Vitrina artística del Conservatorio: agrupaciones estables y agenda de conciertos.
+      </p>
+    </div>
+  </section>
+
+  <section id="agrupaciones" class="container-shell scroll-mt-24 py-24 md:py-32">
+    <SectionHeading
+      eyebrow="Agrupaciones"
+      title="Nuestros elencos estables."
+      description="Orquestas, coros, ensambles y música de cámara del Conservatorio."
+    />
+    <div class="mt-14 grid gap-4 md:grid-cols-3">
+      {agrupaciones.map((agrupacion) => (
+        <a href={`/vida-musical/agrupaciones/${agrupacion.id}`} class="group flex min-h-64 flex-col rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-1 hover:shadow-lift">
+          <span class="mb-10 grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan"><Users size={22} aria-hidden="true" /></span>
+          <p class="eyebrow text-muted">{TIPOS_AGRUPACION[agrupacion.data.tipo]}</p>
+          <h3 class="display-title mt-3 text-3xl leading-tight transition group-hover:text-brand-red">{agrupacion.data.nombre}</h3>
+          <p class="mt-4 line-clamp-3 text-sm leading-7 text-muted">{agrupacion.data.dotacion}</p>
+          <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-ink transition group-hover:text-brand-red">
+            Ver ficha <ArrowUpRight size={16} aria-hidden="true" />
+          </span>
+        </a>
+      ))}
+    </div>
+    <div class="mt-8"><PlaceholderNote /></div>
+  </section>
+
+  <section id="agenda" class="scroll-mt-24 bg-surface py-24 md:py-32">
+    <div class="container-shell">
+      <SectionHeading
+        eyebrow="Conciertos y agenda"
+        title="Próximas presentaciones."
+        description="Fechas, lugares y programas de la temporada."
+      />
+      <div class="mt-14 flex flex-col gap-4">
+        {proximos.length === 0 && (
+          <p class="rounded-2xl border border-dashed border-line bg-paper p-8 text-sm font-semibold text-muted">
+            No hay conciertos programados por ahora. La agenda se actualizará con la programación oficial.
+          </p>
+        )}
+        {proximos.map((concierto) => (
+          <a href={`/vida-musical/conciertos/${concierto.id}`} class="group flex flex-col justify-between gap-4 rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-0.5 hover:shadow-lift sm:flex-row sm:items-center">
+            <div class="flex items-start gap-5">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-red text-white"><CalendarDays size={22} aria-hidden="true" /></span>
+              <div>
+                <h3 class="display-title text-2xl leading-tight transition group-hover:text-brand-red sm:text-3xl">{concierto.data.titulo}</h3>
+                <p class="mt-2 text-sm font-semibold capitalize">{formatDateTime(concierto.data.fecha)}</p>
+                <p class="mt-1 text-sm text-muted">{concierto.data.lugar}</p>
+              </div>
+            </div>
+            <span class="inline-flex shrink-0 items-center gap-2 text-sm font-extrabold transition group-hover:text-brand-red">
+              Ver detalles <ArrowUpRight size={16} aria-hidden="true" />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      {pasados.length > 0 && (
+        <div class="mt-20">
+          <p class="eyebrow mb-8 flex items-center gap-2 text-muted"><Clock size={16} aria-hidden="true" /> Conciertos anteriores</p>
+          <ul class="grid gap-4 md:grid-cols-2">
+            {pasados.map((concierto) => (
+              <li>
+                <a href={`/vida-musical/conciertos/${concierto.id}`} class="group block rounded-2xl border border-line bg-paper p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
+                  <h4 class="display-title text-xl leading-tight transition group-hover:text-brand-red">{concierto.data.titulo}</h4>
+                  <p class="mt-2 text-xs font-semibold capitalize text-muted">{formatDateTime(concierto.data.fecha)}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
