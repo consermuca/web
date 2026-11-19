@@ -1,0 +1,94 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import { ArrowDownRight, ArrowUpRight, Music2, GraduationCap, CalendarDays } from "@lucide/astro";
+---
+<BaseLayout>
+  <SiteHeader />
+  <main>
+    <section class="relative isolate flex min-h-[760px] items-end overflow-hidden bg-ink pb-20 pt-36 text-white sm:min-h-[820px]">
+      <div class="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_75%_25%,rgba(13,163,221,.32),transparent_38%),radial-gradient(ellipse_at_15%_90%,rgba(225,30,37,.22),transparent_35%)]"></div>
+      <div class="absolute inset-0 -z-10 opacity-20" style="background-image: linear-gradient(115deg, transparent 48%, rgba(255,255,255,.16) 49%, transparent 50%); background-size: 90px 90px;"></div>
+      <div class="container-shell grid gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
+        <div>
+          <p class="eyebrow mb-7 flex items-center gap-3 text-brand-yellow"><span class="h-px w-10 bg-brand-yellow"></span> Tradición · Formación · Cultura</p>
+          <h1 class="display-title max-w-4xl text-6xl sm:text-7xl lg:text-[6.8rem]">La música<br /><span class="text-brand-yellow">nos une.</span></h1>
+          <p class="mt-8 max-w-xl text-base leading-8 text-white/70 sm:text-lg">Un espacio para descubrir el talento, cultivar la sensibilidad y transformar la pasión por la música en una experiencia para toda la vida.</p>
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a href="#formacion" class="inline-flex items-center gap-3 rounded-full bg-brand-yellow px-7 py-4 text-sm font-extrabold text-ink transition hover:-translate-y-1">Explorar formación <ArrowUpRight size={17} /></a>
+            <a href="#conservatorio" class="inline-flex items-center gap-3 rounded-full border border-white/35 px-7 py-4 text-sm font-bold transition hover:bg-white/10">Conocer el conservatorio</a>
+          </div>
+        </div>
+        <div class="relative hidden min-h-[360px] items-end justify-end lg:flex">
+          <div class="absolute right-8 top-0 h-72 w-72 rounded-full border border-white/20"></div>
+          <div class="absolute right-20 top-12 h-56 w-56 rounded-full border border-brand-cyan/60"></div>
+          <div class="relative z-10 max-w-xs border-l-2 border-brand-red py-3 pl-6">
+            <p class="display-title text-4xl">Una voz, muchas melodías.</p>
+            <p class="mt-3 text-sm leading-6 text-white/55">La diversidad musical como punto de encuentro y expresión.</p>
+          </div>
+          <div class="absolute right-28 top-28 flex h-32 w-32 rotate-[-12deg] items-center justify-center rounded-full bg-brand-red text-white shadow-2xl"><Music2 size={54} strokeWidth={1.2} /></div>
+        </div>
+      </div>
+      <a href="#conservatorio" class="absolute bottom-7 right-8 hidden items-center gap-3 text-xs font-bold uppercase tracking-widest text-white/50 lg:flex">Desliza <ArrowDownRight size={17} /></a>
+    </section>
+
+    <section id="conservatorio" class="container-shell grid gap-12 py-24 md:grid-cols-[.8fr_1.2fr] md:py-32">
+      <div><p class="eyebrow mb-4 text-brand-cyan">Nuestra esencia</p><p class="display-title text-5xl sm:text-6xl">Donde comienza cada historia musical.</p></div>
+      <div class="flex flex-col justify-end">
+        <p class="text-lg leading-9 text-black/70">El Conservatorio de Música de Carabobo es un espacio dedicado a la formación artística y musical, donde el conocimiento, la disciplina y la creatividad se encuentran.</p>
+        <a href="#contacto" class="mt-8 inline-flex w-fit items-center gap-2 border-b-2 border-brand-red pb-2 text-sm font-extrabold">Descubre nuestra institución <ArrowUpRight size={16} /></a>
+      </div>
+    </section>
+
+    <section id="formacion" class="bg-[#f5f4ef] py-24 md:py-32">
+      <div class="container-shell">
+        <SectionHeading eyebrow="Aprender y crecer" title="Una formación que inspira." description="Un recorrido de aprendizaje que conecta fundamentos, práctica y expresión artística." />
+        <div class="mt-14 grid gap-4 md:grid-cols-3">
+          <article class="group min-h-72 rounded-2xl bg-white p-8 transition hover:-translate-y-1 hover:shadow-xl">
+            <span class="mb-14 grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan"><Music2 size={24} /></span>
+            <p class="eyebrow text-black/40">01 / Exploración</p><h3 class="display-title mt-3 text-4xl">Lenguaje musical</h3><p class="mt-4 text-sm leading-7 text-black/60">Desarrolla la escucha, la comprensión y las herramientas esenciales del lenguaje musical.</p>
+          </article>
+          <article class="group min-h-72 rounded-2xl bg-ink p-8 text-white transition hover:-translate-y-1 hover:shadow-xl">
+            <span class="mb-14 grid h-12 w-12 place-items-center rounded-full bg-brand-red text-white"><GraduationCap size={24} /></span>
+            <p class="eyebrow text-white/40">02 / Formación</p><h3 class="display-title mt-3 text-4xl">Estudios musicales</h3><p class="mt-4 text-sm leading-7 text-white/60">Cultiva tus capacidades con dedicación, acompañamiento y práctica constante.</p>
+          </article>
+          <article class="group min-h-72 rounded-2xl bg-white p-8 transition hover:-translate-y-1 hover:shadow-xl">
+            <span class="mb-14 grid h-12 w-12 place-items-center rounded-full bg-brand-yellow/30 text-ink"><CalendarDays size={24} /></span>
+            <p class="eyebrow text-black/40">03 / Experiencia</p><h3 class="display-title mt-3 text-4xl">Práctica colectiva</h3><p class="mt-4 text-sm leading-7 text-black/60">Comparte el escenario, escucha a otros y vive la música como experiencia colectiva.</p>
+          </article>
+        </div>
+        <p class="mt-6 text-xs text-black/45">Los programas y niveles académicos deben sustituirse por la oferta oficial vigente del Conservatorio.</p>
+      </div>
+    </section>
+
+    <section id="vida" class="container-shell grid gap-12 py-24 md:grid-cols-2 md:items-center md:py-32">
+      <div class="relative min-h-[390px] overflow-hidden rounded-2xl bg-ink p-8 text-white sm:p-12">
+        <div class="absolute -right-16 -top-16 h-72 w-72 rounded-full border-[34px] border-brand-cyan/25"></div>
+        <div class="absolute -bottom-24 -left-10 h-64 w-64 rounded-full border-[34px] border-brand-red/35"></div>
+        <div class="relative z-10 flex h-full min-h-[290px] flex-col justify-between">
+          <p class="eyebrow text-brand-yellow">La experiencia musical</p>
+          <p class="display-title max-w-sm text-5xl sm:text-6xl">La música sucede cuando la compartimos.</p>
+          <p class="text-sm text-white/50">Conciertos · Encuentros · Comunidad</p>
+        </div>
+      </div>
+      <div>
+        <SectionHeading eyebrow="Más allá del aula" title="Una comunidad en movimiento." description="La vida del Conservatorio también se construye en los ensayos, los encuentros, las presentaciones y cada oportunidad de compartir el trabajo artístico." />
+        <a href="#contacto" class="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-4 text-sm font-bold text-white transition hover:bg-brand-red">Conoce nuestras actividades <ArrowUpRight size={16} /></a>
+      </div>
+    </section>
+
+    <section id="contacto" class="bg-brand-yellow py-20 md:py-24">
+      <div class="container-shell flex flex-col justify-between gap-10 md:flex-row md:items-end">
+        <div><p class="eyebrow mb-4">Tu camino musical puede comenzar aquí</p><h2 class="display-title max-w-2xl text-5xl sm:text-7xl">Hagamos música.</h2><p class="mt-5 max-w-lg text-sm leading-7 text-black/65">Contáctanos para conocer los procesos de admisión, programas y actividades institucionales.</p></div>
+        <a href="mailto:contacto@consermuca.org" class="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red">Escríbenos <ArrowUpRight size={18} /></a>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-ink py-10 text-white">
+    <div class="container-shell flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+      <div><p class="font-extrabold uppercase tracking-widest">Conservatorio de Música de Carabobo</p><p class="mt-2 text-xs text-white/45">Tradición musical, formación y cultura.</p></div>
+      <p class="text-xs text-white/40">© {new Date().getFullYear()} · Todos los derechos reservados</p>
+    </div>
+  </footer>
+</BaseLayout>
