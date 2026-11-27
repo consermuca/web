@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PlaceholderNote from "../../../components/PlaceholderNote.astro";
-import { AREAS_CATEDRA } from "../../../lib/labels";
+import { AREAS_CATEDRA, PROGRAMAS_CATEDRA } from "../../../lib/labels";
 import { ArrowUpRight, ArrowLeft, UserRound, Play } from "@lucide/astro";
 
 export const getStaticPaths = (async () => {
@@ -17,6 +17,21 @@ const { Content } = await render(catedra);
 const profesores = (await getCollection("personas"))
   .filter((persona) => persona.data.catedras.some((ref) => ref.id === catedra.id))
   .sort((a, b) => a.data.orden - b.data.orden);
+
+const youtubeId = (url: string) => {
+  const parsed = new URL(url);
+  if (parsed.hostname === "youtu.be" || parsed.hostname === "www.youtu.be") {
+    return parsed.pathname.slice(1) || null;
+  }
+  if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(parsed.hostname)) {
+    return parsed.searchParams.get("v");
+  }
+  return null;
+};
+const videos = catedra.data.videosInspiracionales.flatMap((video) => {
+  const id = youtubeId(video.url);
+  return id ? [{ ...video, id }] : [];
+});
 ---
 <BaseLayout title={`Cátedra de ${catedra.data.nombre}`} description={catedra.data.objetivos}>
   <article class="container-shell py-16 md:py-24">
@@ -25,8 +40,16 @@ const profesores = (await getCollection("personas"))
     </a>
 
     <header class="mt-10 max-w-3xl">
-      <p class="eyebrow mb-4 text-brand-cyan">{AREAS_CATEDRA[catedra.data.area]}</p>
+      <p class="eyebrow mb-4 text-brand-cyan-ink">{AREAS_CATEDRA[catedra.data.area]}</p>
       <h1 class="display-title text-5xl sm:text-6xl">Cátedra de {catedra.data.nombre}</h1>
+      <p class="mt-5 text-sm font-extrabold uppercase tracking-wide text-muted">
+        {catedra.data.programas.map((programa) => PROGRAMAS_CATEDRA[programa]).join(" · ")}
+      </p>
+      {!catedra.data.disponible && (
+        <p class="mt-5 inline-flex rounded-full border border-line bg-surface px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-muted">
+          No disponible actualmente, según el pensum publicado
+        </p>
+      )}
     </header>
 
     <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
@@ -38,6 +61,26 @@ const profesores = (await getCollection("personas"))
         <section class="richtext mt-10">
           <Content />
         </section>
+        {videos.length > 0 && (
+          <section class="mt-12">
+            <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> Recursos inspiracionales</h2>
+            <div class="mt-6 grid gap-6 sm:grid-cols-2">
+              {videos.map((video) => (
+                <figure class="overflow-hidden rounded-2xl border border-line bg-paper">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                    title={video.titulo}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                    class="aspect-video w-full"
+                  ></iframe>
+                  <figcaption class="px-4 py-3 text-xs font-bold leading-5 text-muted">{video.titulo}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
         <div class="mt-10"><PlaceholderNote /></div>
       </div>
 
@@ -60,19 +103,6 @@ const profesores = (await getCollection("personas"))
           )}
         </section>
 
-        <section class="rounded-2xl border border-line bg-paper p-7">
-          <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> Recurso inspiracional</h2>
-          {catedra.data.videoInspiracional ? (
-            <a href={catedra.data.videoInspiracional.url} target="_blank" rel="noopener noreferrer" class="group mt-5 flex items-center justify-between gap-3 rounded-xl bg-ink px-4 py-3 text-sm font-bold text-white transition hover:bg-brand-red">
-              {catedra.data.videoInspiracional.titulo}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          ) : (
-            <p class="mt-5 text-sm leading-7 text-muted">
-              Aquí se publicará un video curado para acercar el instrumento a los aspirantes, seleccionado por la cátedra.
-            </p>
-          )}
-        </section>
       </aside>
     </div>
   </article>

@@ -20,13 +20,21 @@ export const AREAS_CATEDRA: Record<string, string> = {
   teclado: "Teclado",
   canto: "Canto",
   teoria: "Teoría y lenguaje",
+  practica: "Práctica colectiva",
+  composicion: "Composición",
   otro: "Otras cátedras",
+};
+
+export const PROGRAMAS_CATEDRA: Record<string, string> = {
+  ordinario: "Programa Ordinario",
+  adulto: "Programa Adulto",
 };
 
 export const ROLES_PERSONA: Record<string, string> = {
   docente: "Claustro docente",
   administrativo: "Personal administrativo",
   directivo: "Dirección",
+  asesor: "Asesoría",
 };
 
 export const TIPOS_TALLER: Record<string, string> = {

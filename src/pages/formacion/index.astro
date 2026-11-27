@@ -3,10 +3,18 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
-import { AREAS_CATEDRA } from "../../lib/labels";
+import { AREAS_CATEDRA, PROGRAMAS_CATEDRA } from "../../lib/labels";
 import { ArrowUpRight, BookOpen, Sparkles, GraduationCap, BadgeCheck } from "@lucide/astro";
 
 const catedras = (await getCollection("catedras")).sort((a, b) => a.data.orden - b.data.orden);
+const grupos = (["ordinario", "adulto"] as const).map((programa) => {
+  const delPrograma = catedras.filter((c) => c.data.programas.includes(programa));
+  const areas = [...new Set(delPrograma.map((c) => c.data.area))];
+  return {
+    programa,
+    areas: areas.map((area) => ({ area, catedras: delPrograma.filter((c) => c.data.area === area) })),
+  };
+});
 ---
 <BaseLayout
   title="Formación"
@@ -28,30 +36,45 @@ const catedras = (await getCollection("catedras")).sort((a, b) => a.data.orden -
       title="Materias y cátedras."
       description="Cada cátedra presenta sus objetivos y los profesores que la imparten."
     />
-    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {catedras.map((catedra) => (
-        <a href={`/formacion/catedras/${catedra.id}`} class="group flex min-h-56 flex-col rounded-2xl border border-line bg-paper p-7 transition hover:-translate-y-1 hover:shadow-lift">
-          <span class="mb-8 grid h-11 w-11 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan"><BookOpen size={20} aria-hidden="true" /></span>
-          <p class="eyebrow text-muted">{AREAS_CATEDRA[catedra.data.area]}</p>
-          <h3 class="display-title mt-2 text-3xl leading-tight transition group-hover:text-brand-red">{catedra.data.nombre}</h3>
-          <span class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold transition group-hover:text-brand-red">
-            Ver cátedra <ArrowUpRight size={15} aria-hidden="true" />
-          </span>
-        </a>
-      ))}
-    </div>
+    <p class="mt-6 text-sm text-muted">
+      Recurso general: <a href="https://www.youtube.com/playlist?list=PLJNxh0gbV7zA" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-brand-cyan-ink decoration-2 underline-offset-4 transition hover:text-brand-red">Sonido de los instrumentos musicales (playlist)</a>, una guía sonora para conocer los instrumentos antes de elegir cátedra.
+    </p>
+    {grupos.map((grupo) => (
+      <div class="mt-16">
+        <h3 class="display-title text-4xl">{PROGRAMAS_CATEDRA[grupo.programa]}</h3>
+        {grupo.areas.map((grupoArea) => (
+          <div class="mt-10">
+            <p class="eyebrow text-muted">{AREAS_CATEDRA[grupoArea.area]}</p>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {grupoArea.catedras.map((catedra) => (
+                <a href={`/formacion/catedras/${catedra.id}`} class="group flex min-h-48 flex-col rounded-2xl border border-line bg-paper p-7 transition hover:-translate-y-1 hover:shadow-lift">
+                  <span class="mb-6 grid h-11 w-11 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink"><BookOpen size={20} aria-hidden="true" /></span>
+                  <h4 class="display-title text-2xl leading-tight transition group-hover:text-brand-red">{catedra.data.nombre}</h4>
+                  {!catedra.data.disponible && (
+                    <span class="mt-3 inline-flex w-fit rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-muted">No disponible</span>
+                  )}
+                  <span class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold transition group-hover:text-brand-red">
+                    Ver cátedra <ArrowUpRight size={15} aria-hidden="true" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ))}
     <div class="mt-8"><PlaceholderNote /></div>
   </section>
 
   <section class="bg-surface py-24 md:py-32">
     <div class="container-shell grid gap-12 md:grid-cols-2">
       <div>
-        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-orange"><Sparkles size={16} aria-hidden="true" /> Extensión</p>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-orange-ink"><Sparkles size={16} aria-hidden="true" /> Extensión</p>
         <h2 class="display-title text-5xl">Consermuca 360.</h2>
         <p class="mt-6 text-base leading-8 text-muted">
           Programa de extensión y formación continua: talleres, clases magistrales, charlas y cursos especiales abiertos a la comunidad.
         </p>
-        <a href="/formacion/consermuca-360" class="group mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red">
+        <a href="/formacion/consermuca-360" class="group mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
           Explorar Consermuca 360 <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
@@ -61,7 +84,7 @@ const catedras = (await getCollection("catedras")).sort((a, b) => a.data.orden -
         <p class="mt-6 text-base leading-8 text-muted">
           Guía paso a paso del proceso de ingreso y audiciones, con requisitos por nivel e instrumento y recomendaciones de preparación.
         </p>
-        <a href="/formacion/admision" class="group mt-8 inline-flex items-center gap-3 rounded-full border border-ink/20 px-6 py-4 text-sm font-extrabold transition hover:bg-paper">
+        <a href="/formacion/admision" class="group mt-8 inline-flex items-center gap-3 rounded-full border border-ink/60 px-6 py-4 text-sm font-extrabold transition hover:bg-paper">
           Ver proceso de admisión <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
@@ -83,7 +106,7 @@ const catedras = (await getCollection("catedras")).sort((a, b) => a.data.orden -
         </p>
       </article>
       <article class="rounded-2xl border border-line bg-paper p-8">
-        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan"><BadgeCheck size={22} aria-hidden="true" /></span>
+        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink"><BadgeCheck size={22} aria-hidden="true" /></span>
         <h3 class="display-title mt-8 text-3xl">Convenios</h3>
         <p class="mt-4 text-sm leading-7 text-muted">
           Información pendiente: convenios educativos vigentes, su alcance y requisitos, previa validación institucional.

@@ -39,9 +39,9 @@ const isCurrent = (href: string) => {
 };
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
-  <div class="container-shell flex h-20 items-center justify-between gap-6">
+  <div class="container-shell flex h-24 items-center justify-between gap-6">
     <a href="/" class="flex shrink-0 items-center gap-3" aria-label="Conservatorio de Música de Carabobo, inicio">
-      <Image src={logoClaro} alt="Conservatorio de Música de Carabobo" width={190} class="h-12 w-auto" loading="eager" />
+      <Image src={logoClaro} alt="Conservatorio de Música de Carabobo" width={480} class="h-14 w-auto md:h-20" loading="eager" />
     </a>
 
     <nav class="hidden items-center gap-7 text-sm font-semibold lg:flex" aria-label="Navegación principal">
@@ -63,7 +63,7 @@ const isCurrent = (href: string) => {
               <ul class="rounded-xl border border-line bg-paper py-2 shadow-lift">
                 {item.children.map((child) => (
                   <li>
-                    <a href={child.href} class="block px-5 py-2.5 text-[13px] font-semibold transition hover:bg-surface hover:text-brand-red">
+                    <a href={child.href} class="block px-5 py-2.5 text-[13px] font-semibold transition hover:bg-surface hover:text-brand-red-ink">
                       {child.label}
                     </a>
                   </li>
@@ -75,11 +75,11 @@ const isCurrent = (href: string) => {
       ))}
     </nav>
 
-    <a href="/formacion/admision" class="hidden shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-3 text-xs font-extrabold text-white transition hover:bg-brand-red lg:inline-flex">
+    <a href="/formacion/admision" class="hidden shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-extrabold text-white transition hover:bg-brand-red-ink lg:inline-flex">
       Admisión <ArrowUpRight size={15} aria-hidden="true" />
     </a>
 
-    <button id="menu-open" type="button" class="rounded-full border border-ink/20 p-3 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-panel">
+    <button id="menu-open" type="button" class="rounded-full border border-ink/60 p-3 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-panel">
       <Menu size={20} aria-hidden="true" />
     </button>
   </div>
@@ -89,8 +89,8 @@ const isCurrent = (href: string) => {
   <div id="menu-backdrop" class="absolute inset-0 bg-ink/60"></div>
   <div class="absolute inset-y-0 right-0 flex w-[min(22rem,88vw)] translate-x-0 flex-col bg-ink text-white">
     <div class="flex items-center justify-between border-b border-white/15 px-6 py-5">
-      <Image src={logoOscuro} alt="Conservatorio de Música de Carabobo" width={150} class="h-10 w-auto" loading="eager" />
-      <button id="menu-close" type="button" class="rounded-full border border-white/30 p-2.5" aria-label="Cerrar menú">
+      <Image src={logoOscuro} alt="Conservatorio de Música de Carabobo" width={320} class="h-14 w-auto" loading="eager" />
+      <button id="menu-close" type="button" class="rounded-full border border-white/50 p-2.5" aria-label="Cerrar menú">
         <X size={18} aria-hidden="true" />
       </button>
     </div>

@@ -1,14 +1,17 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
 import { ROLES_PERSONA } from "../../lib/labels";
-import { ArrowUpRight, UserRound } from "@lucide/astro";
+import placeholder from "../../assets/personas/profile-placeholder.jpg";
+import { ArrowUpRight } from "@lucide/astro";
 
 const personas = (await getCollection("personas")).sort((a, b) => a.data.orden - b.data.orden);
-const docentes = personas.filter(({ data }) => data.rol === "docente");
-const equipo = personas.filter(({ data }) => data.rol !== "docente");
+const docentes = personas.filter(({ data }) => data.roles.includes("docente"));
+const equipo = personas.filter(({ data }) => data.roles.some((rol) => rol !== "docente"));
+const etiquetaRoles = (roles: string[]) => roles.map((rol) => ROLES_PERSONA[rol]).join(" · ");
 ---
 <BaseLayout
   title="Nuestra Gente"
@@ -25,22 +28,30 @@ const equipo = personas.filter(({ data }) => data.rol !== "docente");
   </section>
 
   <section class="container-shell py-24 md:py-32">
-    <SectionHeading eyebrow="Claustro" title="Docentes." description="Perfiles académicos y artísticos de nuestros profesores." />
-    <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {docentes.length > 0 && (
+      <>
+        <SectionHeading eyebrow="Claustro" title="Docentes." description="Perfiles académicos y artísticos de nuestros profesores." />
+        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {docentes.map((persona) => (
         <a href={`/nuestra-gente/${persona.id}`} class="group flex min-h-72 flex-col rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-1 hover:shadow-lift">
-          <span class="grid h-20 w-20 place-items-center rounded-full bg-surface text-muted" aria-hidden="true">
-            <UserRound size={36} stroke-width={1.4} />
-          </span>
-          <p class="eyebrow mt-8 text-muted">{ROLES_PERSONA[persona.data.rol]}</p>
+          <Image
+            src={persona.data.fotos[0]?.src ?? placeholder}
+            alt={persona.data.fotos[0]?.alt ?? `Fotografía oficial de ${persona.data.nombre} pendiente`}
+            width={160}
+            class="h-20 w-20 rounded-full object-cover"
+          />
+          <p class="eyebrow mt-8 text-muted">{etiquetaRoles(persona.data.roles)}</p>
           <h3 class="display-title mt-3 text-3xl leading-tight transition group-hover:text-brand-red">{persona.data.nombre}</h3>
+          {persona.data.cargo && <p class="mt-2 text-xs font-extrabold uppercase tracking-wide text-muted">{persona.data.cargo}</p>}
           <p class="mt-4 line-clamp-3 text-sm leading-7 text-muted">{persona.data.resumen}</p>
           <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-ink transition group-hover:text-brand-red">
             Ver perfil <ArrowUpRight size={16} aria-hidden="true" />
           </span>
         </a>
       ))}
-    </div>
+        </div>
+      </>
+    )}
 
     {equipo.length > 0 && (
       <div class="mt-20">
@@ -48,8 +59,15 @@ const equipo = personas.filter(({ data }) => data.rol !== "docente");
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {equipo.map((persona) => (
             <a href={`/nuestra-gente/${persona.id}`} class="group flex flex-col rounded-2xl border border-line bg-surface p-8 transition hover:-translate-y-1 hover:shadow-lift">
-              <p class="eyebrow text-muted">{ROLES_PERSONA[persona.data.rol]}</p>
+              <Image
+                src={persona.data.fotos[0]?.src ?? placeholder}
+                alt={persona.data.fotos[0]?.alt ?? `Fotografía oficial de ${persona.data.nombre} pendiente`}
+                width={112}
+                class="h-14 w-14 rounded-full object-cover"
+              />
+              <p class="eyebrow mt-5 text-muted">{etiquetaRoles(persona.data.roles)}</p>
               <h3 class="display-title mt-3 text-2xl leading-tight transition group-hover:text-brand-red">{persona.data.nombre}</h3>
+              {persona.data.cargo && <p class="mt-2 text-xs font-extrabold uppercase tracking-wide text-muted">{persona.data.cargo}</p>}
               <p class="mt-3 line-clamp-2 text-sm leading-7 text-muted">{persona.data.resumen}</p>
               <span class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold transition group-hover:text-brand-red">
                 Ver perfil <ArrowUpRight size={16} aria-hidden="true" />

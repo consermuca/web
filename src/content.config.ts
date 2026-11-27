@@ -39,10 +39,12 @@ const conciertos = defineCollection({
 
 const personas = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/personas" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     nombre: z.string(),
-    rol: z.enum(["docente", "administrativo", "directivo"]),
+    roles: z.array(z.enum(["docente", "administrativo", "directivo", "asesor"])).min(1),
+    cargo: z.string().optional(),
     resumen: z.string(),
+    fotos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
     catedras: z.array(reference("catedras")).default([]),
     redes: z.array(z.object({ etiqueta: z.string(), url: z.string().url() })).default([]),
     videos: z.array(z.object({ titulo: z.string(), url: z.string().url() })).default([]),
@@ -54,9 +56,11 @@ const catedras = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/catedras" }),
   schema: z.object({
     nombre: z.string(),
-    area: z.enum(["cuerdas", "vientos", "percusion", "teclado", "canto", "teoria", "otro"]),
+    area: z.enum(["cuerdas", "vientos", "percusion", "teclado", "canto", "teoria", "practica", "composicion", "otro"]),
+    programas: z.array(z.enum(["ordinario", "adulto"])).default(["ordinario"]),
+    disponible: z.boolean().default(true),
     objetivos: z.string(),
-    videoInspiracional: z.object({ titulo: z.string(), url: z.string().url() }).optional(),
+    videosInspiracionales: z.array(z.object({ titulo: z.string(), url: z.string().url() })).default([]),
     orden: z.number().default(99),
   }),
 });

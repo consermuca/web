@@ -1,8 +1,18 @@
 ---
 nombre: "Violín"
 area: "cuerdas"
-objetivos: "Objetivos de demostración: desarrollar la técnica instrumental, la lectura y la interpretación del repertorio para violín en sus distintos niveles. Pendiente de redacción oficial."
-orden: 1
+programas: ["ordinario"]
+disponible: true
+objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+videosInspiracionales:
+  - titulo: "Desmontando la orquesta: El violín (Escuela Superior de Música Reina Sofía)"
+    url: "https://www.youtube.com/watch?v=UgC4lqG3-50"
+orden: 20
 ---
 
-Contenido de demostración. La ficha oficial de la cátedra de Violín —programa, niveles y requisitos— se publicará cuando sea validada por la dirección académica del Conservatorio.
+Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+
+- Video inspiracional: serie «Desmontando la orquesta», Escuela Superior de Música Reina Sofía
+- Programa: Programa Ordinario
+
+**Pendiente:** objetivos general y específicos y programa analítico.

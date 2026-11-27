@@ -11,6 +11,7 @@ services:
     environment:
       HOST: 0.0.0.0
     init: true
+    command: sh -c "rm -f .astro/dev.json && bun run dev"
 
 volumes:
   node_modules:

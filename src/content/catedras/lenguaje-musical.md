@@ -1,8 +1,15 @@
 ---
 nombre: "Lenguaje Musical"
 area: "teoria"
-objetivos: "Objetivos de demostración: construir las bases de lectura, escritura, teoría y entrenamiento auditivo que sostienen toda la formación instrumental. Pendiente de redacción oficial."
-orden: 4
+programas: ["ordinario"]
+disponible: true
+objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+orden: 11
 ---
 
-Contenido de demostración. La ficha oficial de la cátedra de Lenguaje Musical se publicará cuando sea validada por la dirección académica del Conservatorio.
+Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+
+- Programa: Programa Ordinario
+- Niveles publicados: I a V
+
+**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.

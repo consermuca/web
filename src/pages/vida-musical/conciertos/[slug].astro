@@ -31,14 +31,14 @@ const esPasado = concierto.data.fecha < new Date();
       <h1 class="display-title text-5xl sm:text-6xl">{concierto.data.titulo}</h1>
       <dl class="mt-8 flex flex-col gap-3 text-base sm:flex-row sm:gap-10">
         <div class="flex items-center gap-3">
-          <CalendarDays size={20} class="shrink-0 text-brand-cyan" aria-hidden="true" />
+          <CalendarDays size={20} class="shrink-0 text-brand-cyan-ink" aria-hidden="true" />
           <div>
             <dt class="sr-only">Fecha y hora</dt>
             <dd class="font-semibold capitalize">{formatDateTime(concierto.data.fecha)}</dd>
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <MapPin size={20} class="shrink-0 text-brand-cyan" aria-hidden="true" />
+          <MapPin size={20} class="shrink-0 text-brand-cyan-ink" aria-hidden="true" />
           <div>
             <dt class="sr-only">Lugar</dt>
             <dd class="font-semibold">{concierto.data.lugar}</dd>
@@ -56,7 +56,7 @@ const esPasado = concierto.data.fecha < new Date();
           </div>
         </section>
         {concierto.data.youtube && (
-          <a href={concierto.data.youtube} target="_blank" rel="noopener noreferrer" class="group mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-red">
+          <a href={concierto.data.youtube} target="_blank" rel="noopener noreferrer" class="group mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
             <Play size={18} aria-hidden="true" /> Ver registro en YouTube <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         )}

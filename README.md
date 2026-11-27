@@ -39,6 +39,16 @@ bun run build    # build de producción
 bun run preview  # previsualizar build
 ```
 
+## Solución de problemas con Docker
+
+Si tras editar `src/content.config.ts` (schemas de las colecciones) el dev server sirve datos viejos o da errores 500 aunque `bun run build` pase, el caché de contenido en `.astro/` quedó viejo. Se resetea así:
+
+```bash
+docker compose down
+docker compose run --rm --no-deps web rm -rf /app/.astro
+docker compose up -d
+```
+
 ## Estructura
 
 ```text
@@ -54,9 +64,73 @@ src/
     └── global.css
 ```
 
+## Fotos de personas
+
+Las fotografías del equipo van en `src/content/personas/fotos/` y se referencian en el frontmatter de cada ficha:
+
+```yaml
+fotos:
+  - src: "./fotos/maria-vadell.jpg"
+    alt: "María Vadell, Directora General del Conservatorio"
+```
+
+La primera foto es la principal (tarjetas y cabecera de la ficha); las demás forman la galería al final de la ficha. Mientras no haya fotografía oficial, la web muestra un placeholder provisional.
+
+El campo `roles` es una lista: una misma persona puede ser docente y además directiva, asesora o administrativa (por ejemplo, `roles: ["docente", "directivo"]`). Cada persona tiene un solo perfil y aparecerá en todas las secciones de Nuestra Gente que correspondan a sus roles.
+
+## Cátedras
+
+El pensum vive en `src/content/catedras/`. Campos propios del frontmatter:
+
+- `area`: agrupa las tarjetas en la página de Formación (`teoria`, `cuerdas`, `vientos`, `teclado`, `percusion`, `canto`, `practica`, `composicion`, `otro`).
+- `programas`: lista con `ordinario` y/o `adulto`; la página de Formación agrupa por programa.
+- `disponible: false`: muestra el aviso "No disponible" (p. ej. Arpa Clásica y Canto Lírico, según el pensum publicado).
+- `videosInspiracionales`: lista de videos curados (`titulo` + `url`) que se muestran en la ficha de la cátedra.
+
+La asignación docente se hace desde la ficha de cada persona (campo `catedras`); la página de la cátedra lista automáticamente a quienes la imparten.
+
+## Contraste de color
+
+Objetivo: WCAG 2.2 AA. Texto normal ≥ 4,5:1; texto grande e íconos o controles ≥ 3:1. La accesibilidad prevalece sobre conservar un color de marca (`SKILLS/SKILL.md:108-127`).
+
+Los colores base del pentagrama y los logotipos no se cambiaron. Se añadieron variantes para texto e íconos sobre fondos claros en `src/styles/global.css`:
+
+| Token | Valor | Uso | Ratio comprobado |
+| --- | --- | --- | --- |
+| `--color-brand-cyan-ink` | `#006d8f` | Texto e íconos sobre papel, superficie y `cyan/10` | 5,86 / 5,32 / 5,30 |
+| `--color-brand-orange-ink` | `#a34f00` | Texto sobre papel, superficie y `orange/10` | 5,71 / 5,19 / 5,22 |
+| `--color-brand-red-ink` | `#c4161c` | Hover sobre superficie | 5,48 |
+| `--color-brand-green-ink` | `#16743f` | Texto sobre papel | 5,83 |
+
+Cambios aplicados:
+
+- Texto secundario del footer: `text-white/40` → `text-white/55` (3,72:1 → 6,24:1 sobre tinta).
+- Cian: eyebrows, círculos de íconos, íconos de fecha y lugar, subrayado de la playlist. Antes 2,60–2,88:1; ahora 5,30–5,86:1.
+- Naranja: avisos de demostración y eyebrows. Antes 2,39–2,62:1; ahora 5,22–5,71:1.
+- Rojo: hover del submenú sobre superficie. Antes 4,32:1; ahora 5,48:1.
+- Verde: eyebrow «Normativa». Antes 3,54:1; ahora 5,83:1.
+- Botones negros: fondo tinta, texto blanco y `hover:bg-brand-red-ink`; blanco sobre rojo oscuro 6,04:1. Los 3 enlaces sobre superficie usan el mismo hover (5,48:1).
+- Botones amarillos: fondo amarillo y texto tinta, 16,04:1.
+- Causa del texto negro en botones: `a { color: inherit }` y `button { font: inherit }` estaban fuera de `@layer base`; esas reglas sin capa ganaban a `.text-white` y `.text-sm`. Ahora viven en `@layer base`, así que prevalecen las utilidades.
+- Etiquetas de botón: `text-xs` → `text-sm` en el header, el enlace del footer y los filtros de Notas.
+- Bordes de botón: `ink/20` → `ink/60` (1,59 → 5,44) y `white/30|35` → `white/50` (5,32 sobre tinta).
+- Se conservaron los íconos verdes (3,15:1 o más, suficiente para gráficos) y el amarillo sobre tinta (16,04:1). La hipótesis de amarillo sobre papel se descartó: `notas/index.astro:18` está dentro de una sección `bg-ink`.
+
+Diferido: `--color-line` queda en 1,29:1 sobre papel y 1,17:1 sobre superficie. Las tarjetas no dependen solo del borde para identificarse; si un control futuro usa el borde como único indicador, hay que oscurecer ese token.
+
+Verificación ejecutada:
+
+```bash
+docker compose run --rm --no-deps web bun run check
+docker compose run --rm --no-deps web bun run build
+git diff --check
+```
+
+Resultados: `check` con 0 errores y 0 warnings (72 hints ya existentes por deprecaciones), `build` con 117 páginas, `git diff --check` limpio. El CSS compilado contiene los cuatro tokens y sus utilidades, incluidas `hover:text-brand-red-ink`, `hover:bg-brand-red-ink`, `border-ink/60` y `border-white/50`. Los resets de `a` y `button` quedan dentro de `@layer base`.
+
 ## Antes de publicar
 
-1. Reemplazar el monograma provisional del header por el logotipo oficial entregado por el Conservatorio. No reconstruir ni alterar el logo.
+1. El header y el footer ya usan el logotipo oficial (copias de trabajo en `src/assets/brand/`, con el margen transparente recortado; los originales intactos están en `SKILLS/assets/`). Verificar la legibilidad en los tamaños finales.
 2. Confirmar correo, teléfono, dirección, redes sociales y enlaces institucionales. El correo del CTA es provisional.
 3. Sustituir los textos de ejemplo por información institucional validada.
 4. Añadir fotografías autorizadas de clases, docentes, estudiantes, instrumentos, ensambles y conciertos.

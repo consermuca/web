@@ -1,8 +1,16 @@
 ---
-nombre: "Canto"
+nombre: "Canto Lírico"
 area: "canto"
-objetivos: "Objetivos de demostración: desarrollar la técnica vocal, la afinación y la interpretación escénica en formatos solistas y colectivos. Pendiente de redacción oficial."
-orden: 3
+programas: ["ordinario"]
+disponible: false
+objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+orden: 60
 ---
 
-Contenido de demostración. La ficha oficial de la cátedra de Canto se publicará cuando sea validada por la dirección académica del Conservatorio.
+Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+
+- Programa: Programa Ordinario
+- Disponibilidad: no disponible actualmente, según el pensum publicado
+- Nota: El pensum lo marca como «no disponible» actualmente.
+
+**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.

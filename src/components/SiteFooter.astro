@@ -34,20 +34,20 @@ const columns = [
   <div class="container-shell grid gap-12 py-16 md:grid-cols-[1.2fr_2fr] md:py-20">
     <div>
       <a href="/" class="inline-block" aria-label="Conservatorio de Música de Carabobo, inicio">
-        <Image src={logoOscuro} alt="Conservatorio de Música de Carabobo" width={210} class="h-16 w-auto" loading="lazy" />
+        <Image src={logoOscuro} alt="Conservatorio de Música de Carabobo" width={480} class="h-24 w-auto" loading="lazy" />
       </a>
       <p class="mt-6 max-w-xs text-sm leading-7 text-white/55">
         Formación musical, excelencia académica y sensibilidad artística en el estado Carabobo, Venezuela.
       </p>
       <!-- TODO: sustituir por datos de contacto oficiales verificados -->
-      <p class="mt-6 text-xs leading-6 text-white/40">
+      <p class="mt-6 text-xs leading-6 text-white/55">
         Dirección, teléfono y correo institucional: pendientes de confirmación oficial.
       </p>
     </div>
     <nav class="grid gap-10 sm:grid-cols-3" aria-label="Navegación del pie de página">
       {columns.map((col) => (
         <div>
-          <p class="eyebrow text-white/40">{col.title}</p>
+          <p class="eyebrow text-white/55">{col.title}</p>
           <ul class="mt-5 flex flex-col gap-3">
             {col.links.map((link) => (
               <li>
@@ -62,9 +62,9 @@ const columns = [
     </nav>
   </div>
   <div class="border-t border-white/10">
-    <div class="container-shell flex flex-col justify-between gap-4 py-6 text-xs text-white/40 sm:flex-row sm:items-center">
+    <div class="container-shell flex flex-col justify-between gap-4 py-6 text-xs text-white/55 sm:flex-row sm:items-center">
       <p>© {new Date().getFullYear()} Conservatorio de Música de Carabobo. Todos los derechos reservados.</p>
-      <a href="/formacion/admision" class="inline-flex w-fit items-center gap-2 font-bold text-white/70 transition hover:text-brand-yellow">
+      <a href="/formacion/admision" class="inline-flex w-fit items-center gap-2 text-sm font-bold text-white/70 transition hover:text-brand-yellow">
         Proceso de admisión <ArrowUpRight size={14} aria-hidden="true" />
       </a>
     </div>

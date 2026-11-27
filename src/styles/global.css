@@ -9,6 +9,10 @@
   --color-brand-yellow: #f2eb0b;
   --color-brand-green: #029d4a;
   --color-brand-orange: #eb8722;
+  --color-brand-cyan-ink: #006d8f;
+  --color-brand-orange-ink: #a34f00;
+  --color-brand-red-ink: #c4161c;
+  --color-brand-green-ink: #16743f;
 
   /* Semánticos de interfaz (propuesta del sistema web, independientes de la marca) */
   --color-surface: #f5f4ef;
@@ -39,8 +43,10 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; }
-a { color: inherit; text-decoration: none; }
-button, input, textarea, select { font: inherit; }
+@layer base {
+  a { color: inherit; text-decoration: none; }
+  button, input, textarea, select { font: inherit; }
+}
 ::selection { background: #f2eb0b; color: #040708; }
 
 :focus-visible {

@@ -25,11 +25,11 @@ const tags = [...new Set(notas.flatMap((nota) => nota.data.tags))].sort((a, b) =
 
   <section class="container-shell py-24 md:py-32">
     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por etiqueta">
-      <button type="button" class="tag-filter rounded-full bg-ink px-4 py-2 text-xs font-extrabold text-white transition" data-filter="all" aria-pressed="true">
+      <button type="button" class="tag-filter rounded-full bg-ink px-4 py-2 text-sm font-extrabold text-white transition" data-filter="all" aria-pressed="true">
         Todas
       </button>
       {tags.map((tag) => (
-        <button type="button" class="tag-filter rounded-full bg-surface px-4 py-2 text-xs font-extrabold text-muted transition hover:bg-brand-yellow/40 hover:text-ink" data-filter={tag} aria-pressed="false">
+        <button type="button" class="tag-filter rounded-full bg-surface px-4 py-2 text-sm font-extrabold text-muted transition hover:bg-brand-yellow/40 hover:text-ink" data-filter={tag} aria-pressed="false">
           #{tag}
         </button>
       ))}

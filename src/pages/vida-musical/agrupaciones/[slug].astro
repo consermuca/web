@@ -29,7 +29,7 @@ const pasados = conciertosRelacionados.filter(({ data }) => data.fecha < ahora).
     </a>
 
     <header class="mt-10 max-w-3xl">
-      <p class="eyebrow mb-4 text-brand-cyan">{TIPOS_AGRUPACION[agrupacion.data.tipo]}</p>
+      <p class="eyebrow mb-4 text-brand-cyan-ink">{TIPOS_AGRUPACION[agrupacion.data.tipo]}</p>
       <h1 class="display-title text-5xl sm:text-6xl">{agrupacion.data.nombre}</h1>
     </header>
 
@@ -68,7 +68,7 @@ const pasados = conciertosRelacionados.filter(({ data }) => data.fecha < ahora).
             <ul class="mt-5 flex flex-col gap-3">
               {agrupacion.data.youtube.map((video) => (
                 <li>
-                  <a href={video.url} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-red hover:text-white">
+                  <a href={video.url} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-red-ink hover:text-white">
                     {video.titulo}
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
