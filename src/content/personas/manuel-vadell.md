@@ -4,7 +4,9 @@ cargo: "Director de la Orquesta de Práctica Inicial del Consermuca"
 roles: ["docente"]
 resumen: "Docente de Violín, Música de Cámara del Conservatorio de Música de Carabobo."
 catedras: ["violin", "musica-de-camara"]
-fotos: []
+fotos:
+  - src: "./fotos/manuel-vadell/01.webp"
+    alt: "Retrato de Manuel Vadell"
 orden: 36
 ---
 

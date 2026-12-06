@@ -8,6 +8,9 @@ videosInspiracionales:
   - titulo: "Desmontando la orquesta: El fagot (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=buP64GVhUAA"
 orden: 33
+fotos:
+  - src: "./fotos/fagot/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Fagot"
 ---
 
 ### Descripción

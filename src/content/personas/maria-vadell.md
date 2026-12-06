@@ -4,7 +4,9 @@ roles: ["directivo", "docente"]
 cargo: "Directora General"
 resumen: "Directora General del Conservatorio de Música de Carabobo y docente de la cátedra de Violín. Su gestión impulsó la consolidación institucional y el reconocimiento oficial de los estudios."
 catedras: ["violin"]
-fotos: []
+fotos:
+  - src: "./fotos/maria-vadell/01.webp"
+    alt: "Retrato de María Vadell"
 orden: 1
 ---
 

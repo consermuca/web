@@ -1,0 +1,110 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
+
+interface Foto {
+  src: ImageMetadata;
+  alt: string;
+}
+
+interface Props {
+  fotos: Foto[];
+  label: string;
+}
+
+const { fotos, label } = Astro.props;
+---
+{fotos.length === 1 && (
+  <figure class="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
+    <Image
+      src={fotos[0].src}
+      alt={fotos[0].alt}
+      width={1200}
+      loading="eager"
+      class="h-full w-full object-contain"
+    />
+  </figure>
+)}
+
+{fotos.length > 1 && (
+  <div class="relative" data-carousel role="region" aria-roledescription="carrusel" aria-label={label}>
+    <ul class="flex snap-x snap-mandatory overflow-x-auto" data-carousel-track>
+      {fotos.map((foto, index) => (
+        <li
+          class="w-full shrink-0 snap-center"
+          role="group"
+          aria-roledescription="diapositiva"
+          aria-label={`${index + 1} de ${fotos.length}`}
+        >
+          <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
+            <Image
+              src={foto.src}
+              alt={foto.alt}
+              width={1200}
+              loading={index === 0 ? "eager" : "lazy"}
+              class="h-full w-full object-contain"
+            />
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-4 flex items-center justify-between gap-4">
+      <p class="text-xs font-extrabold uppercase tracking-wide text-muted" data-carousel-status aria-live="polite">
+        1 / {fotos.length}
+      </p>
+      <div class="flex gap-2">
+        <button
+          type="button"
+          class="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-ink transition hover:bg-brand-yellow/40 disabled:pointer-events-none disabled:opacity-40"
+          aria-label="Imagen anterior"
+          data-carousel-prev
+        >
+          <ChevronLeft size={18} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          class="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-ink transition hover:bg-brand-yellow/40 disabled:pointer-events-none disabled:opacity-40"
+          aria-label="Imagen siguiente"
+          data-carousel-next
+        >
+          <ChevronRight size={18} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");
+    const prev = carousel.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+    const next = carousel.querySelector<HTMLButtonElement>("[data-carousel-next]");
+    const status = carousel.querySelector<HTMLElement>("[data-carousel-status]");
+    if (!track || !prev || !next || !status) return;
+
+    const total = track.children.length;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const currentIndex = () => Math.round(track.scrollLeft / track.clientWidth);
+
+    const update = () => {
+      const index = Math.min(total - 1, Math.max(0, currentIndex()));
+      status.textContent = `${index + 1} / ${total}`;
+      prev.disabled = index === 0;
+      next.disabled = index === total - 1;
+    };
+
+    const goTo = (index: number) => {
+      const target = Math.min(total - 1, Math.max(0, index));
+      track.scrollTo({
+        left: target * track.clientWidth,
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    };
+
+    prev.addEventListener("click", () => goTo(currentIndex() - 1));
+    next.addEventListener("click", () => goTo(currentIndex() + 1));
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    update();
+  });
+</script>

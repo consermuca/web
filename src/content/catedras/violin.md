@@ -8,6 +8,11 @@ videosInspiracionales:
   - titulo: "Desmontando la orquesta: El violín (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=UgC4lqG3-50"
 orden: 20
+fotos:
+  - src: "./fotos/violin/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Violín, imagen 1 de 2"
+  - src: "./fotos/violin/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Violín, imagen 2 de 2"
 ---
 
 ### Descripción

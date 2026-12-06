@@ -25,6 +25,18 @@ export const AREAS_CATEDRA: Record<string, string> = {
   otro: "Otros instrumentos",
 };
 
+export const EMOJI_AREA: Record<string, string> = {
+  cuerdas: "🎻",
+  vientos: "🎷",
+  percusion: "🥁",
+  teclado: "🎹",
+  canto: "🎤",
+  teoria: "🎼",
+  practica: "🎶",
+  composicion: "✍️",
+  otro: "🪗",
+};
+
 export const PROGRAMAS_CATEDRA: Record<string, string> = {
   ordinario: "Programa Ordinario",
   adulto: "Programa Adulto",

@@ -8,6 +8,11 @@ videosInspiracionales:
   - titulo: "Desmontando la orquesta: La flauta (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=su-gcWEq1fU"
 orden: 30
+fotos:
+  - src: "./fotos/flauta-transversa/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Flauta Transversa, imagen 1 de 2"
+  - src: "./fotos/flauta-transversa/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Flauta Transversa, imagen 2 de 2"
 ---
 
 ### Descripción

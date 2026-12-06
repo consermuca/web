@@ -8,6 +8,11 @@ videosInspiracionales:
   - titulo: "Desmontando la orquesta: El clarinete (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=M3pO8tDkbjM"
 orden: 32
+fotos:
+  - src: "./fotos/clarinete/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Clarinete, imagen 1 de 2"
+  - src: "./fotos/clarinete/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Clarinete, imagen 2 de 2"
 ---
 
 ### Descripción

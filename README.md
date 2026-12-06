@@ -66,15 +66,15 @@ src/
 
 ## Fotos de personas
 
-Las fotografías del equipo van en `src/content/personas/fotos/` y se referencian en el frontmatter de cada ficha:
+Las fotografías del equipo van en `src/content/personas/fotos/<persona-id>/` y se referencian en el frontmatter de cada ficha:
 
 ```yaml
 fotos:
-  - src: "./fotos/maria-vadell.jpg"
-    alt: "María Vadell, Directora General del Conservatorio"
+  - src: "./fotos/maria-vadell/01.webp"
+    alt: "Retrato de María Vadell"
 ```
 
-La primera foto es la principal (tarjetas y cabecera de la ficha); las demás forman la galería al final de la ficha. Mientras no haya fotografía oficial, la web muestra un placeholder provisional.
+La primera foto es la principal (tarjetas, cabecera y fila de profesores de la cátedra); las demás forman la galería al final de la ficha. Mientras no haya fotografía oficial, la web muestra un placeholder provisional.
 
 El campo `roles` es una lista: una misma persona puede ser docente y además directiva, asesora o administrativa (por ejemplo, `roles: ["docente", "directivo"]`). Cada persona tiene un solo perfil y aparecerá en todas las secciones de Nuestra Gente que correspondan a sus roles.
 
@@ -86,6 +86,9 @@ El pensum vive en `src/content/catedras/`. Campos propios del frontmatter:
 - `programas`: lista con `ordinario`, `adulto` y/o `composicion`; la página de Formación agrupa por programa.
 - `disponible: false`: muestra el aviso "No disponible" (p. ej. Arpa Clásica y Canto Lírico, según el pensum publicado).
 - `videosInspiracionales`: lista de videos curados (`titulo` + `url`) que se muestran en la ficha de la cátedra.
+- `fotos`: lista de imágenes en `src/content/catedras/fotos/<catedra-id>/` con `src` y `alt`. La primera imagen aparece en la tarjeta y, si hay dos o más, la ficha muestra un carrusel bajo el encabezado. Sin fotos, la tarjeta usa un emoji por área.
+
+Las imágenes de cátedra son ilustrativas: no deben presentarse como fotografías institucionales. Usar solo archivos con licencia o autorización confirmada; las dudas se dejan fuera hasta verificarlas.
 
 La asignación docente se hace desde la ficha de cada persona (campo `catedras`); la página de la cátedra lista automáticamente a quienes la imparten.
 

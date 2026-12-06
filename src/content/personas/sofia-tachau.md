@@ -3,7 +3,9 @@ nombre: "Sofía Tachau"
 roles: ["docente"]
 resumen: "Docente de Viola del Conservatorio de Música de Carabobo."
 catedras: ["viola"]
-fotos: []
+fotos:
+  - src: "./fotos/sofia-tachau/01.webp"
+    alt: "Retrato de Sofía Tachau"
 orden: 43
 ---
 

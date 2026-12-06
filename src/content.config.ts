@@ -54,11 +54,12 @@ const personas = defineCollection({
 
 const catedras = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/catedras" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     nombre: z.string(),
     area: z.enum(["cuerdas", "vientos", "percusion", "teclado", "canto", "teoria", "practica", "composicion", "otro"]),
     programas: z.array(z.enum(["ordinario", "adulto", "composicion"])).default(["ordinario"]),
     disponible: z.boolean().default(true),
+    fotos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
     objetivos: z.string(),
     videosInspiracionales: z.array(z.object({ titulo: z.string(), url: z.string().url() })).default([]),
     orden: z.number().default(99),

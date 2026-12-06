@@ -8,6 +8,11 @@ videosInspiracionales:
   - titulo: "Desmontando la orquesta: El violonchelo (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=dG8KKFOj6Ek"
 orden: 22
+fotos:
+  - src: "./fotos/violonchelo/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Violonchelo, imagen 1 de 2"
+  - src: "./fotos/violonchelo/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Violonchelo, imagen 2 de 2"
 ---
 
 ### Descripción

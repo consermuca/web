@@ -8,6 +8,11 @@ videosInspiracionales:
   - titulo: "Desmontando la orquesta: La viola (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=YxbpmYRAg2s"
 orden: 21
+fotos:
+  - src: "./fotos/viola/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Viola, imagen 1 de 2"
+  - src: "./fotos/viola/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Viola, imagen 2 de 2"
 ---
 
 ### Descripción
