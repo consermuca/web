@@ -10,6 +10,11 @@ videosInspiracionales:
   - titulo: "El cuatro venezolano"
     url: "https://www.youtube.com/watch?v=43jM4_eXjPE"
 orden: 24
+fotos:
+  - src: "./fotos/cuatro-academico/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Cuatro Académico, imagen 1 de 2."
+  - src: "./fotos/cuatro-academico/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Cuatro Académico, imagen 2 de 2."
 ---
 
 ### Descripción

@@ -10,6 +10,11 @@ videosInspiracionales:
   - titulo: "La trompeta"
     url: "https://www.youtube.com/watch?v=V8kE8wJucwE"
 orden: 34
+fotos:
+  - src: "./fotos/trompeta/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Trompeta, imagen 1 de 2."
+  - src: "./fotos/trompeta/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Trompeta, imagen 2 de 2."
 ---
 
 ### Descripción

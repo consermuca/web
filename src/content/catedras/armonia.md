@@ -5,6 +5,9 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Comprender cómo se organizan y relacionan los sonidos simultáneos para construir la armonía musical."
 orden: 3
+fotos:
+  - src: "./fotos/armonia/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Armonía."
 ---
 
 ### Descripción

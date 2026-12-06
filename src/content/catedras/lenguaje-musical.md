@@ -5,6 +5,9 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar la capacidad de leer, escribir, escuchar e interpretar música mediante el dominio progresivo de su lenguaje."
 orden: 2
+fotos:
+  - src: "./fotos/lenguaje-musical/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Lenguaje Musical."
 ---
 
 ### Descripción

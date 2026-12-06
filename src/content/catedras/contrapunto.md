@@ -5,6 +5,9 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar la capacidad de construir y comprender líneas melódicas independientes que funcionan de manera coordinada."
 orden: 4
+fotos:
+  - src: "./fotos/contrapunto/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Contrapunto."
 ---
 
 ### Descripción

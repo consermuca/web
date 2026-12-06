@@ -10,6 +10,11 @@ videosInspiracionales:
   - titulo: "Alirio Díaz — «Como llora una estrella» (A. Carrillo)"
     url: "https://www.youtube.com/watch?v=yYYtkkGtlv8"
 orden: 25
+fotos:
+  - src: "./fotos/guitarra-acustica/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Guitarra Acústica, imagen 1 de 2."
+  - src: "./fotos/guitarra-acustica/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Guitarra Acústica, imagen 2 de 2."
 ---
 
 ### Descripción

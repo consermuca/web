@@ -5,6 +5,11 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar las capacidades auditivas, rítmicas y expresivas necesarias para comenzar el aprendizaje musical."
 orden: 1
+fotos:
+  - src: "./fotos/iniciacion-musical/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 1 de 2."
+  - src: "./fotos/iniciacion-musical/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 2 de 2."
 ---
 
 ### Descripción

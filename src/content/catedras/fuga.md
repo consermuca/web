@@ -5,6 +5,9 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Comprender y aplicar los procedimientos de imitación y desarrollo temático propios de la fuga."
 orden: 7
+fotos:
+  - src: "./fotos/fuga/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Fuga."
 ---
 
 ### Descripción

@@ -15,10 +15,11 @@ const notas = defineCollection({
 
 const agrupaciones = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/agrupaciones" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     nombre: z.string(),
     tipo: z.enum(["orquesta", "coro", "ensamble", "camara"]),
     dotacion: z.string(),
+    fotos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
     catedras: z.array(reference("catedras")).default([]),
     youtube: z.array(z.object({ titulo: z.string(), url: z.string().url() })).default([]),
     orden: z.number().default(99),

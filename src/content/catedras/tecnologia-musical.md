@@ -5,6 +5,9 @@ programas: ["composicion"]
 disponible: true
 objetivos: "Utilizar herramientas y recursos tecnológicos para desarrollar actividades de grabación, edición, notación, procesamiento y producción musical, aplicándolos a las necesidades del estudio y la creación."
 orden: 84
+fotos:
+  - src: "./fotos/tecnologia-musical/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Tecnología Musical."
 ---
 
 ### Descripción

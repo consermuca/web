@@ -5,6 +5,9 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Comprender la evolución de la música y su relación con los contextos históricos, sociales y culturales."
 orden: 8
+fotos:
+  - src: "./fotos/historia-de-la-musica/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Historia de la Música."
 ---
 
 ### Descripción

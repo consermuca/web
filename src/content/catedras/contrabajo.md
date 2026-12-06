@@ -10,9 +10,9 @@ videosInspiracionales:
 orden: 23
 fotos:
   - src: "./fotos/contrabajo/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Contrabajo, imagen 1 de 2"
+    alt: "Imagen ilustrativa de la cátedra de Contrabajo, imagen 1 de 2."
   - src: "./fotos/contrabajo/02.webp"
-    alt: "Imagen ilustrativa de la cátedra de Contrabajo, imagen 2 de 2"
+    alt: "Imagen ilustrativa de la cátedra de Contrabajo, imagen 2 de 2."
 ---
 
 ### Descripción

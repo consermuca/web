@@ -10,7 +10,9 @@ videosInspiracionales:
 orden: 33
 fotos:
   - src: "./fotos/fagot/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Fagot"
+    alt: "Imagen ilustrativa de la cátedra de Fagot, imagen 1 de 2."
+  - src: "./fotos/fagot/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Fagot, imagen 2 de 2."
 ---
 
 ### Descripción

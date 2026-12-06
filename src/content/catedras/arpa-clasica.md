@@ -5,6 +5,11 @@ programas: ["ordinario"]
 disponible: false
 objetivos: "Desarrollar la técnica del arpa clásica y la capacidad de interpretar repertorio con control sonoro, precisión y expresividad."
 orden: 26
+fotos:
+  - src: "./fotos/arpa-clasica/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Arpa Clásica, imagen 1 de 2."
+  - src: "./fotos/arpa-clasica/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Arpa Clásica, imagen 2 de 2."
 ---
 
 ### Descripción

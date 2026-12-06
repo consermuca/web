@@ -10,9 +10,9 @@ videosInspiracionales:
 orden: 30
 fotos:
   - src: "./fotos/flauta-transversa/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Flauta Transversa, imagen 1 de 2"
+    alt: "Imagen ilustrativa de la cátedra de Flauta Transversa, imagen 1 de 2."
   - src: "./fotos/flauta-transversa/02.webp"
-    alt: "Imagen ilustrativa de la cátedra de Flauta Transversa, imagen 2 de 2"
+    alt: "Imagen ilustrativa de la cátedra de Flauta Transversa, imagen 2 de 2."
 ---
 
 ### Descripción

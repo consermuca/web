@@ -12,6 +12,11 @@ videosInspiracionales:
   - titulo: "La percusión"
     url: "https://www.youtube.com/watch?v=8wN5p4L0lD8"
 orden: 50
+fotos:
+  - src: "./fotos/percusion/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Percusión, imagen 1 de 2."
+  - src: "./fotos/percusion/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Percusión, imagen 2 de 2."
 ---
 
 ### Descripción

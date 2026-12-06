@@ -12,6 +12,11 @@ videosInspiracionales:
   - titulo: "Explicación piano: sonidos agudos y graves"
     url: "https://www.youtube.com/watch?v=OGe6SQz6fgM"
 orden: 40
+fotos:
+  - src: "./fotos/piano/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Piano, imagen 1 de 2."
+  - src: "./fotos/piano/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Piano, imagen 2 de 2."
 ---
 
 ### Descripción

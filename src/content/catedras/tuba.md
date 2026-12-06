@@ -8,6 +8,11 @@ videosInspiracionales:
   - titulo: "La tuba"
     url: "https://www.youtube.com/watch?v=L8y-9yimD3s"
 orden: 37
+fotos:
+  - src: "./fotos/tuba/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Tuba, imagen 1 de 2."
+  - src: "./fotos/tuba/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Tuba, imagen 2 de 2."
 ---
 
 ### Descripción

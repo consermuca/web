@@ -2,7 +2,7 @@
 titulo: "Concierto de demostración: Encuentro de cátedras"
 fecha: 2026-10-18T16:00:00-04:00
 lugar: "Auditorio principal (sede por confirmar)"
-agrupaciones: ["orquesta-sinfonica"]
+agrupaciones: ["orquesta-sinfonica-del-cmc"]
 catedras: ["violin", "piano", "lenguaje-musical"]
 ---
 

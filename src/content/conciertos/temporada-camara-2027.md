@@ -2,7 +2,7 @@
 titulo: "Concierto de demostración: Temporada de cámara"
 fecha: 2027-02-21T16:00:00-04:00
 lugar: "Sala de cámara (sede por confirmar)"
-agrupaciones: ["ensamble-camara"]
+agrupaciones: ["ensamble-de-cuerdas-pulsadas"]
 catedras: ["piano"]
 ---
 

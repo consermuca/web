@@ -5,6 +5,15 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar la capacidad de interpretar repertorio en pequeños conjuntos mediante la escucha, la coordinación y la comunicación musical."
 orden: 72
+fotos:
+  - src: "./fotos/musica-de-camara/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Música de Cámara, imagen 1 de 4."
+  - src: "./fotos/musica-de-camara/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Música de Cámara, imagen 2 de 4."
+  - src: "./fotos/musica-de-camara/03.webp"
+    alt: "Imagen ilustrativa de la cátedra de Música de Cámara, imagen 3 de 4."
+  - src: "./fotos/musica-de-camara/04.webp"
+    alt: "Imagen ilustrativa de la cátedra de Música de Cámara, imagen 4 de 4."
 ---
 
 ### Descripción

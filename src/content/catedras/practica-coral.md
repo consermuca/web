@@ -5,6 +5,9 @@ programas: ["ordinario", "adulto"]
 disponible: true
 objetivos: "Desarrollar las capacidades auditivas, vocales y musicales mediante el entrenamiento auditivo y la participación progresiva en agrupaciones corales."
 orden: 70
+fotos:
+  - src: "./fotos/practica-coral/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Práctica Coral."
 ---
 
 ### Descripción

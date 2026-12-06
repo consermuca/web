@@ -5,6 +5,11 @@ programas: ["ordinario"]
 disponible: false
 objetivos: "Desarrollar la técnica vocal y la capacidad de interpretar repertorio lírico con control de la respiración, afinación y expresividad."
 orden: 60
+fotos:
+  - src: "./fotos/canto/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Canto Lírico, imagen 1 de 2."
+  - src: "./fotos/canto/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Canto Lírico, imagen 2 de 2."
 ---
 
 ### Descripción

@@ -2,7 +2,7 @@
 titulo: "Concierto de demostración: Gala de cierre de año"
 fecha: 2026-12-12T17:00:00-04:00
 lugar: "Sala de conciertos (sede por confirmar)"
-agrupaciones: ["orquesta-sinfonica", "coro"]
+agrupaciones: ["orquesta-sinfonica-del-cmc", "coro-voces-mixtas"]
 catedras: ["violin", "canto"]
 ---
 

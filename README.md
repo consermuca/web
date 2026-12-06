@@ -88,9 +88,21 @@ El pensum vive en `src/content/catedras/`. Campos propios del frontmatter:
 - `videosInspiracionales`: lista de videos curados (`titulo` + `url`) que se muestran en la ficha de la cátedra.
 - `fotos`: lista de imágenes en `src/content/catedras/fotos/<catedra-id>/` con `src` y `alt`. La primera imagen aparece en la tarjeta y, si hay dos o más, la ficha muestra un carrusel bajo el encabezado. Sin fotos, la tarjeta usa un emoji por área.
 
-Las imágenes de cátedra son ilustrativas: no deben presentarse como fotografías institucionales. Usar solo archivos con licencia o autorización confirmada; las dudas se dejan fuera hasta verificarlas.
+Las imágenes de cátedra son ilustrativas y no sustituyen el archivo fotográfico oficial.
 
 La asignación docente se hace desde la ficha de cada persona (campo `catedras`); la página de la cátedra lista automáticamente a quienes la imparten.
+
+## Agrupaciones
+
+Las fotografías de agrupaciones van en `src/content/agrupaciones/fotos/<agrupacion-id>/` y se referencian en el frontmatter:
+
+```yaml
+fotos:
+  - src: "./fotos/coro-voces-mixtas/01.webp"
+    alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 1 de 2."
+```
+
+La primera foto aparece en la tarjeta de Vida Musical y, si hay dos o más, la ficha muestra un carrusel bajo el encabezado. Las agrupaciones sin foto usan un icono provisional.
 
 ## Contraste de color
 
@@ -129,14 +141,14 @@ docker compose run --rm --no-deps web bun run build
 git diff --check
 ```
 
-Resultados: `check` con 0 errores y 0 warnings (72 hints ya existentes por deprecaciones), `build` con 117 páginas, `git diff --check` limpio. El CSS compilado contiene los cuatro tokens y sus utilidades, incluidas `hover:text-brand-red-ink`, `hover:bg-brand-red-ink`, `border-ink/60` y `border-white/50`. Los resets de `a` y `button` quedan dentro de `@layer base`.
+Resultados: `check` con 0 errores y 0 warnings (78 hints ya existentes por deprecaciones), `build` con 120 páginas, `git diff --check` limpio. El CSS compilado contiene los cuatro tokens y sus utilidades, incluidas `hover:text-brand-red-ink`, `hover:bg-brand-red-ink`, `border-ink/60` y `border-white/50`. Los resets de `a` y `button` quedan dentro de `@layer base`.
 
 ## Antes de publicar
 
 1. El header y el footer ya usan el logotipo oficial (copias de trabajo en `src/assets/brand/`, con el margen transparente recortado; los originales intactos están en `SKILLS/assets/`). Verificar la legibilidad en los tamaños finales.
 2. Confirmar correo, teléfono, dirección, redes sociales y enlaces institucionales. El correo del CTA es provisional.
 3. Sustituir los textos de ejemplo por información institucional validada.
-4. Añadir fotografías autorizadas de clases, docentes, estudiantes, instrumentos, ensambles y conciertos.
+4. Revisar y sustituir las fotografías por el archivo oficial del Conservatorio cuando esté disponible.
 5. Confirmar oferta académica, edades, requisitos, calendario y proceso de admisión.
 6. Añadir páginas interiores (institución, oferta académica, admisiones, noticias/agenda, contacto).
 7. Revisar contraste, navegación por teclado, textos alternativos, formularios y políticas de privacidad.

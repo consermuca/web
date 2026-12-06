@@ -10,6 +10,11 @@ videosInspiracionales:
   - titulo: "¿Estás satisfecho con tu sonido? 3 claves para saberlo de verdad"
     url: "https://www.youtube.com/watch?v=W3AKFh4jl7E"
 orden: 38
+fotos:
+  - src: "./fotos/saxofon/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Saxofón, imagen 1 de 2."
+  - src: "./fotos/saxofon/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Saxofón, imagen 2 de 2."
 ---
 
 ### Descripción

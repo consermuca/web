@@ -8,6 +8,11 @@ videosInspiracionales:
   - titulo: "Desmontando la orquesta: El oboe (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=DKisWH6YQAg"
 orden: 31
+fotos:
+  - src: "./fotos/oboe/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Oboe, imagen 1 de 2."
+  - src: "./fotos/oboe/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Oboe, imagen 2 de 2."
 ---
 
 ### Descripción

@@ -5,6 +5,9 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar una comprensión crítica de la música como expresión artística y experiencia estética."
 orden: 9
+fotos:
+  - src: "./fotos/estetica-musical/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Estética Musical."
 ---
 
 ### Descripción

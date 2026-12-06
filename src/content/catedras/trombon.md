@@ -10,6 +10,11 @@ videosInspiracionales:
   - titulo: "Cómo suena un trombón"
     url: "https://www.youtube.com/watch?v=tH9kvAOaNJw"
 orden: 36
+fotos:
+  - src: "./fotos/trombon/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Trombón, imagen 1 de 2."
+  - src: "./fotos/trombon/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Trombón, imagen 2 de 2."
 ---
 
 ### Descripción

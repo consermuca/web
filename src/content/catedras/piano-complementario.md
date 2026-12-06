@@ -5,6 +5,11 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar habilidades básicas de ejecución pianística que complementen la formación musical del estudiante."
 orden: 41
+fotos:
+  - src: "./fotos/piano-complementario/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Piano Complementario, imagen 1 de 2."
+  - src: "./fotos/piano-complementario/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Piano Complementario, imagen 2 de 2."
 ---
 
 ### Descripción

@@ -10,9 +10,9 @@ videosInspiracionales:
 orden: 22
 fotos:
   - src: "./fotos/violonchelo/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Violonchelo, imagen 1 de 2"
+    alt: "Imagen ilustrativa de la cátedra de Violonchelo, imagen 1 de 2."
   - src: "./fotos/violonchelo/02.webp"
-    alt: "Imagen ilustrativa de la cátedra de Violonchelo, imagen 2 de 2"
+    alt: "Imagen ilustrativa de la cátedra de Violonchelo, imagen 2 de 2."
 ---
 
 ### Descripción

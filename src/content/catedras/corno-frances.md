@@ -8,6 +8,11 @@ videosInspiracionales:
   - titulo: "Desmontando la orquesta: La trompa (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=iC-O03R7hBA"
 orden: 35
+fotos:
+  - src: "./fotos/corno-frances/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Corno Francés, imagen 1 de 2."
+  - src: "./fotos/corno-frances/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Corno Francés, imagen 2 de 2."
 ---
 
 ### Descripción

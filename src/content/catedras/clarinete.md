@@ -10,9 +10,9 @@ videosInspiracionales:
 orden: 32
 fotos:
   - src: "./fotos/clarinete/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Clarinete, imagen 1 de 2"
+    alt: "Imagen ilustrativa de la cátedra de Clarinete, imagen 1 de 2."
   - src: "./fotos/clarinete/02.webp"
-    alt: "Imagen ilustrativa de la cátedra de Clarinete, imagen 2 de 2"
+    alt: "Imagen ilustrativa de la cátedra de Clarinete, imagen 2 de 2."
 ---
 
 ### Descripción

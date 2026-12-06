@@ -5,6 +5,9 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar la capacidad de comprender, interpretar y explicar cómo está construida una obra musical."
 orden: 6
+fotos:
+  - src: "./fotos/analisis-musical/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Análisis Musical."
 ---
 
 ### Descripción

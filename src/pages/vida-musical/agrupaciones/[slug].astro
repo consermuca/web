@@ -3,6 +3,7 @@ import { getCollection, getEntries, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PlaceholderNote from "../../../components/PlaceholderNote.astro";
+import ImageCarousel from "../../../components/ImageCarousel.astro";
 import { TIPOS_AGRUPACION, formatDateTime } from "../../../lib/labels";
 import { ArrowUpRight, ArrowLeft, Play, CalendarDays } from "@lucide/astro";
 
@@ -32,6 +33,15 @@ const pasados = conciertosRelacionados.filter(({ data }) => data.fecha < ahora).
       <p class="eyebrow mb-4 text-brand-cyan-ink">{TIPOS_AGRUPACION[agrupacion.data.tipo]}</p>
       <h1 class="display-title text-5xl sm:text-6xl">{agrupacion.data.nombre}</h1>
     </header>
+
+    {agrupacion.data.fotos.length > 0 && (
+      <div class="mt-12">
+        <ImageCarousel
+          fotos={agrupacion.data.fotos}
+          label={`Galería de imágenes de ${agrupacion.data.nombre}`}
+        />
+      </div>
+    )}
 
     <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
       <div>

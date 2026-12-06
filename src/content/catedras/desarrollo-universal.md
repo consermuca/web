@@ -5,6 +5,9 @@ programas: ["ordinario"]
 disponible: true
 objetivos: "Comprender la evolución de la humanidad y sus manifestaciones culturales, relacionándolas con el desarrollo histórico de la música."
 orden: 10
+fotos:
+  - src: "./fotos/desarrollo-universal/01.webp"
+    alt: "Imagen ilustrativa de la cátedra de Desarrollo Universal."
 ---
 
 ### Descripción
