@@ -83,7 +83,7 @@ El campo `roles` es una lista: una misma persona puede ser docente y además dir
 El pensum vive en `src/content/catedras/`. Campos propios del frontmatter:
 
 - `area`: agrupa las tarjetas en la página de Formación (`teoria`, `cuerdas`, `vientos`, `teclado`, `percusion`, `canto`, `practica`, `composicion`, `otro`).
-- `programas`: lista con `ordinario` y/o `adulto`; la página de Formación agrupa por programa.
+- `programas`: lista con `ordinario`, `adulto` y/o `composicion`; la página de Formación agrupa por programa.
 - `disponible: false`: muestra el aviso "No disponible" (p. ej. Arpa Clásica y Canto Lírico, según el pensum publicado).
 - `videosInspiracionales`: lista de videos curados (`titulo` + `url`) que se muestran en la ficha de la cátedra.
 

@@ -3,12 +3,28 @@ nombre: "Fuga"
 area: "teoria"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
-orden: 16
+objetivos: "Comprender y aplicar los procedimientos de imitación y desarrollo temático propios de la fuga."
+orden: 7
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Programa: Programa Ordinario
+La Fuga es una materia dedicada al estudio de una de las formas más elaboradas de escritura polifónica.
 
-**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.
+En una fuga, una idea musical principal aparece en una voz y posteriormente es retomada por otras voces, que se incorporan progresivamente y desarrollan relaciones entre sí. El resultado es una composición en la que varias melodías independientes se combinan siguiendo una organización cuidadosamente construida.
+
+El estudio de la fuga permite comprender cómo un compositor puede desarrollar una idea musical y transformarla mediante la imitación, el contraste y la combinación de diferentes voces.
+
+### Objetivo práctico
+
+Desarrollar la capacidad de comprender, analizar y construir composiciones basadas en la imitación temática y la interacción de varias voces independientes.
+
+### Competencias
+
+- Reconocer el sujeto y sus diferentes apariciones dentro de una fuga.
+- Comprender la relación entre sujeto, respuesta y contrasujeto.
+- Identificar los procedimientos de imitación y desarrollo temático.
+- Analizar la organización y estructura de una fuga.
+- Comprender cómo se relacionan las diferentes voces de una composición polifónica.
+- Aplicar procedimientos de escritura imitativa en ejercicios de composición.
+- Desarrollar ideas musicales mediante recursos contrapuntísticos.

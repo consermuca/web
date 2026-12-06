@@ -3,13 +3,28 @@ nombre: "Análisis Musical"
 area: "teoria"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
-orden: 15
+objetivos: "Desarrollar la capacidad de comprender, interpretar y explicar cómo está construida una obra musical."
+orden: 6
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Programa: Programa Ordinario
-- Niveles publicados: I y II
+Análisis Musical es la materia que permite descubrir cómo funciona una obra por dentro. A través del estudio de una partitura y de la escucha, el estudiante aprende a reconocer las relaciones entre melodía, armonía, ritmo, forma y textura.
 
-**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.
+No se trata únicamente de identificar notas o acordes, sino de comprender cómo los diferentes elementos musicales se relacionan para construir una obra y producir un determinado efecto expresivo.
+
+Esta materia permite que el estudiante comprenda mejor la música que interpreta, tome decisiones interpretativas fundamentadas y desarrolle una escucha más consciente y crítica.
+
+### Objetivo práctico
+
+Aprender a estudiar una obra musical de manera organizada, identificando sus elementos principales y comprendiendo cómo contribuyen a su estructura y expresión.
+
+### Competencias
+
+- Identificar los elementos musicales que conforman una obra.
+- Reconocer relaciones entre melodía, armonía, ritmo y estructura.
+- Analizar partituras y relacionarlas con la experiencia auditiva.
+- Identificar características musicales asociadas a diferentes estilos y períodos.
+- Explicar cómo se desarrollan las ideas musicales dentro de una composición.
+- Utilizar el análisis para fundamentar decisiones interpretativas.
+- Comunicar de manera clara las características y estructura de una obra.

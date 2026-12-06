@@ -57,7 +57,7 @@ const catedras = defineCollection({
   schema: z.object({
     nombre: z.string(),
     area: z.enum(["cuerdas", "vientos", "percusion", "teclado", "canto", "teoria", "practica", "composicion", "otro"]),
-    programas: z.array(z.enum(["ordinario", "adulto"])).default(["ordinario"]),
+    programas: z.array(z.enum(["ordinario", "adulto", "composicion"])).default(["ordinario"]),
     disponible: z.boolean().default(true),
     objetivos: z.string(),
     videosInspiracionales: z.array(z.object({ titulo: z.string(), url: z.string().url() })).default([]),

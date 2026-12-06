@@ -28,6 +28,7 @@ export const AREAS_CATEDRA: Record<string, string> = {
 export const PROGRAMAS_CATEDRA: Record<string, string> = {
   ordinario: "Programa Ordinario",
   adulto: "Programa Adulto",
+  composicion: "Programa de Composición",
 };
 
 export const ROLES_PERSONA: Record<string, string> = {

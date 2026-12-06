@@ -3,17 +3,31 @@ nombre: "Violonchelo"
 area: "cuerdas"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar la técnica del violoncello y la capacidad de interpretar repertorio con calidad sonora, afinación y expresividad."
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: El violonchelo (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=dG8KKFOj6Ek"
 orden: 22
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Video inspiracional: serie «Desmontando la orquesta», Escuela Superior de Música Reina Sofía
-- Programa: Programa Ordinario
-- Nota: El pensum publicado lo lista como «Violoncello».
+El violoncello es un instrumento de cuerda frotada que se ejecuta sentado y apoyado entre las piernas del intérprete. Su registro amplio y su timbre cálido y profundo le permiten interpretar melodías expresivas, líneas de acompañamiento y funciones armónicas.
 
-**Pendiente:** objetivos general y específicos y programa analítico.
+En esta cátedra, el estudiante aprende a controlar el arco, desarrollar la afinación y coordinar ambas manos para interpretar diferentes tipos de repertorio.
+
+El violoncello ofrece una formación que combina el desarrollo técnico, la sensibilidad auditiva y la participación en agrupaciones musicales.
+
+### Objetivo práctico
+
+Aprender a ejecutar el violoncello con control del arco, afinación y técnica de ambas manos, desarrollando la capacidad de interpretar repertorio solista, de cámara y orquestal.
+
+### Competencias
+
+- Adoptar una postura adecuada para la ejecución.
+- Controlar el arco y la producción del sonido.
+- Desarrollar afinación y coordinación de ambas manos.
+- Interpretar melodías y obras de dificultad progresiva.
+- Aplicar recursos expresivos y diferentes articulaciones.
+- Comprender el papel melódico y armónico del violoncello.
+- Participar en agrupaciones de cámara y orquestas.

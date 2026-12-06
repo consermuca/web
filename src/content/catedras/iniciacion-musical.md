@@ -3,13 +3,25 @@ nombre: "Iniciación Musical"
 area: "teoria"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
-orden: 10
+objetivos: "Desarrollar las capacidades auditivas, rítmicas y expresivas necesarias para comenzar el aprendizaje musical."
+orden: 1
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Programa: Programa Ordinario
-- Niveles publicados: I y II
+Iniciación Musical es el primer acercamiento al mundo de la música. En esta materia, el estudiante comienza a descubrir cómo se organiza el sonido, cómo se relacionan los ritmos y las melodías, y cómo puede utilizar su voz y su cuerpo para expresarse musicalmente.
 
-**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.
+A través de actividades de escucha, canto, movimiento y reconocimiento de sonidos, el alumno desarrolla las primeras habilidades que necesitará para estudiar un instrumento y comprender la música.
+
+### Objetivo práctico
+
+Preparar al estudiante para comenzar su formación musical formal, desarrollando la capacidad de escuchar, reconocer, reproducir y expresar elementos musicales básicos.
+
+### Competencias
+
+- Reconocer diferencias de altura, intensidad, duración y timbre entre sonidos.
+- Mantener un pulso regular y reproducir patrones rítmicos sencillos.
+- Reconocer y reproducir melodías breves mediante el canto.
+- Coordinar movimientos corporales con patrones rítmicos.
+- Desarrollar la atención auditiva y la memoria musical.
+- Comprender las primeras representaciones del sonido y del ritmo.

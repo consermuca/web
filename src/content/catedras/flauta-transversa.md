@@ -3,16 +3,31 @@ nombre: "Flauta Transversa"
 area: "vientos"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar la técnica de la flauta transversa y la capacidad de interpretar repertorio musical con precisión, expresividad y calidad sonora."
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: La flauta (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=su-gcWEq1fU"
 orden: 30
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Video inspiracional: serie «Desmontando la orquesta», Escuela Superior de Música Reina Sofía
-- Programa: Programa Ordinario
+La flauta transversa es un instrumento de viento que produce un sonido claro, brillante y expresivo mediante el aire que el intérprete dirige a través de una abertura en la embocadura. Es utilizada en orquestas, agrupaciones de cámara y conjuntos de diferentes estilos musicales.
 
-**Pendiente:** objetivos general y específicos y programa analítico.
+En esta cátedra, el estudiante aprende a producir y controlar el sonido, coordinar la respiración con los movimientos de los dedos y desarrollar una interpretación musical cada vez más fluida.
+
+El estudio de la flauta permite explorar melodías, desarrollar la sensibilidad auditiva y comprender cómo la respiración y la articulación contribuyen a la expresión musical.
+
+### Objetivo práctico
+
+Aprender a ejecutar la flauta transversa con control del sonido, la respiración y la técnica instrumental, desarrollando la capacidad de interpretar obras de diferentes estilos y participar en agrupaciones musicales.
+
+### Competencias
+
+- Producir un sonido estable y de calidad.
+- Controlar la respiración y la emisión del aire.
+- Coordinar la digitación y la articulación.
+- Interpretar melodías y obras de dificultad progresiva.
+- Desarrollar afinación, sentido rítmico y musicalidad.
+- Aplicar recursos expresivos como dinámicas y articulaciones.
+- Interpretar repertorio solista, orquestal y de música de cámara.

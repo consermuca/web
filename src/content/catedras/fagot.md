@@ -3,16 +3,29 @@ nombre: "Fagot"
 area: "vientos"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar la técnica del fagot y la capacidad de interpretar repertorio con control sonoro, afinación y expresividad."
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: El fagot (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=buP64GVhUAA"
 orden: 33
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Video inspiracional: serie «Desmontando la orquesta», Escuela Superior de Música Reina Sofía
-- Programa: Programa Ordinario
+El fagot es un instrumento de viento madera de registro grave que produce su sonido mediante una doble lengüeta. Su timbre es profundo, cálido y versátil, y desempeña funciones melódicas, armónicas y de acompañamiento dentro de la orquesta.
 
-**Pendiente:** objetivos general y específicos y programa analítico.
+El estudio del fagot permite desarrollar el control de la respiración, la coordinación de una digitación compleja y la capacidad de interpretar líneas musicales de registro amplio.
+
+### Objetivo práctico
+
+Desarrollar las habilidades técnicas y musicales necesarias para ejecutar el fagot, controlar su sonido y participar en repertorios solistas, de cámara y orquestales.
+
+### Competencias
+
+- Producir un sonido estable y de calidad.
+- Controlar la respiración, la embocadura y la articulación.
+- Desarrollar la afinación y el control de los diferentes registros.
+- Coordinar la digitación y la lectura musical.
+- Interpretar melodías y obras de dificultad progresiva.
+- Comprender el papel del fagot en la música de conjunto.
+- Participar en agrupaciones de cámara y orquestales.

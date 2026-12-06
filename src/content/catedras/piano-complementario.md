@@ -3,12 +3,28 @@ nombre: "Piano Complementario"
 area: "teclado"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar habilidades básicas de ejecución pianística que complementen la formación musical del estudiante."
 orden: 41
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Programa: Programa Ordinario
+Piano Complementario es una materia que permite a los estudiantes de otros instrumentos desarrollar habilidades básicas de ejecución y comprensión musical a través del piano.
 
-**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.
+El piano ofrece una manera visual y práctica de comprender las notas, los acordes, las escalas y las relaciones entre diferentes sonidos. Su estudio complementa la formación instrumental y facilita la comprensión de la armonía, la lectura musical y el acompañamiento.
+
+No está orientada necesariamente a formar pianistas profesionales, sino a proporcionar herramientas musicales que puedan aplicarse al instrumento principal y a otras actividades musicales.
+
+### Objetivo práctico
+
+Adquirir habilidades básicas de ejecución pianística que permitan comprender y aplicar conceptos de lectura, armonía, acompañamiento y organización musical.
+
+### Competencias
+
+- Reconocer las notas y su ubicación en el teclado.
+- Desarrollar coordinación básica entre ambas manos.
+- Interpretar melodías y ejercicios sencillos.
+- Ejecutar escalas, acordes y progresiones armónicas básicas.
+- Comprender visualmente las relaciones entre las notas.
+- Utilizar el piano como herramienta para estudiar y comprender la música.
+- Aplicar conocimientos de armonía y lenguaje musical en la ejecución.

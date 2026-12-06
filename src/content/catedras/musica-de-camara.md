@@ -3,14 +3,31 @@ nombre: "Música de Cámara"
 area: "practica"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar la capacidad de interpretar repertorio en pequeños conjuntos mediante la escucha, la coordinación y la comunicación musical."
 orden: 72
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Programa: Programa Ordinario
-- Niveles publicados: I a IV
-- Nota: Aparece tanto en ejecución instrumental como en asignaturas prácticas del pensum.
+Música de Cámara es una materia dedicada a la interpretación de obras musicales en pequeños grupos instrumentales o vocales. En estas agrupaciones, cada participante desempeña una parte propia y contribuye directamente al resultado musical colectivo.
 
-**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.
+A diferencia de una orquesta, en la música de cámara los integrantes suelen tener mayor independencia y responsabilidad en la construcción de la interpretación. Los estudiantes deben aprender a escuchar a sus compañeros, coordinar entradas y finales, ajustar su sonido y tomar decisiones musicales en conjunto.
+
+La materia permite desarrollar una relación más consciente con el repertorio y aplicar los conocimientos técnicos e interpretativos adquiridos en el instrumento principal.
+
+### Objetivo práctico
+
+Desarrollar la capacidad de interpretar repertorio en pequeños conjuntos, adquiriendo autonomía musical, habilidades de escucha y coordinación, y la capacidad de colaborar en la construcción de una interpretación colectiva.
+
+### Competencias
+
+- Interpretar una parte instrumental o vocal dentro de un conjunto de cámara.
+- Escuchar y coordinarse con los demás integrantes.
+- Mantener el pulso y sincronizar entradas, pausas y finales.
+- Ajustar afinación, articulación, dinámica y balance sonoro.
+- Comprender la función de la propia parte dentro de la composición.
+- Desarrollar autonomía en el estudio y preparación del repertorio.
+- Participar en la toma de decisiones musicales durante los ensayos.
+- Aplicar conocimientos de lectura musical, armonía y análisis en la interpretación.
+- Desarrollar habilidades de comunicación y colaboración musical.
+- Interpretar repertorio de diferentes estilos y períodos.

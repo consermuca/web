@@ -3,13 +3,29 @@ nombre: "Armonía"
 area: "teoria"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
-orden: 12
+objetivos: "Comprender cómo se organizan y relacionan los sonidos simultáneos para construir la armonía musical."
+orden: 3
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Programa: Programa Ordinario
-- Niveles publicados: I a III
+Armonía estudia cómo se combinan diferentes notas para producir acordes y cómo estos se relacionan entre sí para dar forma a una composición.
 
-**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.
+Cuando escuchamos una canción, generalmente percibimos una melodía acompañada por otros sonidos que crean una sensación de estabilidad, tensión, movimiento o resolución. La armonía permite comprender cómo se construyen esas relaciones y por qué determinados acordes producen diferentes sensaciones musicales.
+
+Esta materia ayuda al estudiante a entender la estructura interna de las obras, acompañar melodías, crear progresiones de acordes y desarrollar sus propias ideas musicales.
+
+### Objetivo práctico
+
+Aprender a construir, reconocer y utilizar acordes y progresiones armónicas para comprender, acompañar, analizar y crear música.
+
+### Competencias
+
+- Construir y reconocer acordes a partir de sus notas.
+- Comprender las relaciones entre acordes dentro de una tonalidad.
+- Identificar progresiones armónicas y reconocer su función musical.
+- Comprender cómo se relacionan la melodía y el acompañamiento.
+- Analizar la armonía de obras musicales.
+- Crear acompañamientos y progresiones armónicas.
+- Aplicar principios de conducción de voces en ejercicios de escritura musical.
+- Comprender diferentes recursos armónicos utilizados en distintos estilos y períodos musicales.

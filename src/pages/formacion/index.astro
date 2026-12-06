@@ -7,7 +7,7 @@ import { AREAS_CATEDRA, PROGRAMAS_CATEDRA } from "../../lib/labels";
 import { ArrowUpRight, BookOpen, Sparkles, GraduationCap, BadgeCheck } from "@lucide/astro";
 
 const catedras = (await getCollection("catedras")).sort((a, b) => a.data.orden - b.data.orden);
-const grupos = (["ordinario", "adulto"] as const).map((programa) => {
+const grupos = (["ordinario", "adulto", "composicion"] as const).map((programa) => {
   const delPrograma = catedras.filter((c) => c.data.programas.includes(programa));
   const areas = [...new Set(delPrograma.map((c) => c.data.area))];
   return {

@@ -3,14 +3,28 @@ nombre: "Canto Lírico"
 area: "canto"
 programas: ["ordinario"]
 disponible: false
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar la técnica vocal y la capacidad de interpretar repertorio lírico con control de la respiración, afinación y expresividad."
 orden: 60
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Programa: Programa Ordinario
-- Disponibilidad: no disponible actualmente, según el pensum publicado
-- Nota: El pensum lo marca como «no disponible» actualmente.
+El canto lírico es una forma de interpretación vocal asociada principalmente a la música clásica, la ópera y el repertorio vocal académico.
 
-**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.
+En esta cátedra, el estudiante desarrolla su voz como instrumento musical, aprendiendo a controlar la respiración, la emisión del sonido, la afinación y la articulación del texto.
+
+El estudio del canto lírico también permite explorar la relación entre música, lenguaje y expresión, desarrollando la capacidad de comunicar emociones e ideas a través de la interpretación vocal.
+
+### Objetivo práctico
+
+Desarrollar las habilidades técnicas y expresivas necesarias para utilizar la voz como instrumento musical e interpretar repertorio vocal con control, afinación y musicalidad.
+
+### Competencias
+
+- Desarrollar una técnica de respiración adecuada para el canto.
+- Controlar la emisión vocal y la afinación.
+- Desarrollar coordinación entre respiración, voz y articulación.
+- Comprender la relación entre texto y expresión musical.
+- Interpretar melodías y repertorio vocal de dificultad progresiva.
+- Desarrollar musicalidad, memoria y presencia escénica.
+- Participar en agrupaciones vocales y repertorio de conjunto.

@@ -3,7 +3,7 @@ nombre: "Trompeta"
 area: "vientos"
 programas: ["ordinario"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar la técnica de la trompeta y la capacidad de interpretar repertorio con control de la respiración, articulación y expresividad."
 videosInspiracionales:
   - titulo: "Cómo funciona una trompeta"
     url: "https://www.youtube.com/watch?v=8ljRdCpbPqw"
@@ -12,9 +12,24 @@ videosInspiracionales:
 orden: 34
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Videos inspiracionales: selección de videos demostrativos y explicativos del instrumento
-- Programa: Programa Ordinario
+La trompeta es un instrumento de viento metal que produce su sonido mediante la vibración de los labios del intérprete en una boquilla. Se caracteriza por su sonido brillante y potente, aunque también puede producir sonidos suaves y expresivos.
 
-**Pendiente:** objetivos general y específicos y programa analítico.
+Tiene un papel destacado en orquestas, bandas, agrupaciones de cámara y diversos estilos musicales.
+
+El estudio de la trompeta permite desarrollar el control de la respiración, la embocadura y la articulación, así como la capacidad de interpretar melodías y pasajes de diferentes registros.
+
+### Objetivo práctico
+
+Aprender a ejecutar la trompeta con control de la emisión sonora, la respiración, la afinación y la articulación, desarrollando la capacidad de interpretar repertorio individual y colectivo.
+
+### Competencias
+
+- Producir un sonido estable mediante el control de la embocadura.
+- Desarrollar la respiración y la resistencia necesarias para la ejecución.
+- Coordinar la digitación y la articulación.
+- Desarrollar afinación y flexibilidad entre registros.
+- Interpretar melodías y obras de dificultad progresiva.
+- Aplicar recursos expresivos y dinámicos.
+- Participar en agrupaciones de cámara, bandas y orquestas.

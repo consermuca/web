@@ -3,14 +3,26 @@ nombre: "Arpa Clásica"
 area: "cuerdas"
 programas: ["ordinario"]
 disponible: false
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar la técnica del arpa clásica y la capacidad de interpretar repertorio con control sonoro, precisión y expresividad."
 orden: 26
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Programa: Programa Ordinario
-- Disponibilidad: no disponible actualmente, según el pensum publicado
-- Nota: El pensum la marca como «no disponible» actualmente.
+El arpa clásica es un instrumento de cuerda pulsada que produce sonido mediante la vibración de sus cuerdas. Se caracteriza por su timbre delicado, resonante y expresivo, y posee un amplio registro que permite interpretar melodías, acordes y texturas musicales complejas.
 
-**Pendiente:** objetivos general y específicos, programa analítico y video inspiracional curado por la cátedra.
+El estudio del arpa desarrolla la coordinación de ambas manos, la independencia de los dedos y la capacidad de controlar la resonancia y la expresión musical.
+
+### Objetivo práctico
+
+Desarrollar las habilidades técnicas necesarias para ejecutar el arpa clásica con precisión, control sonoro y musicalidad, y adquirir la capacidad de interpretar repertorio solista y de conjunto.
+
+### Competencias
+
+- Adoptar una postura adecuada para la ejecución.
+- Desarrollar coordinación e independencia entre ambas manos.
+- Controlar la producción sonora y la resonancia.
+- Desarrollar precisión en la digitación y afinación.
+- Interpretar melodías, acordes y obras de dificultad progresiva.
+- Aplicar recursos expresivos y dinámicos.
+- Participar en agrupaciones de cámara y orquestales.

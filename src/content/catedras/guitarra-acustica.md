@@ -3,7 +3,7 @@ nombre: "Guitarra Acústica"
 area: "cuerdas"
 programas: ["ordinario", "adulto"]
 disponible: true
-objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+objetivos: "Desarrollar la técnica de la guitarra acústica y la capacidad de interpretar repertorio con precisión, calidad sonora y expresividad."
 videosInspiracionales:
   - titulo: "7 tipos de guitarra acústica: ¿cómo suena cada una?"
     url: "https://www.youtube.com/watch?v=_-LFf8XSHAw"
@@ -12,10 +12,22 @@ videosInspiracionales:
 orden: 25
 ---
 
-Ficha elaborada con el pensum publicado en la página oficial «Equipo y aliados» del Conservatorio (consulta: noviembre de 2026).
+### Descripción
 
-- Videos inspiracionales: selección de videos demostrativos y explicativos del instrumento
-- Programa: Programa Ordinario y Programa Adulto
-- Nota: En el Programa Adulto se ofrece como «Guitarra»; el equipo docente la cita también como «Guitarra académica».
+La guitarra acústica es un instrumento de cuerda pulsada que produce sonido mediante la vibración de sus cuerdas y la resonancia de su caja. Es utilizada en numerosos estilos musicales y permite interpretar melodías, acordes y acompañamientos.
 
-**Pendiente:** objetivos general y específicos y programa analítico.
+Su estudio desarrolla la coordinación de ambas manos, la lectura musical y la capacidad de combinar diferentes elementos musicales en una misma interpretación.
+
+### Objetivo práctico
+
+Aprender a ejecutar la guitarra acústica con control técnico y musicalidad, desarrollando la capacidad de interpretar melodías, acompañamientos y obras de diferentes estilos.
+
+### Competencias
+
+- Adoptar una postura adecuada para la ejecución.
+- Desarrollar coordinación e independencia entre ambas manos.
+- Ejecutar acordes, escalas y melodías.
+- Desarrollar calidad sonora y precisión rítmica.
+- Interpretar partituras y repertorio de dificultad progresiva.
+- Combinar melodía y acompañamiento.
+- Participar en agrupaciones de cámara y conjuntos musicales.
