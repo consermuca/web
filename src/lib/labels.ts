@@ -22,7 +22,7 @@ export const AREAS_CATEDRA: Record<string, string> = {
   teoria: "Teoría y lenguaje",
   practica: "Práctica colectiva",
   composicion: "Composición",
-  otro: "Otras cátedras",
+  otro: "Otros instrumentos",
 };
 
 export const PROGRAMAS_CATEDRA: Record<string, string> = {

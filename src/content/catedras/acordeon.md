@@ -1,8 +1,9 @@
 ---
 nombre: "Acordeón"
 area: "otro"
-programas: ["ordinario"]
-disponible: true
+# Retirado temporalmente de la oferta académica. Restaurar con programas: ["ordinario"] y disponible: true.
+programas: []
+disponible: false
 objetivos: "Desarrollar la técnica del acordeón y la capacidad de interpretar repertorio con coordinación, control del sonido y expresividad."
 videosInspiracionales:
   - titulo: "El acordeón: Pascuala Ilabaca | Así suena"

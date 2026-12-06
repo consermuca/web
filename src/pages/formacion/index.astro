@@ -4,7 +4,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
 import { AREAS_CATEDRA, PROGRAMAS_CATEDRA } from "../../lib/labels";
-import { ArrowUpRight, BookOpen, Sparkles, GraduationCap, BadgeCheck } from "@lucide/astro";
+import CatedraCard from "../../components/CatedraCard.astro";
+import { ArrowUpRight, Sparkles, GraduationCap, BadgeCheck, ChevronDown } from "@lucide/astro";
 
 const catedras = (await getCollection("catedras")).sort((a, b) => a.data.orden - b.data.orden);
 const grupos = (["ordinario", "adulto", "composicion"] as const).map((programa) => {
@@ -14,6 +15,33 @@ const grupos = (["ordinario", "adulto", "composicion"] as const).map((programa) 
     programa,
     areas: areas.map((area) => ({ area, catedras: delPrograma.filter((c) => c.data.area === area) })),
   };
+});
+
+const AREAS_INSTRUMENTOS = new Set(["cuerdas", "vientos", "teclado", "percusion", "canto", "otro"]);
+
+type GrupoArea = (typeof grupos)[number]["areas"][number];
+type BloqueArea = { tipo: "area" } & GrupoArea;
+type BloqueInstrumentos = { tipo: "instrumentos"; familias: GrupoArea[] };
+type Bloque = BloqueArea | BloqueInstrumentos;
+
+const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
+  if (grupo.programa !== "ordinario") {
+    return grupo.areas.map((grupoArea) => ({ tipo: "area", ...grupoArea }));
+  }
+  const familias = grupo.areas.filter((grupoArea) => AREAS_INSTRUMENTOS.has(grupoArea.area));
+  const bloques: Bloque[] = [];
+  let instrumentosInsertados = false;
+  for (const grupoArea of grupo.areas) {
+    if (AREAS_INSTRUMENTOS.has(grupoArea.area)) {
+      if (!instrumentosInsertados) {
+        bloques.push({ tipo: "instrumentos", familias });
+        instrumentosInsertados = true;
+      }
+      continue;
+    }
+    bloques.push({ tipo: "area", ...grupoArea });
+  }
+  return bloques;
 });
 ---
 <BaseLayout
@@ -39,28 +67,77 @@ const grupos = (["ordinario", "adulto", "composicion"] as const).map((programa) 
     <p class="mt-6 text-sm text-muted">
       Recurso general: <a href="https://www.youtube.com/playlist?list=PLJNxh0gbV7zA" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-brand-cyan-ink decoration-2 underline-offset-4 transition hover:text-brand-red">Sonido de los instrumentos musicales (playlist)</a>, una guía sonora para conocer los instrumentos antes de elegir cátedra.
     </p>
-    {grupos.map((grupo) => (
-      <div class="mt-16">
+    <div id="pensum-tabs" class="mt-10 hidden flex-wrap items-center gap-2" role="tablist" aria-label="Seleccionar programa">
+      {grupos.map((grupo, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${grupo.programa}`}
+          aria-controls={`panel-${grupo.programa}`}
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? 0 : -1}
+          data-programa={grupo.programa}
+          class:list={[
+            "rounded-full px-5 py-2.5 text-sm font-extrabold transition",
+            index === 0
+              ? "bg-ink text-white"
+              : "bg-surface text-muted hover:bg-brand-yellow/40 hover:text-ink",
+          ]}
+        >
+          {PROGRAMAS_CATEDRA[grupo.programa]}
+        </button>
+      ))}
+    </div>
+
+    <noscript>
+      <style is:inline>[role="tabpanel"][hidden] { display: block !important; }</style>
+    </noscript>
+
+    {grupos.map((grupo, index) => (
+      <div
+        role="tabpanel"
+        id={`panel-${grupo.programa}`}
+        aria-labelledby={`tab-${grupo.programa}`}
+        class="mt-12"
+        hidden={index !== 0}
+      >
         <h3 class="display-title text-4xl">{PROGRAMAS_CATEDRA[grupo.programa]}</h3>
-        {grupo.areas.map((grupoArea) => (
-          <div class="mt-10">
-            <p class="eyebrow text-muted">{AREAS_CATEDRA[grupoArea.area]}</p>
-            <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {grupoArea.catedras.map((catedra) => (
-                <a href={`/formacion/catedras/${catedra.id}`} class="group flex min-h-48 flex-col rounded-2xl border border-line bg-paper p-7 transition hover:-translate-y-1 hover:shadow-lift">
-                  <span class="mb-6 grid h-11 w-11 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink"><BookOpen size={20} aria-hidden="true" /></span>
-                  <h4 class="display-title text-2xl leading-tight transition group-hover:text-brand-red">{catedra.data.nombre}</h4>
-                  {!catedra.data.disponible && (
-                    <span class="mt-3 inline-flex w-fit rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-muted">No disponible</span>
-                  )}
-                  <span class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold transition group-hover:text-brand-red">
-                    Ver cátedra <ArrowUpRight size={15} aria-hidden="true" />
-                  </span>
-                </a>
-              ))}
+        {bloquesPorPrograma[index].map((bloque) =>
+          bloque.tipo === "instrumentos" ? (
+            <details class="group/instrumentos mt-10 rounded-2xl border border-line bg-paper" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
+                <span class="eyebrow text-muted">Instrumentos</span>
+                <span class="flex items-center gap-3 text-sm font-extrabold text-muted">
+                  {bloque.familias.reduce((total, familia) => total + familia.catedras.length, 0)} cátedras
+                  <ChevronDown size={18} class="transition group-open/instrumentos:rotate-180" aria-hidden="true" />
+                </span>
+              </summary>
+              <div class="grid gap-3 px-4 pb-4 lg:px-5 lg:pb-5">
+                {bloque.familias.map((familia) => (
+                  <details class="group/familia rounded-2xl border border-line bg-surface">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
+                      <span class="flex items-baseline gap-2 font-extrabold">
+                        {AREAS_CATEDRA[familia.area]}
+                        <span class="text-xs font-bold text-muted">{familia.catedras.length}</span>
+                      </span>
+                      <ChevronDown size={18} class="transition group-open/familia:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <div class="grid gap-4 px-4 pb-4 sm:grid-cols-2 lg:grid-cols-4">
+                      {familia.catedras.map((catedra) => <CatedraCard catedra={catedra} />)}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </details>
+          ) : (
+            <div class="mt-10">
+              <p class="eyebrow text-muted">{AREAS_CATEDRA[bloque.area]}</p>
+              <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {bloque.catedras.map((catedra) => <CatedraCard catedra={catedra} />)}
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        )}
       </div>
     ))}
     <div class="mt-8"><PlaceholderNote /></div>
@@ -123,3 +200,62 @@ const grupos = (["ordinario", "adulto", "composicion"] as const).map((programa) 
     <div class="mt-8"><PlaceholderNote /></div>
   </section>
 </BaseLayout>
+
+<script>
+  const tablist = document.querySelector<HTMLElement>("#pensum-tabs");
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("#pensum-tabs [role=\"tab\"]"));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>("[role=\"tabpanel\"]"));
+
+  if (tabs.length > 0 && panels.length > 0) {
+    const activeClasses = ["bg-ink", "text-white"];
+    const idleClasses = ["bg-surface", "text-muted", "hover:bg-brand-yellow/40", "hover:text-ink"];
+
+    const activate = (target: HTMLButtonElement, updateHash: boolean) => {
+      const programa = target.dataset.programa;
+      tabs.forEach((tab) => {
+        const isActive = tab === target;
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        tab.classList.remove(...(isActive ? idleClasses : activeClasses));
+        tab.classList.add(...(isActive ? activeClasses : idleClasses));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== `panel-${programa}`;
+      });
+      if (updateHash && programa) {
+        history.replaceState(null, "", `#programa-${programa}`);
+      }
+    };
+
+    const tabFromHash = () => {
+      const programa = location.hash.replace("#programa-", "");
+      return tabs.find((tab) => tab.dataset.programa === programa);
+    };
+
+    tablist?.classList.remove("hidden");
+    tablist?.classList.add("flex");
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab, true));
+      tab.addEventListener("keydown", (event) => {
+        let next: HTMLButtonElement | undefined;
+        if (event.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
+        else if (event.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
+        else if (event.key === "Home") next = tabs[0];
+        else if (event.key === "End") next = tabs[tabs.length - 1];
+        if (next) {
+          event.preventDefault();
+          next.focus();
+          activate(next, true);
+        }
+      });
+    });
+
+    activate(tabFromHash() ?? tabs[0], false);
+
+    window.addEventListener("hashchange", () => {
+      const tab = tabFromHash();
+      if (tab) activate(tab, false);
+    });
+  }
+</script>
