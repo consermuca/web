@@ -4,6 +4,7 @@ import type { GetStaticPaths } from "astro";
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
+import ImageLightbox from "../../components/ImageLightbox.astro";
 import { ROLES_PERSONA } from "../../lib/labels";
 import placeholder from "../../assets/personas/profile-placeholder.jpg";
 import { ArrowUpRight, ArrowLeft, Link2, Play } from "@lucide/astro";
@@ -25,12 +26,20 @@ const etiquetaRoles = persona.data.roles.map((rol) => ROLES_PERSONA[rol]).join("
     </a>
 
     <header class="mt-10 flex flex-col gap-8 sm:flex-row sm:items-center">
-      <Image
-        src={persona.data.fotos[0]?.src ?? placeholder}
-        alt={persona.data.fotos[0]?.alt ?? `Fotografía oficial de ${persona.data.nombre} pendiente`}
-        width={256}
-        class="h-32 w-32 shrink-0 rounded-full object-cover"
-      />
+      {persona.data.fotos[0] ? (
+        <ImageLightbox
+          src={persona.data.fotos[0].src}
+          alt={persona.data.fotos[0].alt}
+          thumbClass="h-32 w-32 rounded-full object-cover"
+        />
+      ) : (
+        <Image
+          src={placeholder}
+          alt={`Fotografía oficial de ${persona.data.nombre} pendiente`}
+          width={256}
+          class="h-32 w-32 shrink-0 rounded-full object-cover"
+        />
+      )}
       <div>
         <p class="eyebrow mb-3 text-brand-cyan-ink">{etiquetaRoles}</p>
         <h1 class="display-title text-4xl sm:text-6xl">{persona.data.nombre}</h1>

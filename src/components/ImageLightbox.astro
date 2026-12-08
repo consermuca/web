@@ -1,0 +1,108 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import { Maximize2, X } from "@lucide/astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  thumbWidth?: number;
+  thumbClass?: string;
+}
+
+const {
+  src,
+  alt,
+  thumbWidth = 256,
+  thumbClass = "h-32 w-32 rounded-full object-cover",
+} = Astro.props;
+
+const fullWidth = Math.min(src.width, 1200);
+---
+<div class="relative shrink-0" data-lightbox-root>
+  <button
+    type="button"
+    class="group relative block cursor-zoom-in overflow-hidden rounded-full"
+    aria-label={`Ampliar ${alt}`}
+    aria-haspopup="dialog"
+    data-lightbox-open
+  >
+    <Image src={src} alt="" width={thumbWidth} class={thumbClass} />
+    <span
+      class="pointer-events-none absolute bottom-1 right-1 grid h-8 w-8 place-items-center rounded-full bg-ink/70 text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"
+      aria-hidden="true"
+    >
+      <Maximize2 size={14} />
+    </span>
+  </button>
+
+  <dialog
+    class="m-auto max-h-[90vh] max-w-[92vw] overflow-hidden rounded-2xl border border-line bg-paper p-0"
+    aria-label={alt}
+    data-lightbox-dialog
+  >
+    <button
+      type="button"
+      class="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-ink/70 text-white transition hover:bg-ink"
+      aria-label="Cerrar imagen"
+      data-lightbox-close
+    >
+      <X size={18} aria-hidden="true" />
+    </button>
+    <Image
+      src={src}
+      alt={alt}
+      width={fullWidth}
+      class="block h-auto max-h-[90vh] w-auto max-w-[92vw] object-contain"
+    />
+  </dialog>
+</div>
+
+<style>
+  dialog::backdrop {
+    background: rgb(4 7 8 / 85%);
+  }
+  dialog[open] {
+    animation: lightbox-in 200ms ease-out;
+  }
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    dialog[open] {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-lightbox-root]").forEach((root) => {
+    const openBtn = root.querySelector<HTMLButtonElement>("[data-lightbox-open]");
+    const dialog = root.querySelector<HTMLDialogElement>("[data-lightbox-dialog]");
+    const closeBtn = root.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+    if (!openBtn || !dialog || !closeBtn) return;
+
+    const close = () => dialog.close();
+
+    openBtn.addEventListener("click", () => {
+      dialog.showModal();
+      document.body.style.overflow = "hidden";
+      closeBtn.focus();
+    });
+    closeBtn.addEventListener("click", close);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) close();
+    });
+    dialog.addEventListener("close", () => {
+      document.body.style.overflow = "";
+      openBtn.focus();
+    });
+  });
+</script>
