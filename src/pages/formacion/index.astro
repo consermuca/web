@@ -99,54 +99,55 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
       <style is:inline>[role="tabpanel"][hidden] { display: block !important; }</style>
     </noscript>
 
-    {grupos.map((grupo, index) => (
-      <div
-        role="tabpanel"
-        id={`panel-${grupo.programa}`}
-        aria-labelledby={`tab-${grupo.programa}`}
-        class="mt-12"
-        hidden={index !== 0}
-      >
-        <h3 class="display-title text-4xl">{PROGRAMAS_CATEDRA[grupo.programa]}</h3>
-        <p class="mt-4 max-w-3xl text-base leading-8 text-ink/80">{descripcionesPrograma[grupo.programa]}</p>
-        {bloquesPorPrograma[index].map((bloque) =>
-          bloque.tipo === "instrumentos" ? (
-            <details class="group/instrumentos mt-10 rounded-2xl border border-line bg-paper" open>
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
-                <span class="eyebrow text-muted">Instrumentos</span>
-                <span class="flex items-center gap-3 text-sm font-extrabold text-muted">
-                  {bloque.familias.reduce((total, familia) => total + familia.catedras.length, 0)} cátedras
-                  <ChevronDown size={18} class="transition group-open/instrumentos:rotate-180" aria-hidden="true" />
-                </span>
-              </summary>
-              <div class="grid gap-3 px-4 pb-4 lg:px-5 lg:pb-5" data-accordion>
-                {bloque.familias.map((familia) => (
-                  <details class="group/familia rounded-2xl border border-line bg-surface" data-accordion-item>
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
-                      <span class="flex items-baseline gap-2 font-extrabold">
-                        {AREAS_CATEDRA[familia.area]}
-                        <span class="text-xs font-bold text-muted">{familia.catedras.length}</span>
-                      </span>
-                      <ChevronDown size={18} class="transition group-open/familia:rotate-180" aria-hidden="true" />
-                    </summary>
-                    <div class="grid gap-4 px-4 pb-4 sm:grid-cols-2 lg:grid-cols-4">
-                      {familia.catedras.map((catedra) => <CatedraCard catedra={catedra} />)}
-                    </div>
-                  </details>
-                ))}
+    <div id="pensum-panels" class="mt-12">
+      {grupos.map((grupo, index) => (
+        <div
+          role="tabpanel"
+          id={`panel-${grupo.programa}`}
+          aria-labelledby={`tab-${grupo.programa}`}
+          hidden={index !== 0}
+        >
+          <h3 class="display-title text-4xl">{PROGRAMAS_CATEDRA[grupo.programa]}</h3>
+          <p class="mt-4 max-w-3xl text-base leading-8 text-ink/80">{descripcionesPrograma[grupo.programa]}</p>
+          {bloquesPorPrograma[index].map((bloque) =>
+            bloque.tipo === "instrumentos" ? (
+              <details class="group/instrumentos mt-10 rounded-2xl border border-line bg-paper" open>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
+                  <span class="eyebrow text-muted">Instrumentos</span>
+                  <span class="flex items-center gap-3 text-sm font-extrabold text-muted">
+                    {bloque.familias.reduce((total, familia) => total + familia.catedras.length, 0)} cátedras
+                    <ChevronDown size={18} class="transition group-open/instrumentos:rotate-180" aria-hidden="true" />
+                  </span>
+                </summary>
+                <div class="grid gap-3 px-4 pb-4 lg:px-5 lg:pb-5" data-accordion>
+                  {bloque.familias.map((familia) => (
+                    <details class="group/familia rounded-2xl border border-line bg-surface" data-accordion-item>
+                      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
+                        <span class="flex items-baseline gap-2 font-extrabold">
+                          {AREAS_CATEDRA[familia.area]}
+                          <span class="text-xs font-bold text-muted">{familia.catedras.length}</span>
+                        </span>
+                        <ChevronDown size={18} class="transition group-open/familia:rotate-180" aria-hidden="true" />
+                      </summary>
+                      <div class="grid gap-4 px-4 pb-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {familia.catedras.map((catedra) => <CatedraCard catedra={catedra} />)}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <div class="mt-10">
+                <p class="eyebrow text-muted">{AREAS_CATEDRA[bloque.area]}</p>
+                <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {bloque.catedras.map((catedra) => <CatedraCard catedra={catedra} />)}
+                </div>
               </div>
-            </details>
-          ) : (
-            <div class="mt-10">
-              <p class="eyebrow text-muted">{AREAS_CATEDRA[bloque.area]}</p>
-              <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {bloque.catedras.map((catedra) => <CatedraCard catedra={catedra} />)}
-              </div>
-            </div>
-          )
-        )}
-      </div>
-    ))}
+            )
+          )}
+        </div>
+      ))}
+    </div>
     <div class="mt-8"><PlaceholderNote /></div>
   </section>
 
@@ -212,12 +213,93 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
   const tablist = document.querySelector<HTMLElement>("#pensum-tabs");
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("#pensum-tabs [role=\"tab\"]"));
   const panels = Array.from(document.querySelectorAll<HTMLElement>("[role=\"tabpanel\"]"));
+  const panelsWrap = document.querySelector<HTMLElement>("#pensum-panels");
 
   if (tabs.length > 0 && panels.length > 0) {
     const activeClasses = ["bg-ink", "text-white"];
     const idleClasses = ["bg-surface", "text-muted", "hover:bg-brand-yellow/40", "hover:text-ink"];
+    const tabReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const FADE_OUT = 120;
+    const FADE_IN = 220;
+    const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+    let transitionToken = 0;
 
-    const activate = (target: HTMLButtonElement, updateHash: boolean) => {
+    const panelFor = (programa?: string) =>
+      panels.find((panel) => panel.id === `panel-${programa}`) ?? null;
+
+    const resetTransition = () => {
+      transitionToken += 1;
+      panelsWrap?.getAnimations().forEach((animation) => animation.cancel());
+      panels.forEach((panel) => {
+        panel.getAnimations().forEach((animation) => animation.cancel());
+        panel.style.opacity = "";
+      });
+      if (panelsWrap) {
+        panelsWrap.style.height = "";
+        panelsWrap.style.overflow = "";
+      }
+    };
+
+    const showInstantly = (nextPanel: HTMLElement) => {
+      resetTransition();
+      panels.forEach((panel) => {
+        panel.hidden = panel !== nextPanel;
+      });
+    };
+
+    const animateSwitch = (prevPanel: HTMLElement, nextPanel: HTMLElement) => {
+      if (!panelsWrap || tabReduceMotion.matches) {
+        showInstantly(nextPanel);
+        return;
+      }
+
+      resetTransition();
+      const token = transitionToken;
+      const wrap = panelsWrap;
+      const startHeight = wrap.offsetHeight;
+      wrap.style.height = `${startHeight}px`;
+      wrap.style.overflow = "hidden";
+
+      const fadeOut = prevPanel.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: FADE_OUT, easing: "ease", fill: "forwards" },
+      );
+
+      fadeOut.onfinish = () => {
+        if (token !== transitionToken) return;
+        fadeOut.cancel();
+        prevPanel.hidden = true;
+        prevPanel.style.opacity = "";
+        nextPanel.hidden = false;
+        nextPanel.style.opacity = "0";
+
+        const targetHeight = nextPanel.offsetHeight;
+        const heightAnimation = wrap.animate(
+          [{ height: `${startHeight}px` }, { height: `${targetHeight}px` }],
+          { duration: FADE_IN, easing: EASING, fill: "forwards" },
+        );
+        const fadeIn = nextPanel.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: FADE_IN, easing: "ease", fill: "forwards" },
+        );
+
+        let settled = false;
+        const settle = () => {
+          if (settled || token !== transitionToken) return;
+          settled = true;
+          heightAnimation.cancel();
+          fadeIn.cancel();
+          wrap.style.height = "";
+          wrap.style.overflow = "";
+          nextPanel.style.opacity = "";
+        };
+
+        heightAnimation.onfinish = settle;
+        fadeIn.onfinish = settle;
+      };
+    };
+
+    const activate = (target: HTMLButtonElement, updateHash: boolean, animate = true) => {
       const programa = target.dataset.programa;
       tabs.forEach((tab) => {
         const isActive = tab === target;
@@ -226,12 +308,19 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
         tab.classList.remove(...(isActive ? idleClasses : activeClasses));
         tab.classList.add(...(isActive ? activeClasses : idleClasses));
       });
-      panels.forEach((panel) => {
-        panel.hidden = panel.id !== `panel-${programa}`;
-      });
       if (updateHash && programa) {
         history.replaceState(null, "", `#programa-${programa}`);
       }
+
+      const nextPanel = panelFor(programa);
+      if (!nextPanel) return;
+
+      const prevPanel = panels.find((panel) => !panel.hidden) ?? null;
+      if (!animate || !prevPanel || prevPanel === nextPanel) {
+        showInstantly(nextPanel);
+        return;
+      }
+      animateSwitch(prevPanel, nextPanel);
     };
 
     const tabFromHash = () => {
@@ -258,7 +347,7 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
       });
     });
 
-    activate(tabFromHash() ?? tabs[0], false);
+    activate(tabFromHash() ?? tabs[0], false, false);
 
     window.addEventListener("hashchange", () => {
       const tab = tabFromHash();

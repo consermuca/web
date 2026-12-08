@@ -94,6 +94,8 @@ La asignación docente se hace desde la ficha de cada persona (campo `catedras`)
 
 Las descripciones de los programas Ordinario, Adulto y Composición se editan en `src/pages/formacion/index.astro` y aparecen bajo el título de cada pestaña del pensum.
 
+El cambio entre programas se anima con un fundido y una transición de altura del contenedor `#pensum-panels`. Los grupos de instrumentos funcionan como acordeón exclusivo (al abrir uno se cierran los demás) con animación de altura y opacidad. Ambas transiciones respetan `prefers-reduced-motion`.
+
 ## Agrupaciones
 
 Las fotografías de agrupaciones van en `src/content/agrupaciones/fotos/<agrupacion-id>/` y se referencian en el frontmatter:
