@@ -1,0 +1,61 @@
+---
+import { getCollection } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import NoteCard from "../../../components/NoteCard.astro";
+import NotePagination from "../../../components/NotePagination.astro";
+import NoteTagNav from "../../../components/NoteTagNav.astro";
+import { getNotasPage, sortNotas, totalPages } from "../../../lib/notas";
+
+export const getStaticPaths = (async () => {
+  const notas = sortNotas(await getCollection("notas", ({ data }) => !data.draft));
+  const tags = [...new Set(notas.flatMap((nota) => nota.data.tags))].sort((a, b) => a.localeCompare(b, "es"));
+  const total = totalPages(notas.length);
+
+  return Array.from({ length: Math.max(0, total - 1) }, (_, index) => {
+    const page = index + 2;
+    return {
+      params: { page: String(page) },
+      props: {
+        page,
+        total,
+        tags,
+        totalNotas: notas.length,
+        notas: getNotasPage(notas, page),
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { page, total, tags, notas, totalNotas } = Astro.props;
+---
+<BaseLayout
+  title={`Notas — Página ${page}`}
+  description="Archivo de noticias, blog, talento y eventos del Conservatorio de Música de Carabobo."
+>
+  <section class="bg-ink py-16 text-white md:py-20">
+    <div class="container-shell">
+      <a href="/notas" class="inline-flex items-center gap-2 text-sm font-bold text-white/60 transition hover:text-brand-yellow">
+        <span aria-hidden="true">←</span> Volver a Notas
+      </a>
+      <p class="eyebrow mb-4 mt-8 text-brand-yellow">Editorial</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-6xl">Notas del Conservatorio.</h1>
+      <p class="mt-4 text-sm font-semibold text-white/60">Página {page} de {total}</p>
+    </div>
+  </section>
+
+  <section class="container-shell py-24 md:py-32">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <NoteTagNav tags={tags} />
+      <p class="text-sm font-semibold text-muted">
+        {totalNotas} {totalNotas === 1 ? "publicación" : "publicaciones"} · página {page} de {total}
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {notas.map((nota, index) => <NoteCard entry={nota} priority={index < 3} />)}
+    </div>
+
+    <NotePagination currentPage={page} totalPages={total} basePath="/notas" />
+  </section>
+</BaseLayout>

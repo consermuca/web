@@ -1,0 +1,93 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  basePath: string;
+}
+
+const { currentPage, totalPages, basePath } = Astro.props;
+
+const pageUrl = (page: number) => (page === 1 ? basePath : `${basePath}/pagina/${page}`);
+const prevUrl = currentPage > 1 ? pageUrl(currentPage - 1) : null;
+const nextUrl = currentPage < totalPages ? pageUrl(currentPage + 1) : null;
+
+const candidates = new Set([1, totalPages, currentPage - 1, currentPage, currentPage + 1]);
+const pages = [...candidates].filter((page) => page >= 1 && page <= totalPages).sort((a, b) => a - b);
+const hasGap = (previous: number, next: number) => next - previous > 1;
+---
+{totalPages > 1 && (
+  <nav
+    class="mt-14 flex flex-col items-center gap-5 border-t border-line pt-8 sm:flex-row sm:justify-between"
+    aria-label="Paginación de notas"
+  >
+    <div class="flex w-full justify-between sm:w-auto sm:gap-3">
+      {prevUrl ? (
+        <a
+          href={prevUrl}
+          rel="prev"
+          class="inline-flex items-center gap-2 rounded-full border border-ink/60 px-4 py-2.5 text-sm font-extrabold transition hover:bg-brand-yellow/40"
+        >
+          <span aria-hidden="true">←</span> Anterior
+        </a>
+      ) : (
+        <span class="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-extrabold text-muted opacity-50" aria-hidden="true">
+          <span aria-hidden="true">←</span> Anterior
+        </span>
+      )}
+      {nextUrl ? (
+        <a
+          href={nextUrl}
+          rel="next"
+          class="inline-flex items-center gap-2 rounded-full border border-ink/60 px-4 py-2.5 text-sm font-extrabold transition hover:bg-brand-yellow/40 sm:hidden"
+        >
+          Siguiente <span aria-hidden="true">→</span>
+        </a>
+      ) : (
+        <span class="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-extrabold text-muted opacity-50 sm:hidden" aria-hidden="true">
+          Siguiente <span aria-hidden="true">→</span>
+        </span>
+      )}
+    </div>
+
+    <ol class="flex flex-wrap items-center justify-center gap-2">
+      {pages.map((page, index) => (
+        <>
+          {index > 0 && hasGap(pages[index - 1], page) && (
+            <li class="px-1 text-sm font-bold text-muted" aria-hidden="true">…</li>
+          )}
+          <li>
+            {page === currentPage ? (
+              <span
+                aria-current="page"
+                class="grid h-10 min-w-10 place-items-center rounded-full bg-ink px-3 text-sm font-extrabold text-white"
+              >
+                {page}
+              </span>
+            ) : (
+              <a
+                href={pageUrl(page)}
+                class="grid h-10 min-w-10 place-items-center rounded-full border border-line bg-paper px-3 text-sm font-bold text-ink transition hover:bg-brand-yellow/40"
+              >
+                {page}
+              </a>
+            )}
+          </li>
+        </>
+      ))}
+    </ol>
+
+    {nextUrl ? (
+      <a
+        href={nextUrl}
+        rel="next"
+        class="hidden items-center gap-2 rounded-full border border-ink/60 px-4 py-2.5 text-sm font-extrabold transition hover:bg-brand-yellow/40 sm:inline-flex"
+      >
+        Siguiente <span aria-hidden="true">→</span>
+      </a>
+    ) : (
+      <span class="hidden items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm font-extrabold text-muted opacity-50 sm:inline-flex" aria-hidden="true">
+        Siguiente <span aria-hidden="true">→</span>
+      </span>
+    )}
+  </nav>
+)}

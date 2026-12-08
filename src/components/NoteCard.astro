@@ -1,14 +1,15 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { ArrowUpRight } from "@lucide/astro";
 import { CATEGORIES, formatDate } from "../lib/labels";
 
 interface Props {
   entry: CollectionEntry<"notas">;
+  priority?: boolean;
 }
 
-const { entry } = Astro.props;
+const { entry, priority = false } = Astro.props;
 const category = CATEGORIES[entry.data.category] ?? CATEGORIES.blog;
 const imagen = entry.data.imagen;
 ---
@@ -22,7 +23,16 @@ const imagen = entry.data.imagen;
 >
   {imagen && (
     <div class="aspect-[16/9] w-full overflow-hidden bg-surface">
-      <Image src={imagen.src} alt={imagen.alt} width={640} loading="lazy" class="h-full w-full object-cover" />
+      <Picture
+        src={imagen.src}
+        alt={imagen.alt}
+        formats={["avif", "webp"]}
+        fallbackFormat="webp"
+        widths={[320, 640]}
+        sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw"
+        priority={priority}
+        class="h-full w-full object-cover"
+      />
     </div>
   )}
   <div class="flex flex-1 flex-col p-7">

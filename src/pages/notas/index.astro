@@ -2,11 +2,14 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NoteCard from "../../components/NoteCard.astro";
+import NotePagination from "../../components/NotePagination.astro";
+import NoteTagNav from "../../components/NoteTagNav.astro";
+import { getNotasPage, sortNotas, totalPages } from "../../lib/notas";
 
-const notas = (await getCollection("notas", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
+const notas = sortNotas(await getCollection("notas", ({ data }) => !data.draft));
 const tags = [...new Set(notas.flatMap((nota) => nota.data.tags))].sort((a, b) => a.localeCompare(b, "es"));
+const total = totalPages(notas.length);
+const pageNotas = getNotasPage(notas, 1);
 ---
 <BaseLayout
   title="Notas del Conservatorio"
@@ -23,58 +26,17 @@ const tags = [...new Set(notas.flatMap((nota) => nota.data.tags))].sort((a, b) =
   </section>
 
   <section class="container-shell py-24 md:py-32">
-    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por etiqueta">
-      <button type="button" class="tag-filter rounded-full bg-ink px-4 py-2 text-sm font-extrabold text-white transition" data-filter="all" aria-pressed="true">
-        Todas
-      </button>
-      {tags.map((tag) => (
-        <button type="button" class="tag-filter rounded-full bg-surface px-4 py-2 text-sm font-extrabold text-muted transition hover:bg-brand-yellow/40 hover:text-ink" data-filter={tag} aria-pressed="false">
-          #{tag}
-        </button>
-      ))}
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <NoteTagNav tags={tags} />
+      <p class="text-sm font-semibold text-muted">
+        {notas.length} {notas.length === 1 ? "publicación" : "publicaciones"} · página 1 de {total}
+      </p>
     </div>
-    <p class="mt-4 text-xs text-muted">
-      También puedes navegar cada etiqueta como página: {tags.map((tag, i) => (
-        <><a href={`/notas/tag/${tag}`} class="font-bold underline decoration-brand-red decoration-2 underline-offset-2">#{tag}</a>{i < tags.length - 1 ? " · " : ""}</>
-      ))}
-    </p>
 
-    <div id="notas-grid" class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {notas.map((nota) => <NoteCard entry={nota} />)}
+    <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {pageNotas.map((nota, index) => <NoteCard entry={nota} priority={index < 3} />)}
     </div>
-    <p id="notas-vacio" class="mt-14 hidden rounded-2xl border border-dashed border-line bg-surface p-8 text-center text-sm font-semibold text-muted">
-      No hay publicaciones con esta etiqueta todavía.
-    </p>
+
+    <NotePagination currentPage={1} totalPages={total} basePath="/notas" />
   </section>
 </BaseLayout>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>(".tag-filter");
-  const cards = document.querySelectorAll<HTMLElement>(".note-card");
-  const vacio = document.querySelector<HTMLElement>("#notas-vacio");
-
-  const activeClasses = ["bg-ink", "text-white"];
-  const idleClasses = ["bg-surface", "text-muted"];
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter ?? "all";
-
-      buttons.forEach((other) => {
-        const isActive = other === button;
-        other.setAttribute("aria-pressed", String(isActive));
-        other.classList.remove(...(isActive ? idleClasses : activeClasses));
-        other.classList.add(...(isActive ? activeClasses : idleClasses));
-      });
-
-      let visibles = 0;
-      cards.forEach((card) => {
-        const tags = (card.dataset.tags ?? "").split(" ");
-        const show = filter === "all" || tags.includes(filter);
-        card.classList.toggle("hidden", !show);
-        if (show) visibles += 1;
-      });
-      vacio?.classList.toggle("hidden", visibles > 0);
-    });
-  });
-</script>

@@ -131,6 +131,8 @@ bun scripts/import-notas.mjs
 
 Flags: `--dry-run`, `--limit=N`, `--slug=SLUG`, `--no-overwrite`, `--skip-images`. El script consulta la API de WordPress, convierte el HTML a Markdown, genera slugs legibles, mapea la categoría (`talento` si el post está en Talento CONSERMUCA; si no, `noticias`), usa la categoría como etiqueta y descarga la imagen destacada y las inline en WebP (requiere `magick` o `cwebp`). `--skip-images` reutiliza las imágenes ya descargadas al reprocesar texto.
 
+El listado se pagina a 9 notas por página: `/notas` es la página 1 y `/notas/pagina/N` el resto. Las etiquetas se paginan igual: `/notas/tag/<tag>` y `/notas/tag/<tag>/pagina/N`. Las tarjetas usan AVIF/WebP con `srcset`/`sizes` y `content-visibility` para diferir el render fuera de pantalla.
+
 ## Contraste de color
 
 Objetivo: WCAG 2.2 AA. Texto normal ≥ 4,5:1; texto grande e íconos o controles ≥ 3:1. La accesibilidad prevalece sobre conservar un color de marca (`SKILLS/SKILL.md:108-127`).
