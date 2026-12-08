@@ -74,7 +74,7 @@ fotos:
     alt: "Retrato de María Vadell"
 ```
 
-La primera foto es la principal (tarjetas, cabecera y fila de profesores de la cátedra); las demás forman la galería al final de la ficha. Mientras no haya fotografía oficial, la web muestra un placeholder provisional.
+La primera foto es la principal (tarjetas, cabecera y fila de profesores de la cátedra); las demás forman la galería al final de la ficha. En la ficha de la persona, el retrato principal se puede ampliar en un lightbox accesible (clic, Enter o Espacio; se cierra con Escape, el botón de cierre o clic fuera). Mientras no haya fotografía oficial, la web muestra un placeholder provisional que no abre el lightbox.
 
 El campo `roles` es una lista: una misma persona puede ser docente y además directiva, asesora o administrativa (por ejemplo, `roles: ["docente", "directivo"]`). Cada persona tiene un solo perfil y aparecerá en todas las secciones de Nuestra Gente que correspondan a sus roles.
 
@@ -92,6 +92,8 @@ Las imágenes de cátedra son ilustrativas y no sustituyen el archivo fotográfi
 
 La asignación docente se hace desde la ficha de cada persona (campo `catedras`); la página de la cátedra lista automáticamente a quienes la imparten.
 
+Las descripciones de los programas Ordinario, Adulto y Composición se editan en `src/pages/formacion/index.astro` y aparecen bajo el título de cada pestaña del pensum.
+
 ## Agrupaciones
 
 Las fotografías de agrupaciones van en `src/content/agrupaciones/fotos/<agrupacion-id>/` y se referencian en el frontmatter:
@@ -102,7 +104,7 @@ fotos:
     alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 1 de 2."
 ```
 
-La primera foto aparece en la tarjeta de Vida Musical y, si hay dos o más, la ficha muestra un carrusel bajo el encabezado. Las agrupaciones sin foto usan un icono provisional.
+La primera foto aparece en la tarjeta de Vida Musical y, si hay dos o más, la ficha muestra un carrusel bajo el encabezado. Las agrupaciones sin foto usan un icono provisional. El campo opcional `director` muestra la dirección artística en la tarjeta y en la ficha.
 
 ## Contraste de color
 
@@ -147,7 +149,7 @@ Resultados: `check` con 0 errores y 0 warnings (78 hints ya existentes por depre
 
 1. El header y el footer ya usan el logotipo oficial (copias de trabajo en `src/assets/brand/`, con el margen transparente recortado; los originales intactos están en `SKILLS/assets/`). Verificar la legibilidad en los tamaños finales.
 2. Confirmar correo, teléfono, dirección, redes sociales y enlaces institucionales. El correo del CTA es provisional.
-3. Sustituir los textos de ejemplo por información institucional validada.
+3. Confirmar la versión oficial definitiva de misión, visión, valores e historia (ya incorporados en `conservatorio.astro`) y sustituir el resto de los textos de ejemplo.
 4. Revisar y sustituir las fotografías por el archivo oficial del Conservatorio cuando esté disponible.
 5. Confirmar oferta académica, edades, requisitos, calendario y proceso de admisión.
 6. Añadir páginas interiores (institución, oferta académica, admisiones, noticias/agenda, contacto).
