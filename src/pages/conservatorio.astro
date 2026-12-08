@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { Landmark, Compass, Sparkles, Clock, Network, FileText, ArrowUpRight } from "@lucide/astro";
+import MapEmbed from "../components/MapEmbed.astro";
+import { Landmark, Compass, Sparkles, Clock, Network, FileText, MapPin, Phone, Mail, ArrowUpRight } from "@lucide/astro";
 
 const valores = [
   "Solidaridad",
@@ -172,6 +173,46 @@ const valores = [
           </span>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="scroll-mt-24 bg-ink py-24 text-white md:py-32">
+    <div class="container-shell grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
+      <div>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-yellow"><MapPin size={16} aria-hidden="true" /> Ubicación y contacto</p>
+        <h2 class="display-title text-5xl sm:text-6xl">Dónde estamos.</h2>
+        <address class="mt-8 flex flex-col gap-4 text-base not-italic leading-8 text-white/75">
+          <p>
+            Av. 104-B, Urb. Santa Cecilia, casa 121-25.<br />
+            Valencia, Edo. Carabobo, Venezuela.
+          </p>
+          <p class="flex items-center gap-3">
+            <Phone size={18} class="shrink-0 text-brand-yellow" aria-hidden="true" />
+            <a href="tel:+584244042728" class="font-semibold transition hover:text-brand-yellow">+58 424-4042728</a>
+          </p>
+          <p class="flex items-center gap-3">
+            <Mail size={18} class="shrink-0 text-brand-yellow" aria-hidden="true" />
+            <a href="mailto:consermuca@gmail.com" class="font-semibold transition hover:text-brand-yellow">consermuca@gmail.com</a>
+          </p>
+          <p class="flex items-start gap-3">
+            <Clock size={18} class="mt-1 shrink-0 text-brand-yellow" aria-hidden="true" />
+            <span>Lunes a viernes, 9:00 a 17:00 (según programa y nivel).<br />Sábados, 8:00 a 15:00.</span>
+          </p>
+        </address>
+        <a href="/formacion/admision" class="mt-8 inline-flex items-center gap-3 rounded-full bg-brand-yellow px-6 py-4 text-sm font-extrabold text-ink transition hover:bg-white">
+          Proceso de admisión <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+      <div>
+        <MapEmbed
+          lat={10.2003415}
+          lng={-68.0116296}
+          zoom={19}
+          label="Ubicación del Conservatorio de Música de Carabobo en Google Maps"
+          address="Av. 104-B, Urb. Santa Cecilia, casa 121-25. Valencia, Edo. Carabobo."
+        />
+        <p class="mt-4 text-xs leading-6 text-white/55">Registro Ministerio de Educación: R-008808 · RIF J-307876387.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>

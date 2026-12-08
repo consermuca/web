@@ -106,6 +106,17 @@ fotos:
 
 La primera foto aparece en la tarjeta de Vida Musical y, si hay dos o más, la ficha muestra un carrusel bajo el encabezado. Las agrupaciones sin foto usan un icono provisional. El campo opcional `director` muestra la dirección artística en la tarjeta y en la ficha.
 
+## Contacto y ubicación
+
+Datos oficiales en `SiteFooter.astro` y en la sección «Ubicación y contacto» de `conservatorio.astro`:
+
+- Dirección: Av. 104-B, Urb. Santa Cecilia, casa 121-25, Valencia, Edo. Carabobo, Venezuela.
+- Teléfono: +58 424-4042728 · Correo: consermuca@gmail.com.
+- Horario: lunes a viernes, 9:00 a 17:00 (según programa y nivel); sábados, 8:00 a 15:00.
+- RIF J-307876387 · Registro Ministerio de Educación R-008808.
+
+El mapa usa `MapEmbed.astro` con las coordenadas exactas `10.2003415, -68.0116296` y carga automáticamente con `loading="lazy"` al acercarse a la vista; el enlace «Abrir en Google Maps» funciona sin JavaScript.
+
 ## Contraste de color
 
 Objetivo: WCAG 2.2 AA. Texto normal ≥ 4,5:1; texto grande e íconos o controles ≥ 3:1. La accesibilidad prevalece sobre conservar un color de marca (`SKILLS/SKILL.md:108-127`).
@@ -148,7 +159,7 @@ Resultados: `check` con 0 errores y 0 warnings (78 hints ya existentes por depre
 ## Antes de publicar
 
 1. El header y el footer ya usan el logotipo oficial (copias de trabajo en `src/assets/brand/`, con el margen transparente recortado; los originales intactos están en `SKILLS/assets/`). Verificar la legibilidad en los tamaños finales.
-2. Confirmar correo, teléfono, dirección, redes sociales y enlaces institucionales. El correo del CTA es provisional.
+2. Datos de contacto ya incorporados (dirección, teléfono, correo, horario, RIF y registro MPPE); confirmar redes sociales y enlaces institucionales restantes.
 3. Confirmar la versión oficial definitiva de misión, visión, valores e historia (ya incorporados en `conservatorio.astro`) y sustituir el resto de los textos de ejemplo.
 4. Revisar y sustituir las fotografías por el archivo oficial del Conservatorio cuando esté disponible.
 5. Confirmar oferta académica, edades, requisitos, calendario y proceso de admisión.
@@ -159,6 +170,6 @@ Resultados: `check` con 0 errores y 0 warnings (78 hints ya existentes por depre
 ## Notas
 
 - El diseño inicial es una base visual y técnica, no una publicación final.
-- Los textos de programas académicos, actividades y contacto son placeholders y deben verificarse.
+- Los textos de actividades y otros contenidos de ejemplo deben verificarse; el contacto ya usa datos oficiales.
 - Se evita React y otras islas interactivas mientras no sean necesarias. La navegación móvil usa JavaScript nativo.
 - `latest` facilita el primer bootstrap; para builds reproducibles, conservar `bun.lock` en el repositorio y actualizar dependencias de forma controlada.

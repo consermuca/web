@@ -1,0 +1,41 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+
+interface Props {
+  lat: number | string;
+  lng: number | string;
+  zoom?: number;
+  label: string;
+  address: string;
+  href?: string;
+}
+
+const { lat, lng, zoom = 17, label, address, href: hrefProp } = Astro.props;
+
+const coords = `${lat},${lng}`;
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(coords)}&hl=es&z=${zoom}&output=embed`;
+const href = hrefProp ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}`;
+---
+<div class="overflow-hidden rounded-2xl border border-line bg-surface">
+  <div class="aspect-[16/10] w-full">
+    <iframe
+      src={mapSrc}
+      title={label}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+      class="h-full w-full border-0"
+    ></iframe>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-3">
+    <p class="text-xs leading-5 text-muted">{address}</p>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wide text-muted transition hover:text-brand-red"
+    >
+      Abrir en Google Maps <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
+  </div>
+</div>

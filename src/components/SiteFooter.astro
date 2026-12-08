@@ -9,6 +9,7 @@ const columns = [
     links: [
       { href: "/conservatorio", label: "El Conservatorio" },
       { href: "/nuestra-gente", label: "Nuestra Gente" },
+      { href: "/conservatorio#ubicacion", label: "Ubicación y contacto" },
       { href: "/conservatorio#normativa", label: "Normativa" },
     ],
   },
@@ -39,10 +40,19 @@ const columns = [
       <p class="mt-6 max-w-xs text-sm leading-7 text-white/55">
         Formación musical, excelencia académica y sensibilidad artística en el estado Carabobo, Venezuela.
       </p>
-      <!-- TODO: sustituir por datos de contacto oficiales verificados -->
-      <p class="mt-6 text-xs leading-6 text-white/55">
-        Dirección, teléfono y correo institucional: pendientes de confirmación oficial.
-      </p>
+      <address class="mt-6 flex max-w-xs flex-col gap-2 text-xs not-italic leading-6 text-white/55">
+        <span>Av. 104-B, Urb. Santa Cecilia, casa 121-25. Valencia, Edo. Carabobo, Venezuela.</span>
+        <a href="tel:+584244042728" class="font-semibold transition hover:text-brand-yellow">+58 424-4042728</a>
+        <a href="mailto:consermuca@gmail.com" class="font-semibold transition hover:text-brand-yellow">consermuca@gmail.com</a>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=10.2003415,-68.0116296"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex w-fit items-center gap-2 font-semibold text-white/70 transition hover:text-brand-yellow"
+        >
+          Cómo llegar <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      </address>
     </div>
     <nav class="grid gap-10 sm:grid-cols-3" aria-label="Navegación del pie de página">
       {columns.map((col) => (
@@ -63,7 +73,11 @@ const columns = [
   </div>
   <div class="border-t border-white/10">
     <div class="container-shell flex flex-col justify-between gap-4 py-6 text-xs text-white/55 sm:flex-row sm:items-center">
-      <p>© {new Date().getFullYear()} Conservatorio de Música de Carabobo. Todos los derechos reservados.</p>
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+        <p>© {new Date().getFullYear()} Conservatorio de Música de Carabobo. Todos los derechos reservados.</p>
+        <span class="hidden sm:inline" aria-hidden="true">·</span>
+        <p>RIF J-307876387 · Registro MPPE R-008808</p>
+      </div>
       <a href="/formacion/admision" class="inline-flex w-fit items-center gap-2 text-sm font-bold text-white/70 transition hover:text-brand-yellow">
         Proceso de admisión <ArrowUpRight size={14} aria-hidden="true" />
       </a>
