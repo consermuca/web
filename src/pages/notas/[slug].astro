@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
+import { Image, getImage } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PlaceholderNote from "../../components/PlaceholderNote.astro";
 import { CATEGORIES, formatDate } from "../../lib/labels";
 import { ArrowLeft } from "@lucide/astro";
 
@@ -14,8 +14,12 @@ export const getStaticPaths = (async () => {
 const { nota } = Astro.props;
 const { Content } = await render(nota);
 const category = CATEGORIES[nota.data.category] ?? CATEGORIES.blog;
+const imagen = nota.data.imagen;
+const ogImage = imagen
+  ? new URL((await getImage({ src: imagen.src, width: 1200, format: "webp" })).src, Astro.site ?? Astro.url).href
+  : undefined;
 ---
-<BaseLayout title={nota.data.title} description={nota.data.description} ogType="article">
+<BaseLayout title={nota.data.title} description={nota.data.description} ogType="article" ogImage={ogImage}>
   <article class="container-editorial py-16 md:py-24">
     <a href="/notas" class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
       <ArrowLeft size={16} aria-hidden="true" /> Volver a Notas
@@ -31,6 +35,12 @@ const category = CATEGORIES[nota.data.category] ?? CATEGORIES.blog;
       <h1 class="display-title mt-5 text-5xl leading-[1.02] sm:text-6xl">{nota.data.title}</h1>
       <p class="mt-6 text-lg leading-8 text-muted">{nota.data.description}</p>
     </header>
+
+    {imagen && (
+      <figure class="mt-10 overflow-hidden rounded-2xl bg-surface">
+        <Image src={imagen.src} alt={imagen.alt} width={1200} priority class="aspect-[16/9] w-full object-cover" />
+      </figure>
+    )}
 
     <div class="richtext mt-12">
       <Content />
@@ -51,7 +61,6 @@ const category = CATEGORIES[nota.data.category] ?? CATEGORIES.blog;
       <p class="mt-6 text-xs text-muted">
         Versión en Markdown de esta entrada: <a href={`/notas/${nota.id}.md`} class="font-bold underline decoration-brand-red decoration-2 underline-offset-2">/notas/{nota.id}.md</a>
       </p>
-      <div class="mt-6"><PlaceholderNote /></div>
     </footer>
   </article>
 </BaseLayout>

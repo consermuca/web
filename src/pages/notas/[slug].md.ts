@@ -8,6 +8,9 @@ export const getStaticPaths = (async () => {
 
 export const GET: APIRoute = ({ props }) => {
   const { nota } = props;
+  const source = nota.body ?? "";
+  const body = source.replace(/!\[[^\]]*\]\(\.\/imagenes\/[^)]+\)\s*/g, "");
+  const tieneImagenes = body !== source;
   const frontmatter = [
     `# ${nota.data.title}`,
     ``,
@@ -16,12 +19,13 @@ export const GET: APIRoute = ({ props }) => {
     `- Categoría: ${nota.data.category}`,
     `- Fecha: ${nota.data.date.toISOString().slice(0, 10)}`,
     `- Etiquetas: ${nota.data.tags.map((tag: string) => `#${tag}`).join(" ")}`,
+    ...(tieneImagenes ? [`- Imágenes: ver versión web en /notas/${nota.id}`] : []),
     ``,
     `---`,
     ``,
   ].join("\n");
 
-  return new Response(frontmatter + (nota.body ?? ""), {
+  return new Response(frontmatter + body, {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
 };

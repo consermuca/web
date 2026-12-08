@@ -119,6 +119,18 @@ Datos oficiales en `SiteFooter.astro` y en la sección «Ubicación y contacto»
 
 El mapa usa `MapEmbed.astro` con las coordenadas exactas `10.2003415, -68.0116296` y carga automáticamente con `loading="lazy"` al acercarse a la vista; el enlace «Abrir en Google Maps» funciona sin JavaScript.
 
+## Notas y blog
+
+Las notas viven en `src/content/notas/` (Markdown) y sus imágenes en `src/content/notas/imagenes/<slug>/`. El frontmatter admite `title`, `description`, `date`, `category` (`noticias`, `talento`, `blog`, `eventos`, `logros`), `tags`, `draft` e `imagen` opcional (`src` + `alt`).
+
+El blog oficial se importa con:
+
+```bash
+bun scripts/import-notas.mjs
+```
+
+Flags: `--dry-run`, `--limit=N`, `--slug=SLUG`, `--no-overwrite`, `--skip-images`. El script consulta la API de WordPress, convierte el HTML a Markdown, genera slugs legibles, mapea la categoría (`talento` si el post está en Talento CONSERMUCA; si no, `noticias`), usa la categoría como etiqueta y descarga la imagen destacada y las inline en WebP (requiere `magick` o `cwebp`). `--skip-images` reutiliza las imágenes ya descargadas al reprocesar texto.
+
 ## Contraste de color
 
 Objetivo: WCAG 2.2 AA. Texto normal ≥ 4,5:1; texto grande e íconos o controles ≥ 3:1. La accesibilidad prevalece sobre conservar un color de marca (`SKILLS/SKILL.md:108-127`).

@@ -2,7 +2,6 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NoteCard from "../../components/NoteCard.astro";
-import PlaceholderNote from "../../components/PlaceholderNote.astro";
 
 const notas = (await getCollection("notas", ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -46,8 +45,6 @@ const tags = [...new Set(notas.flatMap((nota) => nota.data.tags))].sort((a, b) =
     <p id="notas-vacio" class="mt-14 hidden rounded-2xl border border-dashed border-line bg-surface p-8 text-center text-sm font-semibold text-muted">
       No hay publicaciones con esta etiqueta todavía.
     </p>
-
-    <div class="mt-10"><PlaceholderNote /></div>
   </section>
 </BaseLayout>
 

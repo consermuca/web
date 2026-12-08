@@ -3,13 +3,14 @@ import { glob } from "astro/loaders";
 
 const notas = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/notas" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
     category: z.enum(["noticias", "talento", "blog", "eventos", "logros"]),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    imagen: z.object({ src: image(), alt: z.string() }).optional(),
   }),
 });
 
