@@ -119,9 +119,9 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
                   <ChevronDown size={18} class="transition group-open/instrumentos:rotate-180" aria-hidden="true" />
                 </span>
               </summary>
-              <div class="grid gap-3 px-4 pb-4 lg:px-5 lg:pb-5">
+              <div class="grid gap-3 px-4 pb-4 lg:px-5 lg:pb-5" data-accordion>
                 {bloque.familias.map((familia) => (
-                  <details class="group/familia rounded-2xl border border-line bg-surface">
+                  <details class="group/familia rounded-2xl border border-line bg-surface" data-accordion-item>
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                       <span class="flex items-baseline gap-2 font-extrabold">
                         {AREAS_CATEDRA[familia.area]}
@@ -265,4 +265,110 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
       if (tab) activate(tab, false);
     });
   }
+</script>
+
+<script>
+  const ACCORDION_DURATION = 240;
+  const ACCORDION_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const panelOf = (details: HTMLDetailsElement) =>
+    Array.from(details.children).find((child) => child.tagName !== "SUMMARY") as HTMLElement | undefined;
+
+  const resetPanel = (panel: HTMLElement) => {
+    panel.style.height = "";
+    panel.style.overflow = "";
+    panel.style.opacity = "";
+    panel.style.willChange = "";
+  };
+
+  const animateDetails = (details: HTMLDetailsElement, open: boolean) => {
+    const panel = panelOf(details);
+    if (!panel) {
+      details.open = open;
+      return;
+    }
+
+    const currentHeight = panel.getBoundingClientRect().height;
+    const currentOpacity = Number.parseFloat(getComputedStyle(panel).opacity) || 0;
+    panel.getAnimations().forEach((animation) => animation.cancel());
+
+    if (reduceMotion.matches) {
+      resetPanel(panel);
+      details.open = open;
+      return;
+    }
+
+    panel.style.willChange = "height, opacity";
+
+    if (open) {
+      details.open = true;
+      panel.style.overflow = "hidden";
+      panel.style.height = "auto";
+      const target = panel.offsetHeight;
+      const startOpacity = currentHeight > 0 ? currentOpacity : 0;
+      panel.style.height = `${currentHeight}px`;
+      panel.style.opacity = `${startOpacity}`;
+      void panel.offsetHeight;
+
+      const animation = panel.animate(
+        [
+          { height: `${currentHeight}px`, opacity: startOpacity },
+          { height: `${target}px`, opacity: 1 },
+        ],
+        { duration: ACCORDION_DURATION, easing: ACCORDION_EASING, fill: "forwards" },
+      );
+      animation.onfinish = () => {
+        animation.cancel();
+        resetPanel(panel);
+      };
+    } else {
+      const start = currentHeight || panel.offsetHeight;
+      if (start === 0) {
+        details.open = false;
+        resetPanel(panel);
+        return;
+      }
+      const startOpacity = currentOpacity || 1;
+      panel.style.overflow = "hidden";
+      panel.style.height = `${start}px`;
+      panel.style.opacity = `${startOpacity}`;
+      void panel.offsetHeight;
+
+      const animation = panel.animate(
+        [
+          { height: `${start}px`, opacity: startOpacity },
+          { height: "0px", opacity: 0 },
+        ],
+        { duration: ACCORDION_DURATION, easing: ACCORDION_EASING, fill: "forwards" },
+      );
+      animation.onfinish = () => {
+        animation.cancel();
+        details.open = false;
+        resetPanel(panel);
+      };
+    }
+  };
+
+  const accordionItems = (group: HTMLElement) =>
+    Array.from(group.querySelectorAll<HTMLDetailsElement>("[data-accordion-item]"));
+
+  document.querySelectorAll<HTMLDetailsElement>("details").forEach((details) => {
+    const summary = details.querySelector(":scope > summary");
+    if (!summary) return;
+
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      const isOpen = details.open;
+      const group = details.closest<HTMLElement>("[data-accordion]");
+
+      if (!isOpen && group) {
+        accordionItems(group).forEach((other) => {
+          if (other !== details && other.open) animateDetails(other, false);
+        });
+      }
+
+      animateDetails(details, !isOpen);
+    });
+  });
 </script>
