@@ -1,8 +1,21 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import PlaceholderNote from "../components/PlaceholderNote.astro";
-import { Landmark, Clock, Network, FileText, ArrowUpRight } from "@lucide/astro";
+import { Landmark, Compass, Sparkles, Clock, Network, FileText, ArrowUpRight } from "@lucide/astro";
+
+const valores = [
+  "Solidaridad",
+  "Respeto",
+  "Compañerismo",
+  "Tolerancia",
+  "Autoconfianza",
+  "Valoración estética",
+  "Creatividad",
+  "Convivencia",
+  "Responsabilidad",
+  "Ética profesional",
+  "Sentido de pertenencia",
+];
 ---
 <BaseLayout
   title="El Conservatorio"
@@ -22,26 +35,47 @@ import { Landmark, Clock, Network, FileText, ArrowUpRight } from "@lucide/astro"
     <SectionHeading
       eyebrow="Identidad institucional"
       title="Misión, visión y valores."
-      description="Los textos oficiales de misión, visión y valores serán publicados fielmente según los documentos institucionales del CMC."
+      description="Los textos institucionales del Conservatorio de Música de Carabobo."
     />
-    <div class="mt-14 grid gap-4 md:grid-cols-3">
+    <div class="mt-14 grid gap-4 md:grid-cols-2">
       <article class="rounded-2xl border border-line bg-paper p-8">
         <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-red text-white"><Landmark size={22} aria-hidden="true" /></span>
         <h3 class="display-title mt-8 text-3xl">Misión</h3>
-        <p class="mt-4 text-sm leading-7 text-muted">Texto oficial pendiente. La misión institucional se transcribirá desde los documentos del Conservatorio, sin parafrasear.</p>
+        <p class="mt-4 text-base leading-8 text-ink/80">
+          Brindar una formación musical de excelencia a nuestros alumnos a la par de los mejores conservatorios nacionales e
+          internacionales, con la acreditación académica de capacitación rigurosa que exige y otorga nuestro sistema educativo;
+          todo ello nos lleva a ser modelo en esta especialidad en el país y fuera de él.
+        </p>
       </article>
       <article class="rounded-2xl border border-line bg-paper p-8">
-        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink"><Landmark size={22} aria-hidden="true" /></span>
+        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink"><Compass size={22} aria-hidden="true" /></span>
         <h3 class="display-title mt-8 text-3xl">Visión</h3>
-        <p class="mt-4 text-sm leading-7 text-muted">Texto oficial pendiente. La visión institucional se transcribirá desde los documentos del Conservatorio, sin parafrasear.</p>
-      </article>
-      <article class="rounded-2xl border border-line bg-paper p-8">
-        <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-yellow/30 text-ink"><Landmark size={22} aria-hidden="true" /></span>
-        <h3 class="display-title mt-8 text-3xl">Valores</h3>
-        <p class="mt-4 text-sm leading-7 text-muted">Texto oficial pendiente. Los valores institucionales se transcribirán desde los documentos del Conservatorio, sin parafrasear.</p>
+        <p class="mt-4 text-base leading-8 text-ink/80">
+          Ser un centro de formación musical profesional, modelo de eficacia, con altos estándares de excelencia, donde los
+          estudiantes puedan iniciar, desarrollar y especializar sus estudios en cada uno de los niveles con pleno
+          reconocimiento académico en los ámbitos nacional e internacional.
+        </p>
       </article>
     </div>
-    <div class="mt-8"><PlaceholderNote /></div>
+
+    <article class="mt-4 rounded-2xl border border-line bg-paper p-8 md:p-10">
+      <div class="flex items-center gap-4">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-yellow/30 text-ink"><Sparkles size={22} aria-hidden="true" /></span>
+        <h3 class="display-title text-3xl">Valores</h3>
+      </div>
+      <p class="mt-6 max-w-3xl text-base leading-8 text-ink/80">
+        Siendo la música un medio de expresión humanista, hecho e interpretado por gente para gentes, la formación centrada en
+        valores impregna todas y cada una de las experiencias de aprendizaje, internalizando en nuestra comunidad:
+      </p>
+      <ul class="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        {valores.map((valor) => (
+          <li class="flex items-center gap-3 text-sm font-semibold">
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red" aria-hidden="true"></span>
+            {valor}
+          </li>
+        ))}
+      </ul>
+    </article>
   </section>
 
   <section class="bg-surface py-24 md:py-32">
@@ -50,13 +84,60 @@ import { Landmark, Clock, Network, FileText, ArrowUpRight } from "@lucide/astro"
         <p class="eyebrow mb-4 flex items-center gap-2 text-brand-red"><Clock size={16} aria-hidden="true" /> Reseña histórica</p>
         <h2 class="display-title text-5xl sm:text-6xl">Nuestra trayectoria.</h2>
       </div>
-      <div class="flex flex-col justify-end">
-        <p class="text-base leading-8 text-muted">
-          Contenido pendiente: un recorrido por la fundación, los hitos y la evolución del Conservatorio de Música de Carabobo,
-          redactado a partir de la documentación histórica oficial.
+      <div class="flex flex-col gap-6 text-base leading-8 text-muted">
+        <p>
+          Finalizaba la década de los ochenta, cuando en Valencia se daba un interesante movimiento artístico musical, en el cual
+          cientos de personas de todas las edades vivían el vertiginoso desarrollo de las actividades musicales lideradas por la
+          Orquesta Sinfónica de Carabobo y, como consecuencia de ese nuevo despertar de la música orquestal, surgió la ingente
+          necesidad de crear una institución que se encargara de brindar a los estudiantes de música una sólida y adecuada
+          formación integral, en cada uno de los componentes que los estudios musicales requieren, para abordar con propiedad las
+          exigencias de la preparación de los músicos ejecutantes que las dinámicas culturales y artísticas ya demandaban en esa
+          oportunidad y como lo concibieron y auspiciaron desde un inicio el Maestro José Calabrese y el Dr. Juan Vadell,
+          vinculados estrechamente a este movimiento musical.
         </p>
-        <p class="mt-6 text-sm leading-7 text-muted">
-          Mientras tanto, esta sección funciona como reserva editorial para la cronología institucional.
+        <p>
+          Estos motivos sirvieron de fértil campo para la creación del Conservatorio de Carabobo, institución que fue bautizada
+          con ese nombre a partir del año 1990, asumiendo la importante misión de formar, al más alto nivel, al talento humano
+          con intereses y vocación hacia el arte musical y acompañarlo en cada una de sus fases de desarrollo, hasta llevarlo al
+          dominio idóneo de la especialidad seleccionada, bien sea en el campo de la música vocal e instrumental.
+        </p>
+        <p>
+          Para el año 1998, producto del intenso y fructífero trabajo de la profesora María Vadell y el profesor Miguel Ángel
+          Rodríguez, el significativo crecimiento e importancia del Conservatorio llevó a que se tomaran —después de una rigurosa
+          evaluación— importantes decisiones. La primera de ellas fue dar a este centro de estudios musicales un soporte legal
+          sólido y definitivo, que ofreciera efectivas respuestas a los requerimientos de los usuarios en relación con el
+          reconocimiento oficial de los estudios por ellos realizados. La segunda y obligada decisión fue constituirse en una
+          institución independiente, originado esto por el evidente progreso logrado, la creciente matrícula y la necesidad de
+          incrementar las ofertas formativas que dieran respuestas a las múltiples exigencias colectivas. Por tales razones, en
+          el año de 1998 se produjo un hecho que condujo al CMC a un fundamental logro que marcó un hito en la región central del
+          país: nuestro Conservatorio obtuvo el reconocimiento oficial por parte del Ministerio de Educación, al serle otorgado
+          la categoría de PLANTEL REGISTRADO debidamente INSCRITO en el año 2003, con lo cual la máxima institución garante de
+          los estudios en el país le otorgó validez oficial a todos los estudios que se realizaran en el Conservatorio de Música
+          de Carabobo, con una duración promedio de 7 años de estudios musicales por alumno.
+        </p>
+        <p>
+          Desde el año 2001 se cuenta con una relación con el Ministerio de Cultura a través del CONAC y hoy en día FUNDACIÓN
+          COMPAÑÍA NACIONAL DE MÚSICA a través de los convenios de Cooperación Cultural.
+        </p>
+        <p>
+          En el año 2014, el Consejo Municipal de Derechos de Niños, Niñas y Adolescentes del municipio Valencia, previa
+          evaluación de documentos, otorgó al Conservatorio de Música de Carabobo un certificado que lo acredita como programa
+          reconocido por el mencionado ente, lo cual se traduce en un valioso reconocimiento a la labor formativa y cultural del
+          CONSERMUCA en la región central del país. Es correcto destacar que nuestro personal está debidamente capacitado en el
+          programa «Sembrando Valores para la Vida», acreditación otorgada por la ONA.
+        </p>
+        <p>
+          La actividad musical mantuvo estrechamente relacionados durante mucho tiempo a la Orquesta Sinfónica de Carabobo
+          (administrada por la Fundación Orquesta Sinfónica de Carabobo) con el Conservatorio de Música de Carabobo, relación esta
+          que permitió un evidente desarrollo artístico musical en la ciudad. En el año 2019 ambas instituciones acordaron
+          separarse para desarrollar sus actividades de manera independiente, y así se han mantenido.
+        </p>
+        <p>
+          A partir de abril de 2021, el Conservatorio de Música de Carabobo (CONSERMUCA) pasó a formar parte de la Asociación
+          Latinoamericana de Conservatorios y Escuelas de Música (ALCEM), lo que convierte a esta academia en la primera
+          representación de Venezuela ante la colación con sede en San Juan, Puerto Rico. La misma agrupa a importantes
+          instituciones de todos los niveles de formación musical, «con el propósito de fomentar la excelencia en la educación e
+          investigación musical, las prácticas artísticas y el emprendimiento, en pro del desarrollo sostenible de la región».
         </p>
       </div>
     </div>
