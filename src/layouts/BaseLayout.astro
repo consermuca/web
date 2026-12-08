@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { getImage } from "astro:assets";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import IntroOverlay from "../components/IntroOverlay.astro";
 import logoClaro from "../assets/brand/logo-claro.png";
 import logoOscuro from "../assets/brand/logo-oscuro.png";
 
@@ -11,6 +12,7 @@ interface Props {
   description?: string;
   ogType?: "website" | "article";
   ogImage?: string;
+  intro?: boolean;
 }
 
 const {
@@ -18,6 +20,7 @@ const {
   description = "Formación musical, excelencia académica y sensibilidad artística en Carabobo, Venezuela.",
   ogType = "website",
   ogImage,
+  intro = false,
 } = Astro.props;
 
 const siteName = "Conservatorio de Música de Carabobo";
@@ -71,6 +74,7 @@ const organizationJsonLd = {
     <main id="contenido" class="flex-1">
       <slot />
     </main>
+    {intro && <IntroOverlay />}
     <SiteFooter />
   </body>
 </html>

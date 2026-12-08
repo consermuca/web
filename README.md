@@ -133,6 +133,10 @@ Flags: `--dry-run`, `--limit=N`, `--slug=SLUG`, `--no-overwrite`, `--skip-images
 
 El listado se pagina a 9 notas por página: `/notas` es la página 1 y `/notas/pagina/N` el resto. Las etiquetas se paginan igual: `/notas/tag/<tag>` y `/notas/tag/<tag>/pagina/N`. Las tarjetas usan AVIF/WebP con `srcset`/`sizes` y `content-visibility` para diferir el render fuera de pantalla.
 
+## Pantalla de bienvenida
+
+El home muestra una pantalla inicial (`IntroOverlay.astro`) la primera vez: logo grande, sonido en `public/audio/intro-violin.mp3` y morph del logo hacia el logo del header. El estado se guarda en `localStorage` (`consermuca_intro_seen`), así que no se repite; `?intro=1` fuerza la reproducción y `prefers-reduced-motion` la omite. El audio solo suena tras el clic (política de autoplay del navegador).
+
 ## Contraste de color
 
 Objetivo: WCAG 2.2 AA. Texto normal ≥ 4,5:1; texto grande e íconos o controles ≥ 3:1. La accesibilidad prevalece sobre conservar un color de marca (`SKILLS/SKILL.md:108-127`).

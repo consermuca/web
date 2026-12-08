@@ -1,0 +1,227 @@
+---
+import { Image } from "astro:assets";
+import logoOscuro from "../assets/brand/logo-oscuro.png";
+---
+<div
+  id="intro"
+  class="intro"
+  role="button"
+  tabindex="-1"
+  aria-label="Entrar al sitio del Conservatorio de Música de Carabobo"
+  aria-hidden="true"
+>
+  <div class="intro__content">
+    <Image
+      src={logoOscuro}
+      alt=""
+      id="intro-logo"
+      class="intro__logo"
+      width={640}
+      priority
+    />
+    <p class="intro__hint">Haz clic para entrar</p>
+  </div>
+  <audio id="intro-audio" src="/audio/intro-violin.mp3" preload="none"></audio>
+</div>
+
+<script is:inline>
+  // Estado pre-paint: decide si el splash se muestra antes del primer frame.
+  (function () {
+    try {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var overlay = document.getElementById("intro");
+      if (!overlay) return;
+      var TOKEN_KEY = "consermuca_intro_seen";
+      var forced = new URLSearchParams(window.location.search).get("intro") === "1";
+      var seen = localStorage.getItem(TOKEN_KEY) === "1";
+      if (reduced || (!forced && seen)) {
+        overlay.remove();
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, "1");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.body.classList.add("intro-live");
+      document.querySelector("main")?.setAttribute("inert", "");
+      document.querySelector("header")?.setAttribute("inert", "");
+      overlay.classList.add("intro--active");
+      overlay.focus();
+    } catch (error) {}
+  })();
+</script>
+
+<script>
+  const initIntro = () => {
+    const overlay = document.getElementById("intro");
+    if (!overlay || !overlay.classList.contains("intro--active")) return;
+    const wired = overlay as HTMLElement & { __wired?: boolean };
+    if (wired.__wired) return;
+    wired.__wired = true;
+
+    document.querySelector("footer")?.setAttribute("inert", "");
+
+    const MORPH = 2000;
+    const OVERLAY_FADE_DELAY = 2100;
+    const OVERLAY_FADE_DURATION = 350;
+    const AUDIO_FADE_START = 2100;
+    const AUDIO_FADE_END = 2900;
+    const CLEANUP = 3000;
+
+    const fadeOutAudio = () => {
+      const audio = document.getElementById("intro-audio") as HTMLAudioElement | null;
+      if (!audio) return;
+      const startedAt = performance.now();
+      const step = (now: number) => {
+        const progress = Math.min((now - startedAt) / (AUDIO_FADE_END - AUDIO_FADE_START), 1);
+        audio.volume = Math.max(0, 1 - progress);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    let leaving = false;
+    const start = () => {
+      if (leaving) return;
+      leaving = true;
+
+      // Play dentro del gesto de usuario para permitir autoplay.
+      const audio = document.getElementById("intro-audio") as HTMLAudioElement | null;
+      if (audio) {
+        audio.volume = 1;
+        audio
+          .play()
+          .then(() => {
+            window.setTimeout(fadeOutAudio, AUDIO_FADE_START - 250);
+          })
+          .catch(() => {});
+      }
+
+      const hint = overlay.querySelector(".intro__hint");
+      if (hint) {
+        hint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
+      }
+
+      // Morph del logo grande hacia el logo del header.
+      const logo = document.getElementById("intro-logo");
+      const target = document.getElementById("site-logo") as HTMLElement | null;
+      if (logo && target) {
+        const from = logo.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        const scale = to.width / from.width;
+        const dx = to.left - from.left;
+        const dy = to.top - from.top;
+        logo.style.transformOrigin = "top left";
+        logo.animate(
+          [
+            { transform: "translate(0, 0) scale(1)" },
+            { transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
+          ],
+          { duration: MORPH, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
+        );
+      }
+
+      overlay.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: OVERLAY_FADE_DURATION, delay: OVERLAY_FADE_DELAY, easing: "ease", fill: "forwards" },
+      );
+
+      if (target) {
+        target.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 350, delay: OVERLAY_FADE_DELAY, easing: "ease", fill: "both" },
+        );
+      }
+
+      window.setTimeout(() => {
+        overlay.remove();
+        document.body.classList.remove("intro-live");
+        document.body.style.overflow = "";
+        document.querySelector("main")?.removeAttribute("inert");
+        document.querySelector("header")?.removeAttribute("inert");
+        document.querySelector("footer")?.removeAttribute("inert");
+      }, CLEANUP);
+    };
+
+    overlay.addEventListener("click", start);
+    overlay.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
+        event.preventDefault();
+        start();
+      }
+    });
+  };
+
+  initIntro();
+</script>
+
+<style>
+  .intro {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse at 75% 25%, rgb(13 163 221 / 28%), transparent 40%),
+      radial-gradient(ellipse at 15% 90%, rgb(225 30 37 / 22%), transparent 38%),
+      var(--color-ink);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    outline: none;
+  }
+
+  .intro--active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .intro__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .intro__logo {
+    height: clamp(150px, 34vw, 340px);
+    width: auto;
+    will-change: transform;
+    animation: intro-in 700ms ease both;
+  }
+
+  .intro__hint {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: rgb(255 255 255 / 90%);
+    animation: hint-in 500ms ease 500ms both;
+  }
+
+  @keyframes intro-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes hint-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+
+<style is:global>
+  body.intro-live {
+    overflow: hidden;
+    background-color: var(--color-ink);
+  }
+
+  body.intro-live #site-logo {
+    opacity: 0;
+  }
+</style>
