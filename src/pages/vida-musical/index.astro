@@ -58,6 +58,9 @@ const pasados = conciertos
           <div class="flex flex-1 flex-col p-8">
             <p class="eyebrow text-muted">{TIPOS_AGRUPACION[agrupacion.data.tipo]}</p>
             <h3 class="display-title mt-3 text-3xl leading-tight transition group-hover:text-brand-red">{agrupacion.data.nombre}</h3>
+            {agrupacion.data.director && (
+              <p class="mt-2 text-xs font-extrabold uppercase tracking-wide text-muted">Dirección: {agrupacion.data.director}</p>
+            )}
             <p class="mt-4 line-clamp-3 text-sm leading-7 text-muted">{agrupacion.data.dotacion}</p>
             <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-ink transition group-hover:text-brand-red">
               Ver ficha <ArrowUpRight size={16} aria-hidden="true" />

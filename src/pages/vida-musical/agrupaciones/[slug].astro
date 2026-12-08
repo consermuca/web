@@ -32,6 +32,9 @@ const pasados = conciertosRelacionados.filter(({ data }) => data.fecha < ahora).
     <header class="mt-10 max-w-3xl">
       <p class="eyebrow mb-4 text-brand-cyan-ink">{TIPOS_AGRUPACION[agrupacion.data.tipo]}</p>
       <h1 class="display-title text-5xl sm:text-6xl">{agrupacion.data.nombre}</h1>
+      {agrupacion.data.director && (
+        <p class="mt-4 text-sm font-extrabold uppercase tracking-wide text-muted">Dirección: {agrupacion.data.director}</p>
+      )}
     </header>
 
     {agrupacion.data.fotos.length > 0 && (

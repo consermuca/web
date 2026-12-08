@@ -18,6 +18,7 @@ const agrupaciones = defineCollection({
   schema: ({ image }) => z.object({
     nombre: z.string(),
     tipo: z.enum(["orquesta", "coro", "ensamble", "camara"]),
+    director: z.string().optional(),
     dotacion: z.string(),
     fotos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
     catedras: z.array(reference("catedras")).default([]),
