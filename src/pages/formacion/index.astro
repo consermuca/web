@@ -17,6 +17,15 @@ const grupos = (["ordinario", "adulto", "composicion"] as const).map((programa) 
   };
 });
 
+const descripcionesPrograma: Record<(typeof grupos)[number]["programa"], string> = {
+  ordinario:
+    "El Programa Ordinario se organiza en los niveles Básico y Medio, con una duración promedio de nueve años o cursos. Al finalizar, el egresado recibe su acreditación como Ejecutante Profesional del Instrumento de su especialidad, como Compositor o como Cantante, según sea su caso. Además, es posible obtener salidas terminales intermedias al completar cada nivel.",
+  adulto:
+    "El Programa Adulto está diseñado para estudiantes mayores de 15 años de edad. Tiene una duración de dos años académicos y ofrece los instrumentos opcionales de teclado, guitarra y cuatro.",
+  composicion:
+    "El Programa de Composición nace del deseo del alumnado de desarrollarse en el área compositiva. Está dirigido a los estudiantes que culminan el ciclo básico de materias y desean continuar su formación en la creación musical.",
+};
+
 const AREAS_INSTRUMENTOS = new Set(["cuerdas", "vientos", "teclado", "percusion", "canto", "otro"]);
 
 type GrupoArea = (typeof grupos)[number]["areas"][number];
@@ -64,9 +73,6 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
       title="Materias y cátedras."
       description="Cada cátedra presenta sus objetivos y los profesores que la imparten."
     />
-    <p class="mt-6 text-sm text-muted">
-      Recurso general: <a href="https://www.youtube.com/playlist?list=PLJNxh0gbV7zA" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-brand-cyan-ink decoration-2 underline-offset-4 transition hover:text-brand-red">Sonido de los instrumentos musicales (playlist)</a>, una guía sonora para conocer los instrumentos antes de elegir cátedra.
-    </p>
     <div id="pensum-tabs" class="mt-10 hidden flex-wrap items-center gap-2" role="tablist" aria-label="Seleccionar programa">
       {grupos.map((grupo, index) => (
         <button
@@ -102,6 +108,7 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
         hidden={index !== 0}
       >
         <h3 class="display-title text-4xl">{PROGRAMAS_CATEDRA[grupo.programa]}</h3>
+        <p class="mt-4 max-w-3xl text-base leading-8 text-ink/80">{descripcionesPrograma[grupo.programa]}</p>
         {bloquesPorPrograma[index].map((bloque) =>
           bloque.tipo === "instrumentos" ? (
             <details class="group/instrumentos mt-10 rounded-2xl border border-line bg-paper" open>
