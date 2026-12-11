@@ -7,3 +7,9 @@ La lógica del dictado de notas (secuencia de progresión, generación de notas 
 https://github.com/veniversvm/Bingen-s-Symphonia-Music-Lab
 
 El proyecto declara licencia MIT en su README.
+
+## Simple Icons
+
+Los iconos de redes sociales usan trazos de Simple Icons (CC0):
+
+https://simpleicons.org/

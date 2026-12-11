@@ -135,6 +135,15 @@ El botón flotante `WhatsAppButton.astro` aparece en todas las páginas y abre `
 
 El mapa usa `MapEmbed.astro` con las coordenadas exactas `10.2003415, -68.0116296` y carga automáticamente con `loading="lazy"` al acercarse a la vista; el enlace «Abrir en Google Maps» funciona sin JavaScript.
 
+## Redes sociales
+
+El componente `SocialLinks.astro` centraliza los enlaces oficiales y se usa en el footer, la sección de contacto y el menú móvil.
+
+- Facebook: https://www.facebook.com/consermucaoficial.estadocarabobovenezuela
+- X: https://twitter.com/consermucacmc
+- Instagram: https://www.instagram.com/consermucacmc/
+- YouTube: https://www.youtube.com/channel/UCS7shShELPNUtK3ena7mkZQ
+
 ## Notas y blog
 
 Las notas viven en `src/content/notas/` (Markdown) y sus imágenes en `src/content/notas/imagenes/<slug>/`. El frontmatter admite `title`, `description`, `date`, `category` (`noticias`, `talento`, `blog`, `eventos`, `logros`), `tags`, `draft` e `imagen` opcional (`src` + `alt`).
