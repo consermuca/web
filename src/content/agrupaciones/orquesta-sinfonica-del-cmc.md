@@ -5,9 +5,13 @@ director: "Jorge Castillo"
 dotacion: "Niveles avanzados de cuerda, viento y percusión."
 fotos:
   - src: "./fotos/orquesta-sinfonica-del-cmc/01.webp"
-    alt: "Imagen de la agrupación Orquesta Sinfónica del Consermuca, imagen 1 de 2."
+    alt: "Imagen de la agrupación Orquesta Sinfónica del Consermuca, imagen 1 de 4."
   - src: "./fotos/orquesta-sinfonica-del-cmc/02.webp"
-    alt: "Imagen de la agrupación Orquesta Sinfónica del Consermuca, imagen 2 de 2."
+    alt: "Imagen de la agrupación Orquesta Sinfónica del Consermuca, imagen 2 de 4."
+  - src: "./fotos/orquesta-sinfonica-del-cmc/03.webp"
+    alt: "Imagen de la agrupación Orquesta Sinfónica del Consermuca, imagen 3 de 4."
+  - src: "./fotos/orquesta-sinfonica-del-cmc/04.webp"
+    alt: "Imagen de la agrupación Orquesta Sinfónica del Consermuca, imagen 4 de 4."
 catedras: ["practica-orquestal"]
 orden: 2
 ---

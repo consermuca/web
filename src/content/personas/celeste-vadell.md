@@ -4,7 +4,13 @@ cargo: "Coordinadora de Actividades de Extensión"
 roles: ["docente", "administrativo"]
 resumen: "Docente de Violonchelo del Conservatorio de Música de Carabobo."
 catedras: ["violonchelo"]
-fotos: []
+fotos:
+  - src: "./fotos/celeste-vadell/01.webp"
+    alt: "Retrato de Celeste Vadell"
+  - src: "./fotos/celeste-vadell/02.webp"
+    alt: "Celeste Vadell, imagen 2 de 3"
+  - src: "./fotos/celeste-vadell/03.webp"
+    alt: "Celeste Vadell, imagen 3 de 3"
 orden: 23
 ---
 

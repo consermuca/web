@@ -4,7 +4,9 @@ roles: ["administrativo"]
 cargo: "Publicidad y eventos"
 resumen: "Responsable de publicidad y eventos del Conservatorio de Música de Carabobo."
 catedras: []
-fotos: []
+fotos:
+  - src: "./fotos/ederlin-fracachan/01.webp"
+    alt: "Retrato de Ederlin Fracachan"
 orden: 5
 ---
 

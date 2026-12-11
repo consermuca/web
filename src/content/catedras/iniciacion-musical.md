@@ -7,9 +7,15 @@ objetivos: "Desarrollar las capacidades auditivas, rítmicas y expresivas necesa
 orden: 1
 fotos:
   - src: "./fotos/iniciacion-musical/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 1 de 2."
+    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 1 de 5."
   - src: "./fotos/iniciacion-musical/02.webp"
-    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 2 de 2."
+    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 2 de 5."
+  - src: "./fotos/iniciacion-musical/03.webp"
+    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 3 de 5."
+  - src: "./fotos/iniciacion-musical/04.webp"
+    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 4 de 5."
+  - src: "./fotos/iniciacion-musical/05.webp"
+    alt: "Imagen ilustrativa de la cátedra de Iniciación Musical, imagen 5 de 5."
 ---
 
 ### Descripción

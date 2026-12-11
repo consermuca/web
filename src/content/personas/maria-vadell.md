@@ -7,6 +7,8 @@ catedras: ["violin"]
 fotos:
   - src: "./fotos/maria-vadell/01.webp"
     alt: "Retrato de María Vadell"
+  - src: "./fotos/maria-vadell/02.webp"
+    alt: "María Vadell, imagen 2 de 2"
 orden: 1
 ---
 

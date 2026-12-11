@@ -4,7 +4,13 @@ cargo: "Directora del Coro de Voces Blancas"
 roles: ["docente"]
 resumen: "Docente de Práctica Coral del Conservatorio de Música de Carabobo."
 catedras: ["practica-coral"]
-fotos: []
+fotos:
+  - src: "./fotos/analbert-castillo/01.webp"
+    alt: "Retrato de Analbert Castillo"
+  - src: "./fotos/analbert-castillo/02.webp"
+    alt: "Analbert Castillo, imagen 2 de 3"
+  - src: "./fotos/analbert-castillo/03.webp"
+    alt: "Analbert Castillo, imagen 3 de 3"
 orden: 13
 ---
 

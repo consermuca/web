@@ -7,6 +7,12 @@ catedras: ["violin", "musica-de-camara"]
 fotos:
   - src: "./fotos/manuel-vadell/01.webp"
     alt: "Retrato de Manuel Vadell"
+  - src: "./fotos/manuel-vadell/02.webp"
+    alt: "Manuel Vadell, imagen 2 de 4"
+  - src: "./fotos/manuel-vadell/03.webp"
+    alt: "Manuel Vadell, imagen 3 de 4"
+  - src: "./fotos/manuel-vadell/04.webp"
+    alt: "Manuel Vadell, imagen 4 de 4"
 orden: 36
 ---
 

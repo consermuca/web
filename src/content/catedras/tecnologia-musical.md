@@ -7,7 +7,9 @@ objetivos: "Utilizar herramientas y recursos tecnológicos para desarrollar acti
 orden: 84
 fotos:
   - src: "./fotos/tecnologia-musical/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Tecnología Musical."
+    alt: "Imagen ilustrativa de la cátedra de Tecnología Musical, imagen 1 de 2."
+  - src: "./fotos/tecnologia-musical/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Tecnología Musical, imagen 2 de 2."
 ---
 
 ### Descripción

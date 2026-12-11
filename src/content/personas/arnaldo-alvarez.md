@@ -4,7 +4,13 @@ cargo: "Director asistente de la Orquesta Sinfónica · Arreglista"
 roles: ["docente"]
 resumen: "Docente de Contrabajo del Conservatorio de Música de Carabobo."
 catedras: ["contrabajo"]
-fotos: []
+fotos:
+  - src: "./fotos/arnaldo-alvarez/01.webp"
+    alt: "Retrato de Arnaldo Álvarez"
+  - src: "./fotos/arnaldo-alvarez/02.webp"
+    alt: "Arnaldo Álvarez, imagen 2 de 3"
+  - src: "./fotos/arnaldo-alvarez/03.webp"
+    alt: "Arnaldo Álvarez, imagen 3 de 3"
 orden: 19
 ---
 

@@ -4,7 +4,11 @@ roles: ["asesor"]
 cargo: "Fundador · Asesor jurídico"
 resumen: "Cofundador del Conservatorio de Música de Carabobo junto al maestro José Calabrese, y asesor jurídico de la institución."
 catedras: []
-fotos: []
+fotos:
+  - src: "./fotos/juan-vadell/01.webp"
+    alt: "Retrato de Juan Vadell"
+  - src: "./fotos/juan-vadell/02.webp"
+    alt: "Juan Vadell, imagen 2 de 2"
 orden: 2
 ---
 

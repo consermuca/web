@@ -5,9 +5,15 @@ director: "Arahy Garaicoechea"
 dotacion: "Estudiantes de los Programas Ordinario y Adulto."
 fotos:
   - src: "./fotos/coro-voces-mixtas/01.webp"
-    alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 1 de 2."
+    alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 1 de 5."
   - src: "./fotos/coro-voces-mixtas/02.webp"
-    alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 2 de 2."
+    alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 2 de 5."
+  - src: "./fotos/coro-voces-mixtas/03.webp"
+    alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 3 de 5."
+  - src: "./fotos/coro-voces-mixtas/04.webp"
+    alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 4 de 5."
+  - src: "./fotos/coro-voces-mixtas/05.webp"
+    alt: "Imagen de la agrupación Coro de Voces Mixtas, imagen 5 de 5."
 catedras: ["practica-coral"]
 orden: 9
 ---

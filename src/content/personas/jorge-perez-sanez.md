@@ -4,7 +4,13 @@ cargo: "Director del Ensamble de Cuerdas Pulsadas del Consermuca"
 roles: ["docente"]
 resumen: "Docente de Cuatro Académico, Guitarra Acústica del Conservatorio de Música de Carabobo."
 catedras: ["cuatro-academico", "guitarra-acustica"]
-fotos: []
+fotos:
+  - src: "./fotos/jorge-perez-sanez/01.webp"
+    alt: "Retrato de Jorge Pérez Sanez"
+  - src: "./fotos/jorge-perez-sanez/02.webp"
+    alt: "Jorge Pérez Sanez, imagen 2 de 3"
+  - src: "./fotos/jorge-perez-sanez/03.webp"
+    alt: "Jorge Pérez Sanez, imagen 3 de 3"
 orden: 33
 ---
 

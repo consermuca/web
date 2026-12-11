@@ -3,6 +3,13 @@ nombre: "Ensamble de Flautas Transversas"
 tipo: "ensamble"
 director: "Alex Cedeño"
 dotacion: "Cátedra de flauta transversa."
+fotos:
+  - src: "./fotos/ensamble-de-flautas-transversas/01.webp"
+    alt: "Imagen de la agrupación Ensamble de Flautas Transversas, imagen 1 de 3."
+  - src: "./fotos/ensamble-de-flautas-transversas/02.webp"
+    alt: "Imagen de la agrupación Ensamble de Flautas Transversas, imagen 2 de 3."
+  - src: "./fotos/ensamble-de-flautas-transversas/03.webp"
+    alt: "Imagen de la agrupación Ensamble de Flautas Transversas, imagen 3 de 3."
 catedras: ["flauta-transversa", "musica-de-camara"]
 orden: 4
 ---

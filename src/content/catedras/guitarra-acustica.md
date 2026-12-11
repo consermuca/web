@@ -12,9 +12,11 @@ videosInspiracionales:
 orden: 25
 fotos:
   - src: "./fotos/guitarra-acustica/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Guitarra Acústica, imagen 1 de 2."
+    alt: "Imagen ilustrativa de la cátedra de Guitarra Acústica, imagen 1 de 3."
   - src: "./fotos/guitarra-acustica/02.webp"
-    alt: "Imagen ilustrativa de la cátedra de Guitarra Acústica, imagen 2 de 2."
+    alt: "Imagen ilustrativa de la cátedra de Guitarra Acústica, imagen 2 de 3."
+  - src: "./fotos/guitarra-acustica/03.webp"
+    alt: "Imagen ilustrativa de la cátedra de Guitarra Acústica, imagen 3 de 3."
 ---
 
 ### Descripción

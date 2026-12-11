@@ -4,7 +4,13 @@ roles: ["asesor", "docente"]
 cargo: "Asesor pedagógico · Coordinador pedagógico"
 resumen: "Asesor y coordinador pedagógico del Conservatorio de Música de Carabobo, docente de Lenguaje Musical, Contrapunto y Armonía."
 catedras: ["lenguaje-musical", "contrapunto", "armonia"]
-fotos: []
+fotos:
+  - src: "./fotos/humberto-delgado/01.webp"
+    alt: "Retrato de Humberto Delgado"
+  - src: "./fotos/humberto-delgado/02.webp"
+    alt: "Humberto Delgado, imagen 2 de 3"
+  - src: "./fotos/humberto-delgado/03.webp"
+    alt: "Humberto Delgado, imagen 3 de 3"
 orden: 4
 ---
 

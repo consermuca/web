@@ -5,9 +5,11 @@ director: "Analbert Castillo"
 dotacion: "Estudiantes de 8 a 12 años con inclinación y talento para el canto coral."
 fotos:
   - src: "./fotos/coro-voces-blancas/01.webp"
-    alt: "Imagen de la agrupación Coro de Voces Blancas, imagen 1 de 2."
+    alt: "Imagen de la agrupación Coro de Voces Blancas, imagen 1 de 3."
   - src: "./fotos/coro-voces-blancas/02.webp"
-    alt: "Imagen de la agrupación Coro de Voces Blancas, imagen 2 de 2."
+    alt: "Imagen de la agrupación Coro de Voces Blancas, imagen 2 de 3."
+  - src: "./fotos/coro-voces-blancas/03.webp"
+    alt: "Imagen de la agrupación Coro de Voces Blancas, imagen 3 de 3."
 catedras: ["practica-coral"]
 orden: 6
 ---

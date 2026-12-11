@@ -3,7 +3,9 @@ nombre: "Luis González"
 roles: ["docente"]
 resumen: "Docente de Flauta Transversa del Conservatorio de Música de Carabobo."
 catedras: ["flauta-transversa"]
-fotos: []
+fotos:
+  - src: "./fotos/luis-gonzalez/01.webp"
+    alt: "Retrato de Luis González"
 orden: 34
 ---
 

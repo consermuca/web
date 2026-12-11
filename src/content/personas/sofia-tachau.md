@@ -6,6 +6,12 @@ catedras: ["viola"]
 fotos:
   - src: "./fotos/sofia-tachau/01.webp"
     alt: "Retrato de Sofía Tachau"
+  - src: "./fotos/sofia-tachau/02.webp"
+    alt: "Sofía Tachau, imagen 2 de 4"
+  - src: "./fotos/sofia-tachau/03.webp"
+    alt: "Sofía Tachau, imagen 3 de 4"
+  - src: "./fotos/sofia-tachau/04.webp"
+    alt: "Sofía Tachau, imagen 4 de 4"
 orden: 43
 ---
 

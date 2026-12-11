@@ -7,7 +7,9 @@ objetivos: "Desarrollar la capacidad de leer, escribir, escuchar e interpretar m
 orden: 2
 fotos:
   - src: "./fotos/lenguaje-musical/01.webp"
-    alt: "Imagen ilustrativa de la cátedra de Lenguaje Musical."
+    alt: "Imagen ilustrativa de la cátedra de Lenguaje Musical, imagen 1 de 2."
+  - src: "./fotos/lenguaje-musical/02.webp"
+    alt: "Imagen ilustrativa de la cátedra de Lenguaje Musical, imagen 2 de 2."
 ---
 
 ### Descripción

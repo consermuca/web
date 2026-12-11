@@ -64,6 +64,14 @@ src/
     └── global.css
 ```
 
+## Integración de fotografías
+
+La fuente canónica es `../imagenes/` (fuera del repositorio). `Fotos_CMC/` queda como respaldo sin editar. El script `bun scripts/import-fotos.mjs` ordena, deduplica y copia a `imagenes/_normalizado/`, convierte a WebP y actualiza los bloques `fotos` de personas, cátedras y agrupaciones. Usa `--dry-run` para revisar sin escribir. Requiere `magick`.
+
+Tras ejecutarlo, reinicia el dev server (`docker compose restart web`). Vite puede conservar en caché el estado intermedio y mostrar `NoImageMetadata` aunque las imágenes ya sean válidas.
+
+Convención: `src/content/{personas,catedras,agrupaciones}/fotos/<slug>/NN.webp`, con `01.webp` como imagen principal. Los retratos salen de las carpetas de personas, las fotos de cátedra de `materias_fotos/` y las de agrupaciones de sus carpetas.
+
 ## Fotos de personas
 
 Las fotografías del equipo van en `src/content/personas/fotos/<persona-id>/` y se referencian en el frontmatter de cada ficha:

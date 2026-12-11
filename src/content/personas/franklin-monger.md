@@ -3,7 +3,11 @@ nombre: "Franklin Monger"
 roles: ["docente"]
 resumen: "Docente de Tuba del Conservatorio de Música de Carabobo."
 catedras: ["tuba"]
-fotos: []
+fotos:
+  - src: "./fotos/franklin-monger/01.webp"
+    alt: "Retrato de Franklin Monger"
+  - src: "./fotos/franklin-monger/02.webp"
+    alt: "Franklin Monger, imagen 2 de 2"
 orden: 28
 ---
 
