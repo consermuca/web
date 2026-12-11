@@ -51,6 +51,7 @@ bun test tests/note-dictation.test.ts  # pruebas del dictado
 - Las páginas sin traducción oficial muestran el contenido español con un aviso visible.
 - El alcance actual traduce la UI global, el inicio, el 404, Conservatorio, Formación, Admisión, Consermuca 360, Dictado, Nuestra Gente y Vida Musical, incluido el contenido de `personas`, `catedras`, `agrupaciones`, `conciertos` y `talleres360`. Notas permanece en español.
 - Las traducciones viven en `src/content/traducciones/<coleccion>/<locale>/<slug>.md` y se resuelven con `src/i18n/content.ts`. Son provisionales hasta su validación institucional; si falta una traducción, se usa el español canónico.
+- La fuente de verdad del contenido nuevo es el español: se escribe primero el original y de él se derivan las demás lenguas, salvo que se declare explícitamente que el original está en otro idioma. Guía: `docs/i18n/GUIA-CONTENIDO.md`.
 - Detalles de rutas y fallback en `docs/adr/ADR-0002-i18n-multilenguaje.md`; modelo de contenido traducido en `docs/adr/ADR-0003-traduccion-contenido.md`.
 
 ## Solución de problemas con Docker
