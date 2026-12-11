@@ -1,49 +1,55 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
+import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/utils";
+import type { Locale } from "../../i18n/locales";
 import { GraduationCap, ClipboardList, Music, CircleCheck } from "@lucide/astro";
+
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
 
 const pasos = [
   {
     numero: "01",
-    titulo: "Conoce la oferta",
-    texto: "Revisa el pensum académico y elige la cátedra o programa al que deseas ingresar.",
-    href: "/formacion#pensum",
-    etiqueta: "Ver pensum",
+    titulo: t("admision.step1Title"),
+    texto: t("admision.step1Text"),
+    href: href("/formacion#pensum"),
+    etiqueta: t("admision.step1Cta"),
   },
   {
     numero: "02",
-    titulo: "Revisa los requisitos",
-    texto: "Verifica los requisitos administrativos y musicales según tu nivel e instrumento.",
+    titulo: t("admision.step2Title"),
+    texto: t("admision.step2Text"),
     href: "#requisitos",
-    etiqueta: "Ver requisitos",
+    etiqueta: t("admision.step2Cta"),
   },
   {
     numero: "03",
-    titulo: "Prepara tu audición",
-    texto: "Sigue las recomendaciones prácticas de las cátedras para llegar con confianza a la audición.",
+    titulo: t("admision.step3Title"),
+    texto: t("admision.step3Text"),
     href: "#audicion",
-    etiqueta: "Ver recomendaciones",
+    etiqueta: t("admision.step3Cta"),
   },
   {
     numero: "04",
-    titulo: "Formaliza tu inscripción",
-    texto: "Completa el proceso administrativo en las fechas que anuncie el Conservatorio.",
-    href: "/notas",
-    etiqueta: "Ver anuncios",
+    titulo: t("admision.step4Title"),
+    texto: t("admision.step4Text"),
+    href: href("/notas"),
+    etiqueta: t("admision.step4Cta"),
   },
 ];
 ---
 <BaseLayout
-  title="Admisión"
-  description="Proceso de ingreso y audiciones del Conservatorio de Música de Carabobo: pasos, requisitos y recomendaciones."
+  title={t("admision.title")}
+  description={t("admision.description")}
 >
   <section class="bg-ink py-24 text-white md:py-32">
     <div class="container-shell">
-      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-yellow"><GraduationCap size={16} aria-hidden="true" /> Ingreso</p>
-      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Tu camino musical comienza aquí.</h1>
+      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-yellow"><GraduationCap size={16} aria-hidden="true" /> {t("admision.heroEyebrow")}</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">{t("admision.heroTitle")}</h1>
       <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
-        Guía paso a paso del proceso de admisión y audiciones del Conservatorio.
+        {t("admision.heroText")}
       </p>
     </div>
   </section>
@@ -52,7 +58,7 @@ const pasos = [
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {pasos.map((paso) => (
         <article class="flex min-h-64 flex-col rounded-2xl border border-line bg-paper p-7">
-          <p class="eyebrow text-brand-red">Paso {paso.numero}</p>
+          <p class="eyebrow text-brand-red">{t("admision.stepLabel")} {paso.numero}</p>
           <h2 class="display-title mt-3 text-3xl leading-tight">{paso.titulo}</h2>
           <p class="mt-4 text-sm leading-7 text-muted">{paso.texto}</p>
           <a href={paso.href} class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold text-ink transition hover:text-brand-red">
@@ -66,20 +72,19 @@ const pasos = [
   <section id="requisitos" class="scroll-mt-24 bg-surface py-24 md:py-32">
     <div class="container-shell grid gap-12 md:grid-cols-[.8fr_1.2fr]">
       <div>
-        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-cyan-ink"><ClipboardList size={16} aria-hidden="true" /> Requisitos</p>
-        <h2 class="display-title text-5xl">Lo que necesitas para ingresar.</h2>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-cyan-ink"><ClipboardList size={16} aria-hidden="true" /> {t("admision.requirementsEyebrow")}</p>
+        <h2 class="display-title text-5xl">{t("admision.requirementsTitle")}</h2>
       </div>
       <div class="flex flex-col justify-end gap-4">
         <p class="text-base leading-8 text-muted">
-          El detalle oficial de requisitos administrativos y musicales por nivel e instrumento se publicará aquí,
-          validado por la dirección académica.
+          {t("admision.requirementsText")}
         </p>
         <div class="rounded-2xl border border-line bg-paper p-7">
-          <p class="text-sm font-bold">Requisitos generales (borrador pendiente de validación)</p>
+          <p class="text-sm font-bold">{t("admision.requirementsDraftTitle")}</p>
           <ul class="mt-4 flex flex-col gap-3 text-sm leading-7 text-muted">
-            <li class="flex gap-3"><CircleCheck size={17} class="mt-1 shrink-0 text-brand-green" aria-hidden="true" /> Documentos de identidad y constancias según el nivel.</li>
-            <li class="flex gap-3"><CircleCheck size={17} class="mt-1 shrink-0 text-brand-green" aria-hidden="true" /> Audición o prueba de nivel según la cátedra.</li>
-            <li class="flex gap-3"><CircleCheck size={17} class="mt-1 shrink-0 text-brand-green" aria-hidden="true" /> Disponibilidad para el horario asignado.</li>
+            <li class="flex gap-3"><CircleCheck size={17} class="mt-1 shrink-0 text-brand-green" aria-hidden="true" /> {t("admision.requirementsItem1")}</li>
+            <li class="flex gap-3"><CircleCheck size={17} class="mt-1 shrink-0 text-brand-green" aria-hidden="true" /> {t("admision.requirementsItem2")}</li>
+            <li class="flex gap-3"><CircleCheck size={17} class="mt-1 shrink-0 text-brand-green" aria-hidden="true" /> {t("admision.requirementsItem3")}</li>
           </ul>
         </div>
         <PlaceholderNote />
@@ -90,19 +95,18 @@ const pasos = [
   <section id="audicion" class="container-shell scroll-mt-24 py-24 md:py-32">
     <div class="grid gap-12 md:grid-cols-[.8fr_1.2fr]">
       <div>
-        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-orange-ink"><Music size={16} aria-hidden="true" /> Audición</p>
-        <h2 class="display-title text-5xl">Cómo prepararte.</h2>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-orange-ink"><Music size={16} aria-hidden="true" /> {t("admision.auditionEyebrow")}</p>
+        <h2 class="display-title text-5xl">{t("admision.auditionTitle")}</h2>
       </div>
       <div class="flex flex-col justify-end">
         <p class="text-base leading-8 text-muted">
-          Recomendaciones prácticas de las cátedras para preparar la audición: repertorio sugerido, aspectos técnicos
-          y consejos para el día de la prueba. Contenido pendiente de redacción por el claustro docente.
+          {t("admision.auditionText")}
         </p>
         <p class="mt-6 text-sm leading-7 text-muted">
-          Mientras tanto, puedes explorar los recursos inspiracionales de cada cátedra en el pensum académico.
+          {t("admision.auditionText2")}
         </p>
-        <a href="/formacion#pensum" class="mt-8 inline-flex w-fit items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
-          Explorar cátedras
+        <a href={href("/formacion#pensum")} class="mt-8 inline-flex w-fit items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
+          {t("admision.auditionCta")}
         </a>
       </div>
     </div>

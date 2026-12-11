@@ -10,6 +10,7 @@ Starter de sitio institucional para el Conservatorio de Música de Carabobo.
 - Componentes `.astro` propios
 - Lucide Astro (`@lucide/astro`)
 - Isla Solid (`@astrojs/solid-js`) solo para el dictado de notas
+- i18n estático con detección de idioma en cliente
 - Docker Compose para desarrollo
 
 ## Requisitos
@@ -41,6 +42,18 @@ bun run preview  # previsualizar build
 bun test tests/note-dictation.test.ts  # pruebas del dictado
 ```
 
+## Idiomas
+
+- Español por defecto en `/`.
+- Inglés, francés, alemán e italiano en `/en/`, `/fr/`, `/de/`, `/it/`.
+- Detección del idioma del navegador en cliente y selector manual en header, menú móvil y footer.
+- El dominio configurado para canonical, hreflang y sitemap es `https://www.consermuca.edu.ve`.
+- Las páginas sin traducción oficial muestran el contenido español con un aviso visible.
+- El alcance actual traduce la UI global, el inicio, el 404, Conservatorio, Formación, Admisión, Consermuca 360, Dictado, Nuestra Gente y Vida Musical, incluido el contenido de `personas`, `catedras`, `agrupaciones`, `conciertos` y `talleres360`. Notas permanece en español.
+- Las traducciones viven en `src/content/traducciones/<coleccion>/<locale>/<slug>.md` y se resuelven con `src/i18n/content.ts`. Son provisionales hasta su validación institucional; si falta una traducción, se usa el español canónico.
+- La fuente de verdad del contenido nuevo es el español: se escribe primero el original y de él se derivan las demás lenguas, salvo que se declare explícitamente que el original está en otro idioma. Guía: `docs/i18n/GUIA-CONTENIDO.md`.
+- Detalles de rutas y fallback en `docs/adr/ADR-0002-i18n-multilenguaje.md`; modelo de contenido traducido en `docs/adr/ADR-0003-traduccion-contenido.md`.
+
 ## Solución de problemas con Docker
 
 Si tras editar `src/content.config.ts` (schemas de las colecciones) el dev server sirve datos viejos o da errores 500 aunque `bun run build` pase, el caché de contenido en `.astro/` quedó viejo. Se resetea así:
@@ -58,6 +71,10 @@ src/
 ├── components/
 │   ├── SectionHeading.astro
 │   └── SiteHeader.astro
+├── i18n/
+│   ├── locales.ts
+│   ├── ui.ts
+│   └── utils.ts
 ├── layouts/
 │   └── BaseLayout.astro
 ├── pages/

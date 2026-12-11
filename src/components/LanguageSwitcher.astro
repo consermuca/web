@@ -1,0 +1,41 @@
+---
+import { getLangFromUrl, getLanguageLinks, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
+
+interface Props {
+  tone?: "light" | "dark";
+  class?: string;
+}
+
+const { tone = "light", class: className } = Astro.props;
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const links = getLanguageLinks(Astro.url.pathname);
+
+const variants = {
+  light: "text-muted hover:bg-surface hover:text-ink",
+  dark: "text-white/65 hover:bg-white/10 hover:text-white",
+};
+const active = {
+  light: "bg-ink text-white",
+  dark: "bg-white text-ink",
+};
+---
+<nav class:list={["flex flex-wrap items-center gap-1", className]} aria-label={t("a11y.language")}>
+  {links.map((link) => (
+    <a
+      href={link.href}
+      hreflang={link.htmlLang}
+      lang={link.htmlLang}
+      data-lang={link.locale}
+      aria-current={link.locale === lang ? "true" : undefined}
+      aria-label={link.label}
+      class:list={[
+        "rounded-full px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide transition",
+        link.locale === lang ? active[tone] : variants[tone],
+      ]}
+    >
+      {link.short}
+    </a>
+  ))}
+</nav>

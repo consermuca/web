@@ -1,5 +1,8 @@
 ---
-import { SOCIAL_LINKS } from "../lib/social";
+import { SOCIAL_LINKS, type SocialNetwork } from "../lib/social";
+import type { UIKey } from "../i18n/ui";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
 
 interface Props {
   tone?: "dark" | "light";
@@ -7,6 +10,15 @@ interface Props {
 }
 
 const { tone = "dark", class: className } = Astro.props;
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const labels: Record<SocialNetwork, UIKey> = {
+  facebook: "social.followFacebook",
+  x: "social.followX",
+  instagram: "social.followInstagram",
+  youtube: "social.followYouTube",
+};
 
 const base = "grid h-11 w-11 place-items-center rounded-full border transition";
 const variants = {
@@ -14,14 +26,14 @@ const variants = {
   light: "border-ink/20 bg-paper text-ink/70 hover:border-brand-red-ink hover:bg-surface hover:text-brand-red-ink",
 };
 ---
-<ul class:list={["flex flex-wrap items-center gap-2", className]} aria-label="Redes sociales del Conservatorio de Música de Carabobo">
+<ul class:list={["flex flex-wrap items-center gap-2", className]} aria-label={t("a11y.social")}>
   {SOCIAL_LINKS.map((social) => (
     <li>
       <a
         href={social.href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={social.ariaLabel}
+        aria-label={t(labels[social.network])}
         class:list={[base, variants[tone]]}
       >
         {social.network === "facebook" && (

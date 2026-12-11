@@ -7,6 +7,8 @@ import WhatsAppButton from "../components/WhatsAppButton.astro";
 import IntroOverlay from "../components/IntroOverlay.astro";
 import logoClaro from "../assets/brand/logo-claro.png";
 import logoOscuro from "../assets/brand/logo-oscuro.png";
+import { getLangFromUrl, getLocaleMeta, getLanguageLinks, localizePath, stripLocale, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
 
 interface Props {
   title?: string;
@@ -16,9 +18,13 @@ interface Props {
   intro?: boolean;
 }
 
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const localeMeta = getLocaleMeta(lang);
+
 const {
   title = "Conservatorio de Música de Carabobo",
-  description = "Formación musical, excelencia académica y sensibilidad artística en Carabobo, Venezuela.",
+  description = t("meta.description"),
   ogType = "website",
   ogImage,
   intro = false,
@@ -26,7 +32,14 @@ const {
 
 const siteName = "Conservatorio de Música de Carabobo";
 const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+const basePath = stripLocale(Astro.url.pathname);
+const localizedPath = localizePath(lang, basePath);
+const canonical = Astro.site ? new URL(localizedPath, Astro.site) : new URL(localizedPath, Astro.url);
+const alternates = getLanguageLinks(Astro.url.pathname).map((link) => ({
+  ...link,
+  absolute: new URL(link.href, Astro.site ?? Astro.url).href,
+}));
+const defaultAlternate = new URL(localizePath("es", basePath), Astro.site ?? Astro.url).href;
 
 const favicon = await getImage({ src: logoOscuro, width: 64, height: 64, format: "png" });
 const defaultOg = await getImage({ src: logoClaro, width: 1200, format: "png" });
@@ -42,13 +55,17 @@ const organizationJsonLd = {
 };
 ---
 <!doctype html>
-<html lang="es">
+<html lang={localeMeta.htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#040708" />
     <link rel="canonical" href={canonical} />
+    {alternates.map((link) => (
+      <link rel="alternate" hreflang={link.htmlLang} href={link.absolute} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={defaultAlternate} />
     <link rel="icon" type="image/png" href={favicon.src} />
 
     <meta property="og:site_name" content={siteName} />
@@ -57,7 +74,10 @@ const organizationJsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:locale" content="es_VE" />
+    <meta property="og:locale" content={localeMeta.ogLocale} />
+    {alternates.filter((link) => link.locale !== lang).map((link) => (
+      <meta property="og:locale:alternate" content={link.ogLocale} />
+    ))}
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -68,15 +88,58 @@ const organizationJsonLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>{fullTitle}</title>
+    <script is:inline>
+      (function () {
+        try {
+          var supported = ["en", "fr", "de", "it"];
+          var path = window.location.pathname;
+          var prefix = path.split("/")[1];
+          if (supported.indexOf(prefix) !== -1) return;
+          var saved = window.localStorage.getItem("consermuca_lang");
+          if (saved === "es") return;
+          var targetLang = supported.indexOf(saved || "") !== -1 ? saved : null;
+          if (!targetLang) {
+            var preferences = navigator.languages || [navigator.language || ""];
+            for (var index = 0; index < preferences.length; index += 1) {
+              var code = String(preferences[index] || "").toLowerCase().split("-")[0];
+              if (supported.indexOf(code) !== -1) {
+                targetLang = code;
+                break;
+              }
+            }
+          }
+          if (!targetLang) return;
+          var target = "/" + targetLang + (path === "/" ? "/" : path);
+          if (target === window.location.pathname) return;
+          window.location.replace(target + window.location.search + window.location.hash);
+        } catch (error) {}
+      })();
+    </script>
   </head>
   <body class="flex min-h-screen flex-col">
-    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-brand-yellow focus:px-4 focus:py-3 focus:text-sm focus:font-bold">Saltar al contenido</a>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-brand-yellow focus:px-4 focus:py-3 focus:text-sm focus:font-bold">{t("a11y.skip")}</a>
     <SiteHeader />
+    {lang !== "es" && (
+      <div class="border-b border-line bg-surface">
+        <p class="container-shell py-2.5 text-xs font-semibold text-muted" role="note">{t("notice.contentFallback")}</p>
+      </div>
+    )}
     <main id="contenido" class="flex-1">
       <slot />
     </main>
-    {intro && <IntroOverlay />}
+    {intro && <IntroOverlay locale={lang} />}
     <SiteFooter />
-    <WhatsAppButton phone="+58 424-4042728" />
+    <WhatsAppButton phone="+58 424-4042728" locale={lang} />
+    <script is:inline>
+      document.addEventListener("click", function (event) {
+        var target = event.target;
+        if (!(target instanceof Element)) return;
+        var link = target.closest("[data-lang]");
+        if (!link) return;
+        try {
+          window.localStorage.setItem("consermuca_lang", link.getAttribute("data-lang") || "es");
+        } catch (error) {}
+      });
+    </script>
   </body>
 </html>

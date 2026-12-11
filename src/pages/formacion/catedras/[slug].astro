@@ -5,7 +5,10 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PlaceholderNote from "../../../components/PlaceholderNote.astro";
 import ImageCarousel from "../../../components/ImageCarousel.astro";
-import { AREAS_CATEDRA, PROGRAMAS_CATEDRA } from "../../../lib/labels";
+import { getAreaLabel, getProgramaLabel } from "../../../lib/labels";
+import { getLocalizedData, getLocalizedEntry } from "../../../i18n/content";
+import { getLangFromUrl, localizePath, useTranslations } from "../../../i18n/utils";
+import type { Locale } from "../../../i18n/locales";
 import placeholder from "../../../assets/personas/profile-placeholder.jpg";
 import { ArrowUpRight, ArrowLeft, UserRound, Play } from "@lucide/astro";
 
@@ -15,11 +18,21 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { catedra } = Astro.props;
-const { Content } = await render(catedra);
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
 
-const profesores = (await getCollection("personas"))
-  .filter((persona) => persona.data.catedras.some((ref) => ref.id === catedra.id))
-  .sort((a, b) => a.data.orden - b.data.orden);
+const { Content } = await render(catedra);
+const localized = await getLocalizedEntry(catedra, "catedras", lang);
+const data = localized.data;
+const Body = localized.Content ?? Content;
+
+const profesores = await Promise.all(
+  (await getCollection("personas"))
+    .filter((persona) => persona.data.catedras.some((ref) => ref.id === catedra.id))
+    .sort((a, b) => a.data.orden - b.data.orden)
+    .map(async (persona) => ({ ...persona, data: await getLocalizedData(persona, "personas", lang) })),
+);
 
 const youtubeId = (url: string) => {
   const parsed = new URL(url);
@@ -31,51 +44,51 @@ const youtubeId = (url: string) => {
   }
   return null;
 };
-const videos = catedra.data.videosInspiracionales.flatMap((video) => {
+const videos = data.videosInspiracionales.flatMap((video) => {
   const id = youtubeId(video.url);
   return id ? [{ ...video, id }] : [];
 });
 ---
-<BaseLayout title={`Cátedra de ${catedra.data.nombre}`} description={catedra.data.objetivos}>
+<BaseLayout title={`${t("catedra.titlePrefix")} ${data.nombre}`} description={data.objetivos}>
   <article class="container-shell py-16 md:py-24">
-    <a href="/formacion#pensum" class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
-      <ArrowLeft size={16} aria-hidden="true" /> Volver al pensum
+    <a href={href("/formacion#pensum")} class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
+      <ArrowLeft size={16} aria-hidden="true" /> {t("catedra.backToCurriculum")}
     </a>
 
     <header class="mt-10 max-w-3xl">
-      <p class="eyebrow mb-4 text-brand-cyan-ink">{AREAS_CATEDRA[catedra.data.area]}</p>
-      <h1 class="display-title text-5xl sm:text-6xl">Cátedra de {catedra.data.nombre}</h1>
+      <p class="eyebrow mb-4 text-brand-cyan-ink">{getAreaLabel(data.area, lang)}</p>
+      <h1 class="display-title text-5xl sm:text-6xl">{t("catedra.titlePrefix")} {data.nombre}</h1>
       <p class="mt-5 text-sm font-extrabold uppercase tracking-wide text-muted">
-        {catedra.data.programas.map((programa) => PROGRAMAS_CATEDRA[programa]).join(" · ")}
+        {data.programas.map((programa) => getProgramaLabel(programa, lang)).join(" · ")}
       </p>
-      {!catedra.data.disponible && (
+      {!data.disponible && (
         <p class="mt-5 inline-flex rounded-full border border-line bg-surface px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-muted">
-          No disponible actualmente, según el pensum publicado
+          {t("catedra.unavailable")}
         </p>
       )}
     </header>
 
-    {catedra.data.fotos.length > 0 && (
+    {data.fotos.length > 0 && (
       <div class="mt-12">
         <ImageCarousel
-          fotos={catedra.data.fotos}
-          label={`Galería de imágenes de la cátedra de ${catedra.data.nombre}`}
+          fotos={data.fotos}
+          label={`${t("catedra.galleryLabel")} ${data.nombre}`}
         />
       </div>
     )}
 
     <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
-      <div>
+      <div class="min-w-0">
         <section>
-          <h2 class="eyebrow text-muted">Objetivos</h2>
-          <p class="mt-4 text-base leading-8 text-ink/80">{catedra.data.objetivos}</p>
+          <h2 class="eyebrow text-muted">{t("catedra.objectives")}</h2>
+          <p class="mt-4 text-base leading-8 text-ink/80">{data.objetivos}</p>
         </section>
         <section class="richtext mt-10">
-          <Content />
+          <Body />
         </section>
         {videos.length > 0 && (
           <section class="mt-12">
-            <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> Recursos inspiracionales</h2>
+            <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> {t("catedra.inspirationalResources")}</h2>
             <div class="mt-6 grid gap-6 sm:grid-cols-2">
               {videos.map((video) => (
                 <figure class="overflow-hidden rounded-2xl border border-line bg-paper">
@@ -96,17 +109,17 @@ const videos = catedra.data.videosInspiracionales.flatMap((video) => {
         <div class="mt-10"><PlaceholderNote /></div>
       </div>
 
-      <aside class="flex flex-col gap-8">
-        <section class="rounded-2xl border border-line bg-paper p-7">
-          <h2 class="eyebrow flex items-center gap-2 text-muted"><UserRound size={16} aria-hidden="true" /> Profesores</h2>
+      <aside class="flex min-w-0 flex-col gap-8">
+        <section class="min-w-0 rounded-2xl border border-line bg-paper p-7">
+          <h2 class="eyebrow flex items-center gap-2 text-muted"><UserRound size={16} aria-hidden="true" /> {t("catedra.teachers")}</h2>
           {profesores.length > 0 ? (
             <ul class="mt-5 flex flex-col gap-3">
               {profesores.map((profesor) => (
                 <li>
-                  <a href={`/nuestra-gente/${profesor.id}`} class="group flex items-center gap-3 rounded-xl bg-surface px-4 py-3 transition hover:bg-brand-yellow/30">
+                  <a href={href(`/nuestra-gente/${profesor.id}`)} class="group flex min-w-0 items-center gap-3 rounded-xl bg-surface px-4 py-3 transition hover:bg-brand-yellow/30">
                     <Image
                       src={profesor.data.fotos[0]?.src ?? placeholder}
-                      alt={profesor.data.fotos[0]?.alt ?? `Fotografía oficial de ${profesor.data.nombre} pendiente`}
+                      alt={profesor.data.fotos[0]?.alt ?? `${t("gente.photoPending")} ${profesor.data.nombre}`}
                       width={96}
                       class="h-11 w-11 shrink-0 rounded-full object-cover"
                     />
@@ -122,7 +135,7 @@ const videos = catedra.data.videosInspiracionales.flatMap((video) => {
               ))}
             </ul>
           ) : (
-            <p class="mt-5 text-sm leading-7 text-muted">Los perfiles de los profesores de esta cátedra se publicarán próximamente.</p>
+            <p class="mt-5 text-sm leading-7 text-muted">{t("catedra.teachersPending")}</p>
           )}
         </section>
 

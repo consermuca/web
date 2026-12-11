@@ -6,40 +6,50 @@ import NoteCard from "../components/NoteCard.astro";
 import PlaceholderNote from "../components/PlaceholderNote.astro";
 import { formatDateTime } from "../lib/labels";
 import { ArrowDownRight, ArrowUpRight, GraduationCap, CalendarDays, BookOpen, Music } from "@lucide/astro";
+import { getLocalizedData } from "../i18n/content";
+import { getLocaleMeta, getLangFromUrl, localizePath, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
+
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
 
 const notas = (await getCollection("notas", ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 
 const ahora = new Date();
-const proximosConciertos = (await getCollection("conciertos"))
-  .filter(({ data }) => data.fecha >= ahora)
-  .sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime())
-  .slice(0, 2);
+const proximosConciertos = await Promise.all(
+  (await getCollection("conciertos"))
+    .filter(({ data }) => data.fecha >= ahora)
+    .sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime())
+    .slice(0, 2)
+    .map(async (concierto) => ({ ...concierto, data: await getLocalizedData(concierto, "conciertos", lang) })),
+);
 
 const accesos = [
   {
-    href: "/formacion/admision",
+    href: href("/formacion/admision"),
     icon: GraduationCap,
-    eyebrow: "01 / Ingreso",
-    titulo: "Admisión",
-    texto: "Guía paso a paso del proceso de ingreso, audiciones y requisitos por nivel e instrumento.",
+    eyebrow: t("home.cardAdmissionEyebrow"),
+    titulo: t("home.cardAdmissionTitle"),
+    texto: t("home.cardAdmissionText"),
     accent: "bg-brand-red text-white",
   },
   {
-    href: "/vida-musical#agenda",
+    href: href("/vida-musical#agenda"),
     icon: CalendarDays,
-    eyebrow: "02 / Agenda",
-    titulo: "Próximos conciertos",
-    texto: "Fechas, lugares y programas de las presentaciones de nuestras agrupaciones.",
+    eyebrow: t("home.cardAgendaEyebrow"),
+    titulo: t("home.cardAgendaTitle"),
+    texto: t("home.cardAgendaText"),
     accent: "bg-brand-cyan/10 text-brand-cyan-ink",
   },
   {
-    href: "/formacion#pensum",
+    href: href("/formacion#pensum"),
     icon: BookOpen,
-    eyebrow: "03 / Académico",
-    titulo: "Pensum",
-    texto: "Materias y cátedras de la formación musical, con objetivos y profesores de cada una.",
+    eyebrow: t("home.cardPensumEyebrow"),
+    titulo: t("home.cardPensumTitle"),
+    texto: t("home.cardPensumText"),
     accent: "bg-brand-yellow/30 text-ink",
   },
 ];
@@ -50,31 +60,31 @@ const accesos = [
     <div class="absolute inset-0 -z-10 opacity-20" style="background-image: linear-gradient(115deg, transparent 48%, rgba(255,255,255,.16) 49%, transparent 50%); background-size: 90px 90px;"></div>
     <div class="container-shell grid gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
       <div>
-        <p class="eyebrow mb-7 flex items-center gap-3 text-brand-yellow"><span class="h-px w-10 bg-brand-yellow" aria-hidden="true"></span> Conservatorio de Música de Carabobo</p>
-        <h1 class="display-title max-w-4xl text-6xl sm:text-7xl lg:text-[6rem]">La música<br /><span class="text-brand-yellow">nos une.</span></h1>
+        <p class="eyebrow mb-7 flex items-center gap-3 text-brand-yellow"><span class="h-px w-10 bg-brand-yellow" aria-hidden="true"></span> {t("home.eyebrow")}</p>
+        <h1 class="display-title max-w-4xl text-6xl sm:text-7xl lg:text-[6rem]">{t("home.title1")}<br /><span class="text-brand-yellow">{t("home.title2")}</span></h1>
         <p class="mt-8 max-w-xl text-base leading-8 text-white/70 sm:text-lg">
-          Formación musical académica para niños, jóvenes y adultos: cátedras instrumentales, práctica colectiva y una comunidad que vive la música.
+          {t("home.text")}
         </p>
         <div class="mt-10 flex flex-wrap gap-4">
-          <a href="/formacion/admision" class="inline-flex items-center gap-3 rounded-full bg-brand-yellow px-7 py-4 text-sm font-extrabold text-ink transition hover:-translate-y-1">Proceso de admisión <ArrowUpRight size={17} aria-hidden="true" /></a>
-          <a href="/conservatorio" class="inline-flex items-center gap-3 rounded-full border border-white/50 px-7 py-4 text-sm font-bold transition hover:bg-white/10">Conocer el conservatorio</a>
+          <a href={href("/formacion/admision")} class="inline-flex items-center gap-3 rounded-full bg-brand-yellow px-7 py-4 text-sm font-extrabold text-ink transition hover:-translate-y-1">{t("cta.procesoAdmision")} <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a href={href("/conservatorio")} class="inline-flex items-center gap-3 rounded-full border border-white/50 px-7 py-4 text-sm font-bold transition hover:bg-white/10">{t("cta.conocerConservatorio")}</a>
         </div>
       </div>
       <div class="relative hidden min-h-[320px] items-end justify-end lg:flex">
         <div class="absolute right-8 top-0 h-72 w-72 rounded-full border border-white/20" aria-hidden="true"></div>
         <div class="absolute right-20 top-12 h-56 w-56 rounded-full border border-brand-cyan/60" aria-hidden="true"></div>
         <div class="relative z-10 max-w-xs border-l-2 border-brand-red py-3 pl-6">
-          <p class="display-title text-4xl">Una voz, muchas melodías.</p>
-          <p class="mt-3 text-sm leading-6 text-white/55">Tradición académica y vitalidad artística al servicio de Carabobo.</p>
+          <p class="display-title text-4xl">{t("home.asideTitle")}</p>
+          <p class="mt-3 text-sm leading-6 text-white/55">{t("home.asideText")}</p>
         </div>
         <div class="absolute right-28 top-28 flex h-32 w-32 rotate-[-12deg] items-center justify-center rounded-full bg-brand-red text-white shadow-2xl"><Music size={54} stroke-width={1.2} aria-hidden="true" /></div>
       </div>
     </div>
-    <a href="#accesos" class="absolute bottom-7 right-8 hidden items-center gap-3 text-xs font-bold uppercase tracking-widest text-white/50 lg:flex">Desliza <ArrowDownRight size={17} aria-hidden="true" /></a>
+    <a href="#accesos" class="absolute bottom-7 right-8 hidden items-center gap-3 text-xs font-bold uppercase tracking-widest text-white/50 lg:flex">{t("home.scroll")} <ArrowDownRight size={17} aria-hidden="true" /></a>
   </section>
 
   <section id="accesos" class="container-shell py-24 md:py-32">
-    <SectionHeading eyebrow="Empieza aquí" title="Lo que más buscan nuestros visitantes." description="Accesos directos a la información más consultada del sitio." />
+    <SectionHeading eyebrow={t("home.accessEyebrow")} title={t("home.accessTitle")} description={t("home.accessDescription")} />
     <div class="mt-14 grid gap-4 md:grid-cols-3">
       {accesos.map((acceso) => (
         <a href={acceso.href} class="group flex min-h-72 flex-col rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-1 hover:shadow-lift">
@@ -85,7 +95,7 @@ const accesos = [
           <h3 class="display-title mt-3 text-4xl">{acceso.titulo}</h3>
           <p class="mt-4 text-sm leading-7 text-muted">{acceso.texto}</p>
           <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-ink transition group-hover:text-brand-red">
-            Entrar <ArrowUpRight size={16} aria-hidden="true" />
+            {t("cta.entrar")} <ArrowUpRight size={16} aria-hidden="true" />
           </span>
         </a>
       ))}
@@ -95,17 +105,17 @@ const accesos = [
   <section class="bg-surface py-24 md:py-32">
     <div class="container-shell">
       <div class="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading eyebrow="Vida musical" title="Próximos conciertos." />
-        <a href="/vida-musical#agenda" class="inline-flex items-center gap-2 border-b-2 border-brand-red pb-2 text-sm font-extrabold transition hover:text-brand-red">
-          Ver agenda completa <ArrowUpRight size={16} aria-hidden="true" />
+        <SectionHeading eyebrow={t("home.agendaEyebrow")} title={t("home.agendaTitle")} />
+        <a href={href("/vida-musical#agenda")} class="inline-flex items-center gap-2 border-b-2 border-brand-red pb-2 text-sm font-extrabold transition hover:text-brand-red">
+          {t("cta.verAgenda")} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
       <div class="mt-12 grid gap-4 md:grid-cols-2">
         {proximosConciertos.map((concierto) => (
-          <a href={`/vida-musical/conciertos/${concierto.id}`} class="group rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-1 hover:shadow-lift">
-            <p class="eyebrow text-brand-red">Próxima fecha</p>
+          <a href={href(`/vida-musical/conciertos/${concierto.id}`)} class="group rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-1 hover:shadow-lift">
+            <p class="eyebrow text-brand-red">{t("home.nextDate")}</p>
             <h3 class="display-title mt-3 text-3xl leading-tight transition group-hover:text-brand-red">{concierto.data.titulo}</h3>
-            <p class="mt-4 text-sm font-semibold capitalize">{formatDateTime(concierto.data.fecha)}</p>
+            <p class="mt-4 text-sm font-semibold capitalize">{formatDateTime(concierto.data.fecha, getLocaleMeta(lang).htmlLang)}</p>
             <p class="mt-1 text-sm text-muted">{concierto.data.lugar}</p>
           </a>
         ))}
@@ -116,9 +126,9 @@ const accesos = [
 
   <section class="container-shell py-24 md:py-32">
     <div class="flex flex-wrap items-end justify-between gap-6">
-      <SectionHeading eyebrow="Editorial" title="Notas del Conservatorio." description="Noticias, talento, blog cultural y logros de nuestra comunidad." />
-      <a href="/notas" class="inline-flex items-center gap-2 border-b-2 border-brand-red pb-2 text-sm font-extrabold transition hover:text-brand-red">
-        Ver todas las notas <ArrowUpRight size={16} aria-hidden="true" />
+      <SectionHeading eyebrow={t("home.editorialEyebrow")} title={t("home.editorialTitle")} description={t("home.editorialDescription")} />
+      <a href={href("/notas")} class="inline-flex items-center gap-2 border-b-2 border-brand-red pb-2 text-sm font-extrabold transition hover:text-brand-red">
+        {t("cta.verNotas")} <ArrowUpRight size={16} aria-hidden="true" />
       </a>
     </div>
     <div class="mt-14 grid gap-4 md:grid-cols-3">
@@ -129,12 +139,12 @@ const accesos = [
   <section class="bg-brand-yellow py-20 md:py-24">
     <div class="container-shell flex flex-col justify-between gap-10 md:flex-row md:items-end">
       <div>
-        <p class="eyebrow mb-4">Tu camino musical puede comenzar aquí</p>
-        <h2 class="display-title max-w-2xl text-5xl sm:text-7xl">Hagamos música.</h2>
-        <p class="mt-5 max-w-lg text-sm leading-7 text-ink/65">Conoce los requisitos y prepara tu audición: el proceso de admisión está explicado paso a paso.</p>
+        <p class="eyebrow mb-4">{t("home.ctaEyebrow")}</p>
+        <h2 class="display-title max-w-2xl text-5xl sm:text-7xl">{t("home.ctaTitle")}</h2>
+        <p class="mt-5 max-w-lg text-sm leading-7 text-ink/65">{t("home.ctaText")}</p>
       </div>
-      <a href="/formacion/admision" class="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
-        Ir a admisión <ArrowUpRight size={18} aria-hidden="true" />
+      <a href={href("/formacion/admision")} class="inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
+        {t("cta.irAdmision")} <ArrowUpRight size={18} aria-hidden="true" />
       </a>
     </div>
   </section>

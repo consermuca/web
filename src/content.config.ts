@@ -80,4 +80,23 @@ const talleres360 = defineCollection({
   }),
 });
 
-export const collections = { notas, agrupaciones, conciertos, personas, catedras, talleres360 };
+const traducciones = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/traducciones" }),
+  schema: z.object({
+    nombre: z.string().optional(),
+    cargo: z.string().optional(),
+    resumen: z.string().optional(),
+    objetivos: z.string().optional(),
+    dotacion: z.string().optional(),
+    director: z.string().optional(),
+    titulo: z.string().optional(),
+    lugar: z.string().optional(),
+    descripcion: z.string().optional(),
+    profesor: z.string().optional(),
+    fotosAlt: z.array(z.string()).optional(),
+    redesEtiquetas: z.array(z.string()).optional(),
+    youtubeTitulos: z.array(z.string()).optional(),
+  }),
+});
+
+export const collections = { notas, agrupaciones, conciertos, personas, catedras, talleres360, traducciones };

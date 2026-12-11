@@ -4,58 +4,70 @@ import SectionHeading from "../components/SectionHeading.astro";
 import MapEmbed from "../components/MapEmbed.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import { Landmark, Compass, Sparkles, Clock, Network, FileText, MapPin, Phone, Mail, ArrowUpRight } from "@lucide/astro";
+import { getLangFromUrl, localizePath, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
+
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
 
 const valores = [
-  "Solidaridad",
-  "Respeto",
-  "Compañerismo",
-  "Tolerancia",
-  "Autoconfianza",
-  "Valoración estética",
-  "Creatividad",
-  "Convivencia",
-  "Responsabilidad",
-  "Ética profesional",
-  "Sentido de pertenencia",
+  t("conservatorio.value1"),
+  t("conservatorio.value2"),
+  t("conservatorio.value3"),
+  t("conservatorio.value4"),
+  t("conservatorio.value5"),
+  t("conservatorio.value6"),
+  t("conservatorio.value7"),
+  t("conservatorio.value8"),
+  t("conservatorio.value9"),
+  t("conservatorio.value10"),
+  t("conservatorio.value11"),
+];
+
+const historia = [
+  t("conservatorio.historyP1"),
+  t("conservatorio.historyP2"),
+  t("conservatorio.historyP3"),
+  t("conservatorio.historyP4"),
+  t("conservatorio.historyP5"),
+  t("conservatorio.historyP6"),
+  t("conservatorio.historyP7"),
 ];
 ---
 <BaseLayout
-  title="El Conservatorio"
-  description="Identidad institucional, reseña histórica, estructura y marco normativo del Conservatorio de Música de Carabobo."
+  title={t("conservatorio.title")}
+  description={t("conservatorio.description")}
 >
   <section class="bg-ink py-24 text-white md:py-32">
     <div class="container-shell">
-      <p class="eyebrow mb-4 text-brand-yellow">Institución</p>
-      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Una institución al servicio de la música.</h1>
+      <p class="eyebrow mb-4 text-brand-yellow">{t("conservatorio.heroEyebrow")}</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">{t("conservatorio.heroTitle")}</h1>
       <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
-        Respaldo institucional, trayectoria y marco normativo del Conservatorio de Música de Carabobo.
+        {t("conservatorio.heroText")}
       </p>
     </div>
   </section>
 
   <section class="container-shell py-24 md:py-32">
     <SectionHeading
-      eyebrow="Identidad institucional"
-      title="Misión, visión y valores."
-      description="Los textos institucionales del Conservatorio de Música de Carabobo."
+      eyebrow={t("conservatorio.identityEyebrow")}
+      title={t("conservatorio.identityTitle")}
+      description={t("conservatorio.identityDescription")}
     />
     <div class="mt-14 grid gap-4 md:grid-cols-2">
       <article class="rounded-2xl border border-line bg-paper p-8">
         <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-red text-white"><Landmark size={22} aria-hidden="true" /></span>
-        <h3 class="display-title mt-8 text-3xl">Misión</h3>
+        <h3 class="display-title mt-8 text-3xl">{t("conservatorio.missionTitle")}</h3>
         <p class="mt-4 text-base leading-8 text-ink/80">
-          Brindar una formación musical de excelencia a nuestros alumnos a la par de los mejores conservatorios nacionales e
-          internacionales, con la acreditación académica de capacitación rigurosa que exige y otorga nuestro sistema educativo;
-          todo ello nos lleva a ser modelo en esta especialidad en el país y fuera de él.
+          {t("conservatorio.missionText")}
         </p>
       </article>
       <article class="rounded-2xl border border-line bg-paper p-8">
         <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink"><Compass size={22} aria-hidden="true" /></span>
-        <h3 class="display-title mt-8 text-3xl">Visión</h3>
+        <h3 class="display-title mt-8 text-3xl">{t("conservatorio.visionTitle")}</h3>
         <p class="mt-4 text-base leading-8 text-ink/80">
-          Ser un centro de formación musical profesional, modelo de eficacia, con altos estándares de excelencia, donde los
-          estudiantes puedan iniciar, desarrollar y especializar sus estudios en cada uno de los niveles con pleno
-          reconocimiento académico en los ámbitos nacional e internacional.
+          {t("conservatorio.visionText")}
         </p>
       </article>
     </div>
@@ -63,11 +75,10 @@ const valores = [
     <article class="mt-4 rounded-2xl border border-line bg-paper p-8 md:p-10">
       <div class="flex items-center gap-4">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-yellow/30 text-ink"><Sparkles size={22} aria-hidden="true" /></span>
-        <h3 class="display-title text-3xl">Valores</h3>
+        <h3 class="display-title text-3xl">{t("conservatorio.valuesTitle")}</h3>
       </div>
       <p class="mt-6 max-w-3xl text-base leading-8 text-ink/80">
-        Siendo la música un medio de expresión humanista, hecho e interpretado por gente para gentes, la formación centrada en
-        valores impregna todas y cada una de las experiencias de aprendizaje, internalizando en nuestra comunidad:
+        {t("conservatorio.valuesIntro")}
       </p>
       <ul class="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
         {valores.map((valor) => (
@@ -83,94 +94,40 @@ const valores = [
   <section class="bg-surface py-24 md:py-32">
     <div class="container-shell grid gap-12 md:grid-cols-[.8fr_1.2fr]">
       <div>
-        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-red"><Clock size={16} aria-hidden="true" /> Reseña histórica</p>
-        <h2 class="display-title text-5xl sm:text-6xl">Nuestra trayectoria.</h2>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-red"><Clock size={16} aria-hidden="true" /> {t("conservatorio.historyEyebrow")}</p>
+        <h2 class="display-title text-5xl sm:text-6xl">{t("conservatorio.historyTitle")}</h2>
       </div>
       <div class="flex flex-col gap-6 text-base leading-8 text-muted">
-        <p>
-          Finalizaba la década de los ochenta, cuando en Valencia se daba un interesante movimiento artístico musical, en el cual
-          cientos de personas de todas las edades vivían el vertiginoso desarrollo de las actividades musicales lideradas por la
-          Orquesta Sinfónica de Carabobo y, como consecuencia de ese nuevo despertar de la música orquestal, surgió la ingente
-          necesidad de crear una institución que se encargara de brindar a los estudiantes de música una sólida y adecuada
-          formación integral, en cada uno de los componentes que los estudios musicales requieren, para abordar con propiedad las
-          exigencias de la preparación de los músicos ejecutantes que las dinámicas culturales y artísticas ya demandaban en esa
-          oportunidad y como lo concibieron y auspiciaron desde un inicio el Maestro José Calabrese y el Dr. Juan Vadell,
-          vinculados estrechamente a este movimiento musical.
-        </p>
-        <p>
-          Estos motivos sirvieron de fértil campo para la creación del Conservatorio de Carabobo, institución que fue bautizada
-          con ese nombre a partir del año 1990, asumiendo la importante misión de formar, al más alto nivel, al talento humano
-          con intereses y vocación hacia el arte musical y acompañarlo en cada una de sus fases de desarrollo, hasta llevarlo al
-          dominio idóneo de la especialidad seleccionada, bien sea en el campo de la música vocal e instrumental.
-        </p>
-        <p>
-          Para el año 1998, producto del intenso y fructífero trabajo de la profesora María Vadell y el profesor Miguel Ángel
-          Rodríguez, el significativo crecimiento e importancia del Conservatorio llevó a que se tomaran —después de una rigurosa
-          evaluación— importantes decisiones. La primera de ellas fue dar a este centro de estudios musicales un soporte legal
-          sólido y definitivo, que ofreciera efectivas respuestas a los requerimientos de los usuarios en relación con el
-          reconocimiento oficial de los estudios por ellos realizados. La segunda y obligada decisión fue constituirse en una
-          institución independiente, originado esto por el evidente progreso logrado, la creciente matrícula y la necesidad de
-          incrementar las ofertas formativas que dieran respuestas a las múltiples exigencias colectivas. Por tales razones, en
-          el año de 1998 se produjo un hecho que condujo al CMC a un fundamental logro que marcó un hito en la región central del
-          país: nuestro Conservatorio obtuvo el reconocimiento oficial por parte del Ministerio de Educación, al serle otorgado
-          la categoría de PLANTEL REGISTRADO debidamente INSCRITO en el año 2003, con lo cual la máxima institución garante de
-          los estudios en el país le otorgó validez oficial a todos los estudios que se realizaran en el Conservatorio de Música
-          de Carabobo, con una duración promedio de 7 años de estudios musicales por alumno.
-        </p>
-        <p>
-          Desde el año 2001 se cuenta con una relación con el Ministerio de Cultura a través del CONAC y hoy en día FUNDACIÓN
-          COMPAÑÍA NACIONAL DE MÚSICA a través de los convenios de Cooperación Cultural.
-        </p>
-        <p>
-          En el año 2014, el Consejo Municipal de Derechos de Niños, Niñas y Adolescentes del municipio Valencia, previa
-          evaluación de documentos, otorgó al Conservatorio de Música de Carabobo un certificado que lo acredita como programa
-          reconocido por el mencionado ente, lo cual se traduce en un valioso reconocimiento a la labor formativa y cultural del
-          CONSERMUCA en la región central del país. Es correcto destacar que nuestro personal está debidamente capacitado en el
-          programa «Sembrando Valores para la Vida», acreditación otorgada por la ONA.
-        </p>
-        <p>
-          La actividad musical mantuvo estrechamente relacionados durante mucho tiempo a la Orquesta Sinfónica de Carabobo
-          (administrada por la Fundación Orquesta Sinfónica de Carabobo) con el Conservatorio de Música de Carabobo, relación esta
-          que permitió un evidente desarrollo artístico musical en la ciudad. En el año 2019 ambas instituciones acordaron
-          separarse para desarrollar sus actividades de manera independiente, y así se han mantenido.
-        </p>
-        <p>
-          A partir de abril de 2021, el Conservatorio de Música de Carabobo (CONSERMUCA) pasó a formar parte de la Asociación
-          Latinoamericana de Conservatorios y Escuelas de Música (ALCEM), lo que convierte a esta academia en la primera
-          representación de Venezuela ante la colación con sede en San Juan, Puerto Rico. La misma agrupa a importantes
-          instituciones de todos los niveles de formación musical, «con el propósito de fomentar la excelencia en la educación e
-          investigación musical, las prácticas artísticas y el emprendimiento, en pro del desarrollo sostenible de la región».
-        </p>
+        {historia.map((parrafo) => <p>{parrafo}</p>)}
       </div>
     </div>
   </section>
 
   <section class="container-shell grid gap-12 py-24 md:grid-cols-2 md:py-32">
     <div>
-      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-cyan-ink"><Network size={16} aria-hidden="true" /> Estructura</p>
-      <h2 class="display-title text-5xl">Organigrama institucional.</h2>
+      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-cyan-ink"><Network size={16} aria-hidden="true" /> {t("conservatorio.structureEyebrow")}</p>
+      <h2 class="display-title text-5xl">{t("conservatorio.structureTitle")}</h2>
       <p class="mt-6 text-base leading-8 text-muted">
-        El organigrama actualizado se publicará en este espacio cuando sea entregado por la dirección del Conservatorio.
+        {t("conservatorio.structureText")}
       </p>
       <div class="mt-10 grid min-h-56 place-items-center rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
-        <p class="text-sm font-semibold text-muted">Organigrama oficial pendiente de publicación</p>
+        <p class="text-sm font-semibold text-muted">{t("conservatorio.structurePlaceholder")}</p>
       </div>
     </div>
     <div id="normativa">
-      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-green-ink"><FileText size={16} aria-hidden="true" /> Normativa</p>
-      <h2 class="display-title text-5xl">Marco normativo.</h2>
+      <p class="eyebrow mb-4 flex items-center gap-2 text-brand-green-ink"><FileText size={16} aria-hidden="true" /> {t("conservatorio.normativaEyebrow")}</p>
+      <h2 class="display-title text-5xl">{t("conservatorio.normativaTitle")}</h2>
       <p class="mt-6 text-base leading-8 text-muted">
-        Acceso a los documentos normativos vigentes del Conservatorio. El Reglamento Interno se publicará aquí en formato PDF
-        cuando la versión oficial esté disponible para consulta pública.
+        {t("conservatorio.normativaText")}
       </p>
       <ul class="mt-10 flex flex-col gap-3">
         <li class="flex items-center justify-between gap-4 rounded-2xl border border-line bg-paper p-6">
           <div>
-            <p class="font-bold">Reglamento Interno</p>
-            <p class="mt-1 text-sm text-muted">Documento oficial pendiente de publicación.</p>
+            <p class="font-bold">{t("conservatorio.normativaDocTitle")}</p>
+            <p class="mt-1 text-sm text-muted">{t("conservatorio.normativaDocPending")}</p>
           </div>
           <span class="inline-flex shrink-0 items-center gap-2 rounded-full bg-surface px-4 py-2 text-xs font-bold text-muted">
-            Próximamente <ArrowUpRight size={14} aria-hidden="true" />
+            {t("common.comingSoon")} <ArrowUpRight size={14} aria-hidden="true" />
           </span>
         </li>
       </ul>
@@ -180,8 +137,8 @@ const valores = [
   <section id="ubicacion" class="scroll-mt-24 bg-ink py-24 text-white md:py-32">
     <div class="container-shell grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
       <div>
-        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-yellow"><MapPin size={16} aria-hidden="true" /> Ubicación y contacto</p>
-        <h2 class="display-title text-5xl sm:text-6xl">Dónde estamos.</h2>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-yellow"><MapPin size={16} aria-hidden="true" /> {t("conservatorio.contactEyebrow")}</p>
+        <h2 class="display-title text-5xl sm:text-6xl">{t("conservatorio.contactTitle")}</h2>
         <address class="mt-8 flex flex-col gap-4 text-base not-italic leading-8 text-white/75">
           <p>
             Av. 104-B, Urb. Santa Cecilia, casa 121-25.<br />
@@ -197,15 +154,15 @@ const valores = [
           </p>
           <p class="flex items-start gap-3">
             <Clock size={18} class="mt-1 shrink-0 text-brand-yellow" aria-hidden="true" />
-            <span>Lunes a viernes, 9:00 a 17:00 (según programa y nivel).<br />Sábados, 8:00 a 15:00.</span>
+            <span>{t("conservatorio.hours")}</span>
           </p>
         </address>
         <div class="mt-8">
-          <p class="eyebrow text-brand-yellow">Síguenos</p>
+          <p class="eyebrow text-brand-yellow">{t("footer.siguenos")}</p>
           <SocialLinks class="mt-4" />
         </div>
-        <a href="/formacion/admision" class="mt-10 inline-flex items-center gap-3 rounded-full bg-brand-yellow px-6 py-4 text-sm font-extrabold text-ink transition hover:bg-white">
-          Proceso de admisión <ArrowUpRight size={16} aria-hidden="true" />
+        <a href={href("/formacion/admision")} class="mt-10 inline-flex items-center gap-3 rounded-full bg-brand-yellow px-6 py-4 text-sm font-extrabold text-ink transition hover:bg-white">
+          {t("cta.procesoAdmision")} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
       <div>
@@ -213,10 +170,10 @@ const valores = [
           lat={10.2003415}
           lng={-68.0116296}
           zoom={19}
-          label="Ubicación del Conservatorio de Música de Carabobo en Google Maps"
-          address="Av. 104-B, Urb. Santa Cecilia, casa 121-25. Valencia, Edo. Carabobo."
+          label={t("conservatorio.mapLabel")}
+          address={t("conservatorio.mapAddress")}
         />
-        <p class="mt-4 text-xs leading-6 text-white/55">Registro Ministerio de Educación: R-008808 · RIF J-307876387.</p>
+        <p class="mt-4 text-xs leading-6 text-white/55">{t("conservatorio.registro")}</p>
       </div>
     </div>
   </section>

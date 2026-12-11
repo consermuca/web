@@ -4,9 +4,36 @@ import sitemap from "@astrojs/sitemap";
 import solid from "@astrojs/solid-js";
 
 export default defineConfig({
-  // TODO: sustituir por el dominio definitivo antes del despliegue
-  site: "https://www.consermuca.example",
-  integrations: [sitemap(), solid()],
+  site: "https://www.consermuca.edu.ve",
+  i18n: {
+    defaultLocale: "es",
+    locales: ["es", "en", "fr", "de", "it"],
+    routing: {
+      prefixDefaultLocale: false,
+      fallbackType: "rewrite",
+    },
+    fallback: {
+      en: "es",
+      fr: "es",
+      de: "es",
+      it: "es",
+    },
+  },
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: "es",
+        locales: {
+          es: "es",
+          en: "en",
+          fr: "fr",
+          de: "de",
+          it: "it",
+        },
+      },
+    }),
+    solid(),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

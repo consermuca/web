@@ -2,6 +2,8 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { Maximize2, X } from "@lucide/astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
 
 interface Props {
   src: ImageMetadata;
@@ -16,6 +18,8 @@ const {
   thumbWidth = 256,
   thumbClass = "h-32 w-32 rounded-full object-cover",
 } = Astro.props;
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 const fullWidth = Math.min(src.width, 1200);
 ---
@@ -23,7 +27,7 @@ const fullWidth = Math.min(src.width, 1200);
   <button
     type="button"
     class="group relative block cursor-zoom-in overflow-hidden rounded-full"
-    aria-label={`Ampliar ${alt}`}
+    aria-label={`${t("common.expandImage")}: ${alt}`}
     aria-haspopup="dialog"
     data-lightbox-open
   >
@@ -44,7 +48,7 @@ const fullWidth = Math.min(src.width, 1200);
     <button
       type="button"
       class="absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-ink/70 text-white transition hover:bg-ink"
-      aria-label="Cerrar imagen"
+      aria-label={t("common.closeImage")}
       data-lightbox-close
     >
       <X size={18} aria-hidden="true" />

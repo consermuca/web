@@ -4,7 +4,10 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PlaceholderNote from "../../../components/PlaceholderNote.astro";
 import ImageCarousel from "../../../components/ImageCarousel.astro";
-import { TIPOS_AGRUPACION, formatDateTime } from "../../../lib/labels";
+import { getTipoAgrupacion, formatDateTime } from "../../../lib/labels";
+import { getLocalizedData, getLocalizedEntry } from "../../../i18n/content";
+import { getLocaleMeta, getLangFromUrl, localizePath, useTranslations } from "../../../i18n/utils";
+import type { Locale } from "../../../i18n/locales";
 import { ArrowUpRight, ArrowLeft, Play, CalendarDays } from "@lucide/astro";
 
 export const getStaticPaths = (async () => {
@@ -13,59 +16,76 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { agrupacion } = Astro.props;
-const { Content } = await render(agrupacion);
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
+const dateLocale = getLocaleMeta(lang).htmlLang;
 
-const catedras = await getEntries(agrupacion.data.catedras);
+const { Content } = await render(agrupacion);
+const localized = await getLocalizedEntry(agrupacion, "agrupaciones", lang);
+const data = localized.data;
+const Body = localized.Content ?? Content;
+
+const catedras = await Promise.all(
+  (await getEntries(agrupacion.data.catedras)).map(async (catedra) => ({
+    ...catedra,
+    data: await getLocalizedData(catedra, "catedras", lang),
+  })),
+);
 const ahora = new Date();
-const conciertosRelacionados = (await getCollection("conciertos"))
-  .filter((concierto) => concierto.data.agrupaciones.some((ref) => ref.id === agrupacion.id))
+const conciertosRelacionados = await Promise.all(
+  (await getCollection("conciertos"))
+    .filter((concierto) => concierto.data.agrupaciones.some((ref) => ref.id === agrupacion.id))
+    .map(async (concierto) => ({ ...concierto, data: await getLocalizedData(concierto, "conciertos", lang) })),
+);
+const proximos = conciertosRelacionados
+  .filter(({ data }) => data.fecha >= ahora)
   .sort((a, b) => a.data.fecha.getTime() - b.data.fecha.getTime());
-const proximos = conciertosRelacionados.filter(({ data }) => data.fecha >= ahora);
 const pasados = conciertosRelacionados.filter(({ data }) => data.fecha < ahora).reverse();
 ---
-<BaseLayout title={agrupacion.data.nombre} description={agrupacion.data.dotacion}>
+<BaseLayout title={data.nombre} description={data.dotacion}>
   <article class="container-shell py-16 md:py-24">
-    <a href="/vida-musical#agrupaciones" class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
-      <ArrowLeft size={16} aria-hidden="true" /> Volver a Vida Musical
+    <a href={href("/vida-musical#agrupaciones")} class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
+      <ArrowLeft size={16} aria-hidden="true" /> {t("vida.backToVida")}
     </a>
 
     <header class="mt-10 max-w-3xl">
-      <p class="eyebrow mb-4 text-brand-cyan-ink">{TIPOS_AGRUPACION[agrupacion.data.tipo]}</p>
-      <h1 class="display-title text-5xl sm:text-6xl">{agrupacion.data.nombre}</h1>
-      {agrupacion.data.director && (
-        <p class="mt-4 text-sm font-extrabold uppercase tracking-wide text-muted">Dirección: {agrupacion.data.director}</p>
+      <p class="eyebrow mb-4 text-brand-cyan-ink">{getTipoAgrupacion(data.tipo, lang)}</p>
+      <h1 class="display-title text-5xl sm:text-6xl">{data.nombre}</h1>
+      {data.director && (
+        <p class="mt-4 text-sm font-extrabold uppercase tracking-wide text-muted">{t("common.directedBy")} {data.director}</p>
       )}
     </header>
 
-    {agrupacion.data.fotos.length > 0 && (
+    {data.fotos.length > 0 && (
       <div class="mt-12">
         <ImageCarousel
-          fotos={agrupacion.data.fotos}
-          label={`Galería de imágenes de ${agrupacion.data.nombre}`}
+          fotos={data.fotos}
+          label={`${t("agrupacion.galleryLabel")} ${data.nombre}`}
         />
       </div>
     )}
 
     <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
-      <div>
+      <div class="min-w-0">
         <section>
-          <h2 class="eyebrow text-muted">Dotación</h2>
-          <p class="mt-4 text-base leading-8 text-ink/80">{agrupacion.data.dotacion}</p>
+          <h2 class="eyebrow text-muted">{t("vida.lineup")}</h2>
+          <p class="mt-4 text-base leading-8 text-ink/80">{data.dotacion}</p>
         </section>
         <section class="richtext mt-10">
-          <Content />
+          <Body />
         </section>
         <div class="mt-10"><PlaceholderNote /></div>
       </div>
 
-      <aside class="flex flex-col gap-8">
+      <aside class="flex min-w-0 flex-col gap-8">
         {catedras.length > 0 && (
           <section class="rounded-2xl border border-line bg-paper p-7">
-            <h2 class="eyebrow text-muted">Cátedras relacionadas</h2>
+            <h2 class="eyebrow text-muted">{t("vida.relatedChairs")}</h2>
             <ul class="mt-5 flex flex-col gap-3">
               {catedras.map((catedra) => (
                 <li>
-                  <a href={`/formacion/catedras/${catedra.id}`} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
+                  <a href={href(`/formacion/catedras/${catedra.id}`)} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
                     {catedra.data.nombre}
                     <ArrowUpRight size={15} class="text-muted transition group-hover:text-brand-red" aria-hidden="true" />
                   </a>
@@ -76,10 +96,10 @@ const pasados = conciertosRelacionados.filter(({ data }) => data.fecha < ahora).
         )}
 
         <section class="rounded-2xl border border-line bg-paper p-7">
-          <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> Presentaciones destacadas</h2>
-          {agrupacion.data.youtube.length > 0 ? (
+          <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> {t("vida.featuredPerformances")}</h2>
+          {data.youtube.length > 0 ? (
             <ul class="mt-5 flex flex-col gap-3">
-              {agrupacion.data.youtube.map((video) => (
+              {data.youtube.map((video) => (
                 <li>
                   <a href={video.url} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-red-ink hover:text-white">
                     {video.titulo}
@@ -89,33 +109,33 @@ const pasados = conciertosRelacionados.filter(({ data }) => data.fecha < ahora).
               ))}
             </ul>
           ) : (
-            <p class="mt-5 text-sm leading-7 text-muted">Los enlaces a presentaciones en YouTube se publicarán con el material audiovisual oficial.</p>
+            <p class="mt-5 text-sm leading-7 text-muted">{t("vida.youtubePending")}</p>
           )}
         </section>
       </aside>
     </div>
 
     <section class="mt-20">
-      <h2 class="display-title text-4xl sm:text-5xl">Conciertos de esta agrupación.</h2>
+      <h2 class="display-title text-4xl sm:text-5xl">{t("vida.ensembleConcerts")}</h2>
       {proximos.length === 0 && pasados.length === 0 && (
         <p class="mt-8 rounded-2xl border border-dashed border-line bg-surface p-8 text-sm font-semibold text-muted">
-          No hay conciertos registrados todavía para esta agrupación.
+          {t("vida.noEnsembleConcerts")}
         </p>
       )}
       <div class="mt-10 grid gap-4 md:grid-cols-2">
         {proximos.map((concierto) => (
-          <a href={`/vida-musical/conciertos/${concierto.id}`} class="group rounded-2xl border border-line bg-paper p-7 transition hover:-translate-y-0.5 hover:shadow-lift">
-            <p class="eyebrow flex items-center gap-2 text-brand-red"><CalendarDays size={15} aria-hidden="true" /> Próxima fecha</p>
+          <a href={href(`/vida-musical/conciertos/${concierto.id}`)} class="group rounded-2xl border border-line bg-paper p-7 transition hover:-translate-y-0.5 hover:shadow-lift">
+            <p class="eyebrow flex items-center gap-2 text-brand-red"><CalendarDays size={15} aria-hidden="true" /> {t("vida.nextDate")}</p>
             <h3 class="display-title mt-3 text-2xl leading-tight transition group-hover:text-brand-red">{concierto.data.titulo}</h3>
-            <p class="mt-2 text-sm font-semibold capitalize">{formatDateTime(concierto.data.fecha)}</p>
+            <p class="mt-2 text-sm font-semibold capitalize">{formatDateTime(concierto.data.fecha, dateLocale)}</p>
             <p class="mt-1 text-sm text-muted">{concierto.data.lugar}</p>
           </a>
         ))}
         {pasados.map((concierto) => (
-          <a href={`/vida-musical/conciertos/${concierto.id}`} class="group rounded-2xl border border-line bg-surface p-7 transition hover:-translate-y-0.5 hover:shadow-lift">
-            <p class="eyebrow flex items-center gap-2 text-muted"><CalendarDays size={15} aria-hidden="true" /> Concierto anterior</p>
+          <a href={href(`/vida-musical/conciertos/${concierto.id}`)} class="group rounded-2xl border border-line bg-surface p-7 transition hover:-translate-y-0.5 hover:shadow-lift">
+            <p class="eyebrow flex items-center gap-2 text-muted"><CalendarDays size={15} aria-hidden="true" /> {t("vida.previousConcert")}</p>
             <h3 class="display-title mt-3 text-2xl leading-tight transition group-hover:text-brand-red">{concierto.data.titulo}</h3>
-            <p class="mt-2 text-sm font-semibold capitalize text-muted">{formatDateTime(concierto.data.fecha)}</p>
+            <p class="mt-2 text-sm font-semibold capitalize text-muted">{formatDateTime(concierto.data.fecha, dateLocale)}</p>
             <p class="mt-1 text-sm text-muted">{concierto.data.lugar}</p>
           </a>
         ))}

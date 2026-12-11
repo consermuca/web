@@ -1,14 +1,20 @@
 ---
+import type { Locale } from "../i18n/locales";
+import { useTranslations } from "../i18n/utils";
+
 interface Props {
   phone: string;
   message?: string;
+  locale?: Locale;
 }
 
 const {
   phone,
-  message = "Hola, me gustaría recibir información sobre el Conservatorio de Música de Carabobo.",
+  message,
+  locale = "es",
 } = Astro.props;
-const whatsappUrl = `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(message)}`;
+const t = useTranslations(locale);
+const whatsappUrl = `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(message ?? t("whatsapp.message"))}`;
 ---
 
 <a
@@ -16,7 +22,7 @@ const whatsappUrl = `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encode
   target="_blank"
   rel="noopener noreferrer"
   class="whatsapp-btn"
-  aria-label="Escribir al Conservatorio por WhatsApp"
+  aria-label={t("whatsapp.label")}
   data-whatsapp
 >
   <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" focusable="false">

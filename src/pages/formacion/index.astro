@@ -3,11 +3,22 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
-import { AREAS_CATEDRA, PROGRAMAS_CATEDRA } from "../../lib/labels";
+import { getAreaLabel, getProgramaLabel } from "../../lib/labels";
+import { getLocalizedData } from "../../i18n/content";
+import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/utils";
+import type { Locale } from "../../i18n/locales";
 import CatedraCard from "../../components/CatedraCard.astro";
 import { ArrowUpRight, Sparkles, GraduationCap, BadgeCheck, ChevronDown } from "@lucide/astro";
 
-const catedras = (await getCollection("catedras")).sort((a, b) => a.data.orden - b.data.orden);
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
+
+const catedras = await Promise.all(
+  (await getCollection("catedras"))
+    .sort((a, b) => a.data.orden - b.data.orden)
+    .map(async (catedra) => ({ ...catedra, data: await getLocalizedData(catedra, "catedras", lang) })),
+);
 const grupos = (["ordinario", "adulto", "composicion"] as const).map((programa) => {
   const delPrograma = catedras.filter((c) => c.data.programas.includes(programa));
   const areas = [...new Set(delPrograma.map((c) => c.data.area))];
@@ -18,12 +29,9 @@ const grupos = (["ordinario", "adulto", "composicion"] as const).map((programa) 
 });
 
 const descripcionesPrograma: Record<(typeof grupos)[number]["programa"], string> = {
-  ordinario:
-    "El Programa Ordinario se organiza en los niveles Básico y Medio, con una duración promedio de nueve años o cursos. Al finalizar, el egresado recibe su acreditación como Ejecutante Profesional del Instrumento de su especialidad, como Compositor o como Cantante, según sea su caso. Además, es posible obtener salidas terminales intermedias al completar cada nivel.",
-  adulto:
-    "El Programa Adulto está diseñado para estudiantes mayores de 15 años de edad. Tiene una duración de dos años académicos y ofrece los instrumentos opcionales de teclado, guitarra y cuatro.",
-  composicion:
-    "El Programa de Composición nace del deseo del alumnado de desarrollarse en el área compositiva. Está dirigido a los estudiantes que culminan el ciclo básico de materias y desean continuar su formación en la creación musical.",
+  ordinario: t("formacion.programOrdinario"),
+  adulto: t("formacion.programAdulto"),
+  composicion: t("formacion.programComposicion"),
 };
 
 const AREAS_INSTRUMENTOS = new Set(["cuerdas", "vientos", "teclado", "percusion", "canto", "otro"]);
@@ -54,26 +62,26 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
 });
 ---
 <BaseLayout
-  title="Formación"
-  description="Pensum académico, programa Consermuca 360 y proceso de admisión del Conservatorio de Música de Carabobo."
+  title={t("formacion.title")}
+  description={t("formacion.description")}
 >
   <section class="bg-ink py-24 text-white md:py-32">
     <div class="container-shell">
-      <p class="eyebrow mb-4 text-brand-yellow">Academia</p>
-      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Una formación que inspira.</h1>
+      <p class="eyebrow mb-4 text-brand-yellow">{t("formacion.heroEyebrow")}</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">{t("formacion.heroTitle")}</h1>
       <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
-        Pensum académico, formación continua con Consermuca 360 y toda la información para ingresar al Conservatorio.
+        {t("formacion.heroText")}
       </p>
     </div>
   </section>
 
   <section id="pensum" class="container-shell scroll-mt-24 py-24 md:py-32">
     <SectionHeading
-      eyebrow="Pensum académico"
-      title="Materias y cátedras."
-      description="Cada cátedra presenta sus objetivos y los profesores que la imparten."
+      eyebrow={t("formacion.pensumEyebrow")}
+      title={t("formacion.pensumTitle")}
+      description={t("formacion.pensumDescription")}
     />
-    <div id="pensum-tabs" class="mt-10 hidden flex-wrap items-center gap-2" role="tablist" aria-label="Seleccionar programa">
+    <div id="pensum-tabs" class="mt-10 hidden flex-wrap items-center gap-2" role="tablist" aria-label={t("formacion.selectProgram")}>
       {grupos.map((grupo, index) => (
         <button
           type="button"
@@ -90,7 +98,7 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
               : "bg-surface text-muted hover:bg-brand-yellow/40 hover:text-ink",
           ]}
         >
-          {PROGRAMAS_CATEDRA[grupo.programa]}
+          {getProgramaLabel(grupo.programa, lang)}
         </button>
       ))}
     </div>
@@ -107,15 +115,15 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
           aria-labelledby={`tab-${grupo.programa}`}
           hidden={index !== 0}
         >
-          <h3 class="display-title text-4xl">{PROGRAMAS_CATEDRA[grupo.programa]}</h3>
+          <h3 class="display-title text-4xl">{getProgramaLabel(grupo.programa, lang)}</h3>
           <p class="mt-4 max-w-3xl text-base leading-8 text-ink/80">{descripcionesPrograma[grupo.programa]}</p>
           {bloquesPorPrograma[index].map((bloque) =>
             bloque.tipo === "instrumentos" ? (
               <details class="group/instrumentos mt-10 rounded-2xl border border-line bg-paper" open>
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
-                  <span class="eyebrow text-muted">Instrumentos</span>
+                  <span class="eyebrow text-muted">{t("formacion.instruments")}</span>
                   <span class="flex items-center gap-3 text-sm font-extrabold text-muted">
-                    {bloque.familias.reduce((total, familia) => total + familia.catedras.length, 0)} cátedras
+                    {bloque.familias.reduce((total, familia) => total + familia.catedras.length, 0)} {t("formacion.chairs")}
                     <ChevronDown size={18} class="transition group-open/instrumentos:rotate-180" aria-hidden="true" />
                   </span>
                 </summary>
@@ -124,7 +132,7 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
                     <details class="group/familia rounded-2xl border border-line bg-surface" data-accordion-item>
                       <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
                         <span class="flex items-baseline gap-2 font-extrabold">
-                          {AREAS_CATEDRA[familia.area]}
+                          {getAreaLabel(familia.area, lang)}
                           <span class="text-xs font-bold text-muted">{familia.catedras.length}</span>
                         </span>
                         <ChevronDown size={18} class="transition group-open/familia:rotate-180" aria-hidden="true" />
@@ -138,7 +146,7 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
               </details>
             ) : (
               <div class="mt-10">
-                <p class="eyebrow text-muted">{AREAS_CATEDRA[bloque.area]}</p>
+                <p class="eyebrow text-muted">{getAreaLabel(bloque.area, lang)}</p>
                 <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {bloque.catedras.map((catedra) => <CatedraCard catedra={catedra} />)}
                 </div>
@@ -154,23 +162,23 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
   <section class="bg-surface py-24 md:py-32">
     <div class="container-shell grid gap-12 md:grid-cols-2">
       <div>
-        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-orange-ink"><Sparkles size={16} aria-hidden="true" /> Extensión</p>
-        <h2 class="display-title text-5xl">Consermuca 360.</h2>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-orange-ink"><Sparkles size={16} aria-hidden="true" /> {t("formacion.extensionEyebrow")}</p>
+        <h2 class="display-title text-5xl">{t("formacion.extensionTitle")}</h2>
         <p class="mt-6 text-base leading-8 text-muted">
-          Programa de extensión y formación continua: talleres, clases magistrales, charlas y cursos especiales abiertos a la comunidad.
+          {t("formacion.extensionText")}
         </p>
-        <a href="/formacion/consermuca-360" class="group mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
-          Explorar Consermuca 360 <ArrowUpRight size={16} aria-hidden="true" />
+        <a href={href("/formacion/consermuca-360")} class="group mt-8 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
+          {t("formacion.extensionCta")} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
       <div>
-        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-red"><GraduationCap size={16} aria-hidden="true" /> Ingreso</p>
-        <h2 class="display-title text-5xl">Admisión.</h2>
+        <p class="eyebrow mb-4 flex items-center gap-2 text-brand-red"><GraduationCap size={16} aria-hidden="true" /> {t("formacion.admissionEyebrow")}</p>
+        <h2 class="display-title text-5xl">{t("formacion.admissionTitle")}</h2>
         <p class="mt-6 text-base leading-8 text-muted">
-          Guía paso a paso del proceso de ingreso y audiciones, con requisitos por nivel e instrumento y recomendaciones de preparación.
+          {t("formacion.admissionText")}
         </p>
-        <a href="/formacion/admision" class="group mt-8 inline-flex items-center gap-3 rounded-full border border-ink/60 px-6 py-4 text-sm font-extrabold transition hover:bg-paper">
-          Ver proceso de admisión <ArrowUpRight size={16} aria-hidden="true" />
+        <a href={href("/formacion/admision")} class="group mt-8 inline-flex items-center gap-3 rounded-full border border-ink/60 px-6 py-4 text-sm font-extrabold transition hover:bg-paper">
+          {t("formacion.admissionCta")} <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
     </div>
@@ -178,30 +186,30 @@ const bloquesPorPrograma = grupos.map((grupo): Bloque[] => {
 
   <section class="container-shell py-24 md:py-32">
     <SectionHeading
-      eyebrow="Respaldo y certificación"
-      title="Estudios con validez oficial."
-      description="Información sobre acreditación, validez legal y convenios educativos."
+      eyebrow={t("formacion.supportEyebrow")}
+      title={t("formacion.supportTitle")}
+      description={t("formacion.supportDescription")}
     />
     <div class="mt-14 grid gap-4 md:grid-cols-3">
       <article class="rounded-2xl border border-line bg-paper p-8">
         <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-green/10 text-brand-green"><BadgeCheck size={22} aria-hidden="true" /></span>
-        <h3 class="display-title mt-8 text-3xl">Acreditación</h3>
+        <h3 class="display-title mt-8 text-3xl">{t("formacion.accreditationTitle")}</h3>
         <p class="mt-4 text-sm leading-7 text-muted">
-          Información pendiente: detalle de la acreditación ante el MPPE, la validez legal de los estudios y las opciones de apostilla.
+          {t("formacion.accreditationText")}
         </p>
       </article>
       <article class="rounded-2xl border border-line bg-paper p-8">
         <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink"><BadgeCheck size={22} aria-hidden="true" /></span>
-        <h3 class="display-title mt-8 text-3xl">Convenios</h3>
+        <h3 class="display-title mt-8 text-3xl">{t("formacion.agreementsTitle")}</h3>
         <p class="mt-4 text-sm leading-7 text-muted">
-          Información pendiente: convenios educativos vigentes, su alcance y requisitos, previa validación institucional.
+          {t("formacion.agreementsText")}
         </p>
       </article>
       <article class="rounded-2xl border border-line bg-paper p-8">
         <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-yellow/30 text-ink"><BadgeCheck size={22} aria-hidden="true" /></span>
-        <h3 class="display-title mt-8 text-3xl">Certificados</h3>
+        <h3 class="display-title mt-8 text-3xl">{t("formacion.certificatesTitle")}</h3>
         <p class="mt-4 text-sm leading-7 text-muted">
-          Información pendiente: tipos de certificación que otorga el Conservatorio y el procedimiento para solicitarlos.
+          {t("formacion.certificatesText")}
         </p>
       </article>
     </div>

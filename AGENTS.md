@@ -96,6 +96,18 @@ This rules file is English by explicit request. Product UI copy and existing pro
 - Do not add dependencies outside the current stack without an ADR (`/home/fran/Desktop/Lote-App/api/docs/brief/01_CONTEXTO.md:95`).
 - Do not invent institutional data, photographs, programs, events, contact details, or logo features. Mark placeholders clearly and ask for missing official assets (`SKILLS/SKILL.md:41-43`; `SKILLS/README.md:20-24`).
 
+## Contenido y traducciones
+
+The source of truth for new content is Spanish. Write the original in Spanish and derive the other languages from it.
+
+- Applies to new Notas, cátedras, personas, agrupaciones, conciertos, talleres, page sections and UI copy.
+- Canonical content: `src/content/<collection>/<slug>.md`. Canonical UI: the `es` object in `src/i18n/ui.ts`. Canonical page copy: the Spanish `.astro` page.
+- Translations: `src/content/traducciones/<collection>/<locale>/<slug>.md` and the `en`/`fr`/`de`/`it` objects in `src/i18n/ui.ts`.
+- Do not translate proper names, institution names or video titles. Translate photo `alt` text by index.
+- If the original content is explicitly in another language, say so in the entry, the ADR or the change description, and translate from that declared original. Do not assume Spanish when the source says otherwise.
+- Notas is still written in Spanish as its source language; its translations are added only when explicitly requested.
+- Details and checklists: `docs/i18n/GUIA-CONTENIDO.md`.
+
 ## Testing
 
 - New or modified method: mirror test file, at least three cases — happy path, validation or error, edge or regression.
