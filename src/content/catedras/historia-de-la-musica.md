@@ -4,6 +4,9 @@ area: "teoria"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Comprender la evolución de la música y su relación con los contextos históricos, sociales y culturales."
+videosInspiracionales:
+  - titulo: "la HISTORIA de la MÚSICA en MENOS de 10 MINUTOS!!!"
+    url: "https://www.youtube.com/watch?v=xTRj1X8Hd1s"
 orden: 8
 fotos:
   - src: "./fotos/historia-de-la-musica/01.webp"

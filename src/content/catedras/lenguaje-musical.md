@@ -4,6 +4,11 @@ area: "teoria"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar la capacidad de leer, escribir, escuchar e interpretar música mediante el dominio progresivo de su lenguaje."
+videosInspiracionales:
+  - titulo: "Elementos y funciones del lenguaje musical"
+    url: "https://www.youtube.com/watch?v=Hvie2yp551U"
+  - titulo: "Cómo leer música - Tim Hansen"
+    url: "https://www.youtube.com/watch?v=2R-ZmRikaY4"
 orden: 2
 fotos:
   - src: "./fotos/lenguaje-musical/01.webp"

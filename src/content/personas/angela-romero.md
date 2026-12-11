@@ -3,6 +3,9 @@ nombre: "Ángela Romero"
 roles: ["docente"]
 resumen: "Docente de Iniciación Musical, Práctica Coral del Conservatorio de Música de Carabobo."
 catedras: ["iniciacion-musical", "practica-coral"]
+videos:
+  - titulo: "Banda Rítmica"
+    url: "https://www.youtube.com/watch?v=DAbyub15CXA"
 fotos:
   - src: "./fotos/angela-romero/01.webp"
     alt: "Retrato de Ángela Romero"

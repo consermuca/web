@@ -4,6 +4,11 @@ area: "teoria"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Comprender y aplicar los procedimientos de imitación y desarrollo temático propios de la fuga."
+videosInspiracionales:
+  - titulo: "¿Qué es una Fuga? Analisis de la Fuga no. 2 J. S. Bach en Do menor BWV 847"
+    url: "https://www.youtube.com/watch?v=0Sg4j_GpZew"
+  - titulo: "Bach-Stokowski 'Little Fugue' - Bernstein introduces the Maestro"
+    url: "https://www.youtube.com/watch?v=AaCHqJmG7HQ"
 orden: 7
 fotos:
   - src: "./fotos/fuga/01.webp"

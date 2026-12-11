@@ -7,6 +7,8 @@ objetivos: "Desarrollar la técnica del fagot y la capacidad de interpretar repe
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: El fagot (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=buP64GVhUAA"
+  - titulo: "María Gadea Angie Ortega David Tovar Trío de fagot N°2 Daniel Speer"
+    url: "https://www.youtube.com/watch?v=2Ms60q6-StQ"
 orden: 33
 fotos:
   - src: "./fotos/fagot/01.webp"

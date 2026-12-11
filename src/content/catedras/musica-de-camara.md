@@ -4,6 +4,13 @@ area: "practica"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar la capacidad de interpretar repertorio en pequeños conjuntos mediante la escucha, la coordinación y la comunicación musical."
+videosInspiracionales:
+  - titulo: "Manuel Contreras Concierto para Violín N° 3 en Sol Mayor, K 216; Adagio 2do mov Wolfgang Ama"
+    url: "https://www.youtube.com/watch?v=5nVArC1M8fw"
+  - titulo: "Mariangel Briceño Concierto para Violoncello N°1, Hob Vllb 1 Moderato 1er mov Joseph Hayd"
+    url: "https://www.youtube.com/watch?v=286au5KB0jw"
+  - titulo: "Cuarteto N°1 Op 18 2do Mov L V Beethoven"
+    url: "https://www.youtube.com/watch?v=q9JdvQl1A4c"
 orden: 72
 fotos:
   - src: "./fotos/musica-de-camara/01.webp"

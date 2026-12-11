@@ -7,6 +7,12 @@ objetivos: "Desarrollar la técnica del violoncello y la capacidad de interpreta
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: El violonchelo (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=dG8KKFOj6Ek"
+  - titulo: "Mariangel Briceño Concierto para Violoncello N°1, Hob Vllb 1 Moderato 1er mov Joseph Hayd"
+    url: "https://www.youtube.com/watch?v=286au5KB0jw"
+  - titulo: "Stefany Gimenez Preludio de suite N°1 J S Bach"
+    url: "https://www.youtube.com/watch?v=pYGxOxKnWVg"
+  - titulo: "Ensamble de Violoncellos Canon Pachabel"
+    url: "https://www.youtube.com/watch?v=OpdpT68ReEM"
 orden: 22
 fotos:
   - src: "./fotos/violonchelo/01.webp"

@@ -9,6 +9,12 @@ videosInspiracionales:
     url: "https://www.youtube.com/watch?v=_-LFf8XSHAw"
   - titulo: "Alirio Díaz — «Como llora una estrella» (A. Carrillo)"
     url: "https://www.youtube.com/watch?v=yYYtkkGtlv8"
+  - titulo: "Sofía Tachau & Diego González Dúo 2 Guitare e Viola Op 34 – Ferdinando Carulli"
+    url: "https://www.youtube.com/watch?v=yPTdJIpc6ZY"
+  - titulo: "Andrés Suárez Acompaña Adriana Rigo Oda a la alegría Beethoven"
+    url: "https://www.youtube.com/watch?v=Kq8W6rR2r0E"
+  - titulo: "Diego González Zapateado Regino Sainz de la Maza"
+    url: "https://www.youtube.com/watch?v=CGVSFu8tXa4"
 orden: 25
 fotos:
   - src: "./fotos/guitarra-acustica/01.webp"

@@ -4,6 +4,9 @@ area: "teclado"
 programas: ["adulto"]
 disponible: true
 objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+videosInspiracionales:
+  - titulo: "Game of Thrones Ramin Djawadi Isabella Lovera Natasha Yépez Luciano Luy"
+    url: "https://www.youtube.com/watch?v=fdkLin7Nu8c"
 orden: 42
 fotos:
   - src: "./fotos/teclado/01.webp"

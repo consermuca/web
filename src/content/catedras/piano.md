@@ -11,6 +11,10 @@ videosInspiracionales:
     url: "https://www.youtube.com/watch?v=zL95ERUWjQI"
   - titulo: "Explicación piano: sonidos agudos y graves"
     url: "https://www.youtube.com/watch?v=OGe6SQz6fgM"
+  - titulo: "Camila Ojeda   La Perica   Flor Roffé de Estévez"
+    url: "https://www.youtube.com/watch?v=1Q2Q0TfESKo"
+  - titulo: "Victoria Pinto Invención N°1 J S Bach"
+    url: "https://www.youtube.com/watch?v=jVEdijvLnQE"
 orden: 40
 fotos:
   - src: "./fotos/piano/01.webp"

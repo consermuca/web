@@ -3,6 +3,9 @@ nombre: "David Tovar"
 roles: ["docente"]
 resumen: "Docente de Fagot del Conservatorio de Música de Carabobo."
 catedras: ["fagot"]
+videos:
+  - titulo: "María Gadea Angie Ortega David Tovar Trío de fagot N°2 Daniel Speer"
+    url: "https://www.youtube.com/watch?v=2Ms60q6-StQ"
 fotos: []
 orden: 24
 ---

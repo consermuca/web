@@ -4,6 +4,11 @@ area: "teoria"
 programas: ["adulto"]
 disponible: true
 objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+videosInspiracionales:
+  - titulo: "Elementos y funciones del lenguaje musical"
+    url: "https://www.youtube.com/watch?v=Hvie2yp551U"
+  - titulo: "Cómo leer música - Tim Hansen"
+    url: "https://www.youtube.com/watch?v=2R-ZmRikaY4"
 orden: 90
 ---
 

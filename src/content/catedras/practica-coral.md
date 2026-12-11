@@ -4,6 +4,9 @@ area: "practica"
 programas: ["ordinario", "adulto"]
 disponible: true
 objetivos: "Desarrollar las capacidades auditivas, vocales y musicales mediante el entrenamiento auditivo y la participación progresiva en agrupaciones corales."
+videosInspiracionales:
+  - titulo: "Requiem, Op 48 – G Fauré"
+    url: "https://www.youtube.com/watch?v=wE6WeIrLUW4"
 orden: 70
 fotos:
   - src: "./fotos/practica-coral/01.webp"

@@ -4,6 +4,11 @@ area: "teclado"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar habilidades básicas de ejecución pianística que complementen la formación musical del estudiante."
+videosInspiracionales:
+  - titulo: "Camila Ojeda   La Perica   Flor Roffé de Estévez"
+    url: "https://www.youtube.com/watch?v=1Q2Q0TfESKo"
+  - titulo: "Mariangel Briceño Vals “Isabel” de Maury"
+    url: "https://www.youtube.com/watch?v=-VdyqnG3tGc"
 orden: 41
 fotos:
   - src: "./fotos/piano-complementario/01.webp"

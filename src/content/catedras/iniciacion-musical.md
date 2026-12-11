@@ -4,6 +4,13 @@ area: "teoria"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar las capacidades auditivas, rítmicas y expresivas necesarias para comenzar el aprendizaje musical."
+videosInspiracionales:
+  - titulo: "Elementos y funciones del lenguaje musical"
+    url: "https://www.youtube.com/watch?v=Hvie2yp551U"
+  - titulo: "La importancia de la educación musical en el desarrollo infantil #vidatv"
+    url: "https://www.youtube.com/watch?v=Z-EK59hdr90"
+  - titulo: "Banda Rítmica"
+    url: "https://www.youtube.com/watch?v=DAbyub15CXA"
 orden: 1
 fotos:
   - src: "./fotos/iniciacion-musical/01.webp"

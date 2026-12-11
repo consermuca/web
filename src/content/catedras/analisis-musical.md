@@ -4,6 +4,11 @@ area: "teoria"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar la capacidad de comprender, interpretar y explicar cómo está construida una obra musical."
+videosInspiracionales:
+  - titulo: "Beethoven Analysis: Piano Sonata in C Minor, Op. 13 (\"Pathétique\"), I. Grave; Allegro"
+    url: "https://www.youtube.com/watch?v=RBf2OvUcEnw&list=PLU6aJ1ZkMHHTHKb_Fuy88SV7riIXhxa2g"
+  - titulo: "El Señor de los Anillos – Análisis de la Banda Sonora (Comunidad)"
+    url: "https://www.youtube.com/watch?v=y5LLHZf9ebU"
 orden: 6
 fotos:
   - src: "./fotos/analisis-musical/01.webp"

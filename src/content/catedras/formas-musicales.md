@@ -4,6 +4,11 @@ area: "teoria"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Comprender cómo se organizan las ideas musicales para construir obras completas y coherentes."
+videosInspiracionales:
+  - titulo: "Beethoven Analysis: Piano Sonata in C Minor, Op. 13 (\"Pathétique\"), I. Grave; Allegro"
+    url: "https://www.youtube.com/watch?v=RBf2OvUcEnw&list=PLU6aJ1ZkMHHTHKb_Fuy88SV7riIXhxa2g"
+  - titulo: "La forma musical"
+    url: "https://www.youtube.com/watch?v=QAylqLt4Q4M"
 orden: 5
 ---
 

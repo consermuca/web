@@ -7,6 +7,10 @@ objetivos: "Desarrollar la técnica del contrabajo y la capacidad de interpretar
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: El contrabajo (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=SOzyUTRaivc"
+  - titulo: "Dúo Bottesini Acompaña Fabiana Torres – Passione Amorosa, I mov"
+    url: "https://www.youtube.com/watch?v=Z7O34dOCYRE"
+  - titulo: "Concierto para Contrabajo   S  Koussevitzky"
+    url: "https://www.youtube.com/watch?v=t9Z8Weqhx5I"
 orden: 23
 fotos:
   - src: "./fotos/contrabajo/01.webp"

@@ -7,6 +7,8 @@ objetivos: "Desarrollar las habilidades necesarias para interpretar repertorio o
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: El director de orquesta (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=Vceu88C7sYo"
+  - titulo: "Sinfonía No 1 in C Major Op 21 Beethoven"
+    url: "https://www.youtube.com/watch?v=9K6ANtLzmMo"
 orden: 71
 ---
 

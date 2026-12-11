@@ -4,6 +4,9 @@ cargo: "Directora del Coro de Voces Blancas"
 roles: ["docente"]
 resumen: "Docente de Práctica Coral del Conservatorio de Música de Carabobo."
 catedras: ["practica-coral"]
+videos:
+  - titulo: "Coro de Voces Blancas del CMC"
+    url: "https://www.youtube.com/watch?v=swy1RkDFOlE"
 fotos:
   - src: "./fotos/analbert-castillo/01.webp"
     alt: "Retrato de Analbert Castillo"

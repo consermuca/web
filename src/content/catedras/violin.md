@@ -7,6 +7,10 @@ objetivos: "Desarrollar la técnica del violín y la capacidad de interpretar re
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: El violín (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=UgC4lqG3-50"
+  - titulo: "Concierto a 4 Violines en Bm - Vivaldi / Dalina Ugarte y Orquesta de Cuerdas CMC"
+    url: "https://www.youtube.com/watch?v=MAck3rnCBCk"
+  - titulo: "Manuel Contreras Concierto para Violín N° 3 en Sol Mayor, K 216; Adagio 2do mov Wolfgang Ama"
+    url: "https://www.youtube.com/watch?v=5nVArC1M8fw"
 orden: 20
 fotos:
   - src: "./fotos/violin/01.webp"

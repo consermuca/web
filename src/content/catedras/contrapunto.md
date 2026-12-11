@@ -4,6 +4,9 @@ area: "teoria"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Desarrollar la capacidad de construir y comprender líneas melódicas independientes que funcionan de manera coordinada."
+videosInspiracionales:
+  - titulo: "Curso introductorio al contrapunto 1: ¿qué es? ¿de qué se trata? - Clase de contrapunto 1"
+    url: "https://youtu.be/a-4-XGy95_0"
 orden: 4
 fotos:
   - src: "./fotos/contrapunto/01.webp"

@@ -7,6 +7,10 @@ objetivos: "Desarrollar la técnica de la viola y la capacidad de interpretar re
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: La viola (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=YxbpmYRAg2s"
+  - titulo: "Sofía Tachau & Diego González Dúo 2 Guitare e Viola Op 34 – Ferdinando Carulli"
+    url: "https://www.youtube.com/watch?v=yPTdJIpc6ZY"
+  - titulo: "Dúo Bottesini Acompaña Fabiana Torres – Passione Amorosa, I mov"
+    url: "https://www.youtube.com/watch?v=Z7O34dOCYRE"
 orden: 21
 fotos:
   - src: "./fotos/viola/01.webp"

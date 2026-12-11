@@ -3,6 +3,11 @@ nombre: "Ensamble de Flautas Transversas"
 tipo: "ensamble"
 director: "Alex Cedeño"
 dotacion: "Cátedra de flauta transversa."
+youtube:
+  - titulo: "Ensamble de Flautas CMC"
+    url: "https://www.youtube.com/watch?v=hZsoQttPlUk"
+  - titulo: "Ensamble inicial de flautas y percusión"
+    url: "https://www.youtube.com/watch?v=bUf-NQjJpqQ"
 fotos:
   - src: "./fotos/ensamble-de-flautas-transversas/01.webp"
     alt: "Imagen de la agrupación Ensamble de Flautas Transversas, imagen 1 de 3."

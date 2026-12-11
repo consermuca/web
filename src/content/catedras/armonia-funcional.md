@@ -4,6 +4,9 @@ area: "teoria"
 programas: ["adulto"]
 disponible: true
 objetivos: "Pendiente de redacción oficial: el pensum publicado no detalla los objetivos de esta cátedra."
+videosInspiracionales:
+  - titulo: "¿Qué es la ARMONÍA en la Música? - Tutorial para Principiantes, RÁPIDO, FÁCIL y con EJEMPLOS"
+    url: "https://youtu.be/AspkOBtNXXM"
 orden: 92
 ---
 

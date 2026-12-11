@@ -7,6 +7,8 @@ objetivos: "Desarrollar la técnica de la flauta transversa y la capacidad de in
 videosInspiracionales:
   - titulo: "Desmontando la orquesta: La flauta (Escuela Superior de Música Reina Sofía)"
     url: "https://www.youtube.com/watch?v=su-gcWEq1fU"
+  - titulo: "Ensamble inicial de flautas y percusión"
+    url: "https://www.youtube.com/watch?v=bUf-NQjJpqQ"
 orden: 30
 fotos:
   - src: "./fotos/flauta-transversa/01.webp"

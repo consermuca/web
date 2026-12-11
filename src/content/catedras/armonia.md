@@ -4,6 +4,9 @@ area: "teoria"
 programas: ["ordinario"]
 disponible: true
 objetivos: "Comprender cómo se organizan y relacionan los sonidos simultáneos para construir la armonía musical."
+videosInspiracionales:
+  - titulo: "¿Qué es la ARMONÍA en la Música? - Tutorial para Principiantes, RÁPIDO, FÁCIL y con EJEMPLOS"
+    url: "https://youtu.be/AspkOBtNXXM"
 orden: 3
 fotos:
   - src: "./fotos/armonia/01.webp"

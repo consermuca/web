@@ -3,6 +3,9 @@ nombre: "Ensamble de Metales"
 tipo: "ensamble"
 director: "Iván Sanz"
 dotacion: "Cátedras de tuba, trompeta, trombón y corno francés."
+youtube:
+  - titulo: "Ensamble de Metales CMC"
+    url: "https://www.youtube.com/watch?v=2IHDTVogpNc"
 fotos:
   - src: "./fotos/ensamble-de-metales/01.webp"
     alt: "Imagen de la agrupación Ensamble de Metales, imagen 1 de 3."
