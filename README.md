@@ -9,6 +9,7 @@ Starter de sitio institucional para el Conservatorio de Música de Carabobo.
 - Tailwind CSS 4 mediante `@tailwindcss/vite`
 - Componentes `.astro` propios
 - Lucide Astro (`@lucide/astro`)
+- Isla Solid (`@astrojs/solid-js`) solo para el dictado de notas
 - Docker Compose para desarrollo
 
 ## Requisitos
@@ -37,6 +38,7 @@ bun run dev      # servidor local
 bun run check    # validación Astro/TypeScript
 bun run build    # build de producción
 bun run preview  # previsualizar build
+bun test tests/note-dictation.test.ts  # pruebas del dictado
 ```
 
 ## Solución de problemas con Docker
@@ -101,6 +103,10 @@ Las imágenes de cátedra son ilustrativas y no sustituyen el archivo fotográfi
 La asignación docente se hace desde la ficha de cada persona (campo `catedras`); la página de la cátedra lista automáticamente a quienes la imparten.
 
 Las descripciones de los programas Ordinario, Adulto y Composición se editan en `src/pages/formacion/index.astro` y aparecen bajo el título de cada pestaña del pensum.
+
+## Dictado de notas
+
+`/formacion/dictado` es la única isla interactiva del sitio. Usa SolidJS y Web Audio para reproducir notas aisladas y evaluar su identificación por clase de altura, con modo progresivo y modo personalizado. No requiere backend ni samples remotos. La lógica está adaptada de Bingen's Symphonia Music Lab (MIT); ver `THIRD_PARTY_NOTICES.md`. La página incluye una sección de otros recursos de estudio con enlaces a Teoria.com, LANDR y aplicaciones de Google Play. La decisión de integrar Solid está en `docs/adr/ADR-0001-isla-solid-dictado.md`.
 
 El cambio entre programas se anima con un fundido y una transición de altura del contenedor `#pensum-panels`. Los grupos de instrumentos funcionan como acordeón exclusivo (al abrir uno se cierran los demás) con animación de altura y opacidad. Ambas transiciones respetan `prefers-reduced-motion`.
 
@@ -201,5 +207,5 @@ Resultados: `check` con 0 errores y 0 warnings (78 hints ya existentes por depre
 
 - El diseño inicial es una base visual y técnica, no una publicación final.
 - Los textos de actividades y otros contenidos de ejemplo deben verificarse; el contacto ya usa datos oficiales.
-- Se evita React y otras islas interactivas mientras no sean necesarias. La navegación móvil usa JavaScript nativo.
+- Se evita React y otras islas interactivas mientras no sean necesarias. La navegación móvil usa JavaScript nativo. La excepción es el dictado de notas, una isla Solid.
 - `latest` facilita el primer bootstrap; para builds reproducibles, conservar `bun.lock` en el repositorio y actualizar dependencias de forma controlada.
