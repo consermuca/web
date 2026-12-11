@@ -69,7 +69,7 @@ const esPasado = data.fecha < new Date();
     </header>
 
     <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
-      <div>
+      <div class="min-w-0">
         <section>
           <h2 class="eyebrow text-muted">{t("vida.programme")}</h2>
           <div class="richtext mt-4">
@@ -84,7 +84,7 @@ const esPasado = data.fecha < new Date();
         <div class="mt-10"><PlaceholderNote /></div>
       </div>
 
-      <aside class="flex flex-col gap-8">
+      <aside class="flex min-w-0 flex-col gap-8">
         {agrupaciones.length > 0 && (
           <section class="rounded-2xl border border-line bg-paper p-7">
             <h2 class="eyebrow text-muted">{t("vida.participatingEnsembles")}</h2>

@@ -78,7 +78,7 @@ const videos = data.videosInspiracionales.flatMap((video) => {
     )}
 
     <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
-      <div>
+      <div class="min-w-0">
         <section>
           <h2 class="eyebrow text-muted">{t("catedra.objectives")}</h2>
           <p class="mt-4 text-base leading-8 text-ink/80">{data.objetivos}</p>
@@ -109,14 +109,14 @@ const videos = data.videosInspiracionales.flatMap((video) => {
         <div class="mt-10"><PlaceholderNote /></div>
       </div>
 
-      <aside class="flex flex-col gap-8">
-        <section class="rounded-2xl border border-line bg-paper p-7">
+      <aside class="flex min-w-0 flex-col gap-8">
+        <section class="min-w-0 rounded-2xl border border-line bg-paper p-7">
           <h2 class="eyebrow flex items-center gap-2 text-muted"><UserRound size={16} aria-hidden="true" /> {t("catedra.teachers")}</h2>
           {profesores.length > 0 ? (
             <ul class="mt-5 flex flex-col gap-3">
               {profesores.map((profesor) => (
                 <li>
-                  <a href={href(`/nuestra-gente/${profesor.id}`)} class="group flex items-center gap-3 rounded-xl bg-surface px-4 py-3 transition hover:bg-brand-yellow/30">
+                  <a href={href(`/nuestra-gente/${profesor.id}`)} class="group flex min-w-0 items-center gap-3 rounded-xl bg-surface px-4 py-3 transition hover:bg-brand-yellow/30">
                     <Image
                       src={profesor.data.fotos[0]?.src ?? placeholder}
                       alt={profesor.data.fotos[0]?.alt ?? `${t("gente.photoPending")} ${profesor.data.nombre}`}
