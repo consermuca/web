@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { getImage } from "astro:assets";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
 import IntroOverlay from "../components/IntroOverlay.astro";
 import logoClaro from "../assets/brand/logo-claro.png";
 import logoOscuro from "../assets/brand/logo-oscuro.png";
@@ -76,5 +77,6 @@ const organizationJsonLd = {
     </main>
     {intro && <IntroOverlay />}
     <SiteFooter />
+    <WhatsAppButton phone="+58 424-4042728" />
   </body>
 </html>

@@ -125,6 +125,8 @@ Datos oficiales en `SiteFooter.astro` y en la sección «Ubicación y contacto»
 - Horario: lunes a viernes, 9:00 a 17:00 (según programa y nivel); sábados, 8:00 a 15:00.
 - RIF J-307876387 · Registro Ministerio de Educación R-008808.
 
+El botón flotante `WhatsAppButton.astro` aparece en todas las páginas y abre `wa.me/584244042728` con un mensaje precargado. Se desactiva durante el splash del inicio.
+
 El mapa usa `MapEmbed.astro` con las coordenadas exactas `10.2003415, -68.0116296` y carga automáticamente con `loading="lazy"` al acercarse a la vista; el enlace «Abrir en Google Maps» funciona sin JavaScript.
 
 ## Notas y blog

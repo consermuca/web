@@ -59,6 +59,7 @@ import logoOscuro from "../assets/brand/logo-oscuro.png";
     wired.__wired = true;
 
     document.querySelector("footer")?.setAttribute("inert", "");
+    document.querySelector("[data-whatsapp]")?.setAttribute("inert", "");
 
     const MORPH = 2000;
     const OVERLAY_FADE_DELAY = 2100;
@@ -139,6 +140,7 @@ import logoOscuro from "../assets/brand/logo-oscuro.png";
         document.querySelector("main")?.removeAttribute("inert");
         document.querySelector("header")?.removeAttribute("inert");
         document.querySelector("footer")?.removeAttribute("inert");
+        document.querySelector("[data-whatsapp]")?.removeAttribute("inert");
       }, CLEANUP);
     };
 
