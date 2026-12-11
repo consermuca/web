@@ -1,0 +1,46 @@
+Traducción de cuerpos de cátedras
+=================================
+Fecha de inicio: 2026-12-11
+Fecha de cierre: 2026-12-11
+
+Estado final
+------------
+EN: 39/39 completado
+FR: 39/39 completado
+DE: 39/39 completado
+IT: 39/39 completado
+
+Total: 156 cuerpos de cátedra traducidos (39 por idioma).
+Los 4 textos cortos de pensum (apreciación, armonía funcional, lenguaje
+musical básico y teclado) ya estaban traducidos y se conservaron.
+
+Progreso por idioma
+--------------------
+EN
+- Lote A: 19 cuerpos (acordeón a iniciación musical).
+- Lote B: 19 cuerpos (instrumentación a violonchelo).
+- Verificado con build y grep en dist/en/formacion/catedras/.
+
+FR
+- Lote A: 19 cuerpos.
+- Lote B: 19 cuerpos + violín.
+- Verificado con build y grep en dist/fr/formacion/catedras/.
+
+DE
+- Lote A: 19 cuerpos.
+- Lote B: 19 cuerpos + violín.
+- Verificado con build y grep en dist/de/formacion/catedras/.
+
+IT
+- Lote A: 19 cuerpos.
+- Lote B: 19 cuerpos + violín.
+- Verificado con build y grep en dist/it/formacion/catedras/.
+
+Decisiones
+----------
+- No se traducen títulos de videos ni nombres propios.
+- Se conservan encabezados Markdown y estructura de cada cátedra.
+- Los cuerpos se añadieron a los archivos existentes en
+  src/content/traducciones/catedras/<locale>/<slug>.md.
+- Traducciones provisionales hasta validación institucional.
+- Notas sigue en español.

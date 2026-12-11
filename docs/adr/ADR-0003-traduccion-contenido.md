@@ -25,11 +25,10 @@ El contenido de colecciones vive en Markdown con campos validados por `content.c
 Traducido:
 - UI global, navegación, footer, inicio, 404;
 - Conservatorio, Formación, Admisión, Consermuca 360, Dictado, Nuestra Gente y Vida Musical;
-- contenido de `personas`, `catedras`, `agrupaciones`, `conciertos` y `talleres360`.
+- contenido de `personas`, `catedras` (incluidos todos los cuerpos), `agrupaciones`, `conciertos` y `talleres360`.
 
 No traducido:
-- Notas (`notas`), sus categorías y sus componentes (`NoteCard`, `NotePagination`, `NoteTagNav`);
-- cuerpos largos de cátedras que aún no tienen traducción de cuerpo; caen al español canónico y quedan pendientes.
+- Notas (`notas`), sus categorías y sus componentes (`NoteCard`, `NotePagination`, `NoteTagNav`).
 
 ## Consecuencias
 
