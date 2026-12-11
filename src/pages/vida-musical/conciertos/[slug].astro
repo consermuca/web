@@ -4,6 +4,9 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PlaceholderNote from "../../../components/PlaceholderNote.astro";
 import { formatDateTime } from "../../../lib/labels";
+import { getLocalizedData, getLocalizedEntry } from "../../../i18n/content";
+import { getLocaleMeta, getLangFromUrl, localizePath, useTranslations } from "../../../i18n/utils";
+import type { Locale } from "../../../i18n/locales";
 import { ArrowUpRight, ArrowLeft, CalendarDays, MapPin, Play } from "@lucide/astro";
 
 export const getStaticPaths = (async () => {
@@ -12,36 +15,54 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { concierto } = Astro.props;
-const { Content } = await render(concierto);
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
+const dateLocale = getLocaleMeta(lang).htmlLang;
 
-const agrupaciones = await getEntries(concierto.data.agrupaciones);
-const catedras = await getEntries(concierto.data.catedras);
-const esPasado = concierto.data.fecha < new Date();
+const { Content } = await render(concierto);
+const localized = await getLocalizedEntry(concierto, "conciertos", lang);
+const data = localized.data;
+const Body = localized.Content ?? Content;
+
+const agrupaciones = await Promise.all(
+  (await getEntries(concierto.data.agrupaciones)).map(async (agrupacion) => ({
+    ...agrupacion,
+    data: await getLocalizedData(agrupacion, "agrupaciones", lang),
+  })),
+);
+const catedras = await Promise.all(
+  (await getEntries(concierto.data.catedras)).map(async (catedra) => ({
+    ...catedra,
+    data: await getLocalizedData(catedra, "catedras", lang),
+  })),
+);
+const esPasado = data.fecha < new Date();
 ---
-<BaseLayout title={concierto.data.titulo} description={`${formatDateTime(concierto.data.fecha)} — ${concierto.data.lugar}`}>
+<BaseLayout title={data.titulo} description={`${formatDateTime(data.fecha, dateLocale)} — ${data.lugar}`}>
   <article class="container-shell py-16 md:py-24">
-    <a href="/vida-musical#agenda" class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
-      <ArrowLeft size={16} aria-hidden="true" /> Volver a la agenda
+    <a href={href("/vida-musical#agenda")} class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
+      <ArrowLeft size={16} aria-hidden="true" /> {t("vida.backToAgenda")}
     </a>
 
     <header class="mt-10 max-w-3xl">
       <p class:list={["eyebrow mb-4", esPasado ? "text-muted" : "text-brand-red"]}>
-        {esPasado ? "Concierto anterior" : "Próximo concierto"}
+        {esPasado ? t("vida.previousConcert") : t("vida.upcomingConcert")}
       </p>
-      <h1 class="display-title text-5xl sm:text-6xl">{concierto.data.titulo}</h1>
+      <h1 class="display-title text-5xl sm:text-6xl">{data.titulo}</h1>
       <dl class="mt-8 flex flex-col gap-3 text-base sm:flex-row sm:gap-10">
         <div class="flex items-center gap-3">
           <CalendarDays size={20} class="shrink-0 text-brand-cyan-ink" aria-hidden="true" />
           <div>
-            <dt class="sr-only">Fecha y hora</dt>
-            <dd class="font-semibold capitalize">{formatDateTime(concierto.data.fecha)}</dd>
+            <dt class="sr-only">{t("vida.dateTime")}</dt>
+            <dd class="font-semibold capitalize">{formatDateTime(data.fecha, dateLocale)}</dd>
           </div>
         </div>
         <div class="flex items-center gap-3">
           <MapPin size={20} class="shrink-0 text-brand-cyan-ink" aria-hidden="true" />
           <div>
-            <dt class="sr-only">Lugar</dt>
-            <dd class="font-semibold">{concierto.data.lugar}</dd>
+            <dt class="sr-only">{t("vida.place")}</dt>
+            <dd class="font-semibold">{data.lugar}</dd>
           </div>
         </div>
       </dl>
@@ -50,14 +71,14 @@ const esPasado = concierto.data.fecha < new Date();
     <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
       <div>
         <section>
-          <h2 class="eyebrow text-muted">Programa</h2>
+          <h2 class="eyebrow text-muted">{t("vida.programme")}</h2>
           <div class="richtext mt-4">
-            <Content />
+            <Body />
           </div>
         </section>
-        {concierto.data.youtube && (
-          <a href={concierto.data.youtube} target="_blank" rel="noopener noreferrer" class="group mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
-            <Play size={18} aria-hidden="true" /> Ver registro en YouTube <ArrowUpRight size={15} aria-hidden="true" />
+        {data.youtube && (
+          <a href={data.youtube} target="_blank" rel="noopener noreferrer" class="group mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-6 py-3.5 text-sm font-extrabold text-white transition hover:bg-brand-red-ink">
+            <Play size={18} aria-hidden="true" /> {t("vida.watchOnYouTube")} <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         )}
         <div class="mt-10"><PlaceholderNote /></div>
@@ -66,11 +87,11 @@ const esPasado = concierto.data.fecha < new Date();
       <aside class="flex flex-col gap-8">
         {agrupaciones.length > 0 && (
           <section class="rounded-2xl border border-line bg-paper p-7">
-            <h2 class="eyebrow text-muted">Agrupaciones participantes</h2>
+            <h2 class="eyebrow text-muted">{t("vida.participatingEnsembles")}</h2>
             <ul class="mt-5 flex flex-col gap-3">
               {agrupaciones.map((agrupacion) => (
                 <li>
-                  <a href={`/vida-musical/agrupaciones/${agrupacion.id}`} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
+                  <a href={href(`/vida-musical/agrupaciones/${agrupacion.id}`)} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
                     {agrupacion.data.nombre}
                     <ArrowUpRight size={15} class="text-muted transition group-hover:text-brand-red" aria-hidden="true" />
                   </a>
@@ -81,11 +102,11 @@ const esPasado = concierto.data.fecha < new Date();
         )}
         {catedras.length > 0 && (
           <section class="rounded-2xl border border-line bg-paper p-7">
-            <h2 class="eyebrow text-muted">Cátedras involucradas</h2>
+            <h2 class="eyebrow text-muted">{t("vida.involvedChairs")}</h2>
             <ul class="mt-5 flex flex-col gap-3">
               {catedras.map((catedra) => (
                 <li>
-                  <a href={`/formacion/catedras/${catedra.id}`} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
+                  <a href={href(`/formacion/catedras/${catedra.id}`)} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
                     {catedra.data.nombre}
                     <ArrowUpRight size={15} class="text-muted transition group-hover:text-brand-red" aria-hidden="true" />
                   </a>

@@ -4,36 +4,45 @@ import { Menu, X, ArrowUpRight, ChevronDown } from "@lucide/astro";
 import logoClaro from "../assets/brand/logo-claro.png";
 import logoOscuro from "../assets/brand/logo-oscuro.png";
 import SocialLinks from "./SocialLinks.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { LOCALE_META } from "../i18n/locales";
+import { getLangFromUrl, localizePath, stripLocale, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
 
 interface NavChild { href: string; label: string; }
 interface NavItem extends NavChild { children?: NavChild[]; }
 
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
+const currentShort = LOCALE_META[lang].short;
+
 const nav: NavItem[] = [
-  { href: "/", label: "Inicio" },
-  { href: "/conservatorio", label: "El Conservatorio" },
+  { href: href("/"), label: t("nav.home") },
+  { href: href("/conservatorio"), label: t("nav.conservatorio") },
   {
-    href: "/vida-musical",
-    label: "Vida Musical",
+    href: href("/vida-musical"),
+    label: t("nav.vidaMusical"),
     children: [
-      { href: "/vida-musical#agrupaciones", label: "Agrupaciones" },
-      { href: "/vida-musical#agenda", label: "Conciertos y Agenda" },
+      { href: href("/vida-musical#agrupaciones"), label: t("nav.agrupaciones") },
+      { href: href("/vida-musical#agenda"), label: t("nav.agenda") },
     ],
   },
-  { href: "/nuestra-gente", label: "Nuestra Gente" },
+  { href: href("/nuestra-gente"), label: t("nav.nuestraGente") },
   {
-    href: "/formacion",
-    label: "Formación",
+    href: href("/formacion"),
+    label: t("nav.formacion"),
     children: [
-      { href: "/formacion#pensum", label: "Pensum académico" },
-      { href: "/formacion/consermuca-360", label: "Consermuca 360" },
-      { href: "/formacion/dictado", label: "Dictado de notas" },
-      { href: "/formacion/admision", label: "Admisión" },
+      { href: href("/formacion#pensum"), label: t("nav.pensum") },
+      { href: href("/formacion/consermuca-360"), label: t("nav.consermuca360") },
+      { href: href("/formacion/dictado"), label: t("nav.dictado") },
+      { href: href("/formacion/admision"), label: t("nav.admision") },
     ],
   },
-  { href: "/notas", label: "Notas" },
+  { href: href("/notas"), label: t("nav.notas") },
 ];
 
-const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const pathname = localizePath(lang, stripLocale(Astro.url.pathname)).replace(/\/+$/, "") || "/";
 const isCurrent = (href: string) => {
   const clean = href.split("#")[0].replace(/\/+$/, "") || "/";
   if (clean === "/") return pathname === "/";
@@ -41,12 +50,12 @@ const isCurrent = (href: string) => {
 };
 ---
 <header class="sticky top-0 z-40 border-b border-line bg-paper">
-  <div class="container-shell flex h-24 items-center justify-between gap-6">
-    <a href="/" class="flex shrink-0 items-center gap-3" aria-label="Conservatorio de Música de Carabobo, inicio">
+  <div class="container-shell flex h-24 items-center justify-between gap-4">
+    <a href={href("/")} class="flex shrink-0 items-center gap-3" aria-label={t("a11y.home")}>
       <Image id="site-logo" src={logoClaro} alt="Conservatorio de Música de Carabobo" width={480} class="h-14 w-auto md:h-20" priority />
     </a>
 
-    <nav class="hidden items-center gap-7 text-sm font-semibold lg:flex" aria-label="Navegación principal">
+    <nav class="hidden items-center gap-5 text-sm font-semibold lg:flex" aria-label={t("a11y.mainNav")}>
       {nav.map((item) => (
         <div class="group relative">
           <a
@@ -77,26 +86,35 @@ const isCurrent = (href: string) => {
       ))}
     </nav>
 
-    <a href="/formacion/admision" class="hidden shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-extrabold text-white transition hover:bg-brand-red-ink lg:inline-flex">
-      Admisión <ArrowUpRight size={15} aria-hidden="true" />
+    <details class="relative hidden lg:block">
+      <summary class="cursor-pointer list-none rounded-full border border-ink/20 px-3 py-2 text-[11px] font-extrabold uppercase tracking-wide transition hover:bg-surface [&::-webkit-details-marker]:hidden" aria-label={t("a11y.language")}>
+        {currentShort}
+      </summary>
+      <div class="absolute right-0 top-full z-20 mt-2 rounded-xl border border-line bg-paper p-2 shadow-lift">
+        <LanguageSwitcher tone="light" class="flex-col items-stretch" />
+      </div>
+    </details>
+
+    <a href={href("/formacion/admision")} class="hidden shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-extrabold text-white transition hover:bg-brand-red-ink lg:inline-flex">
+      {t("cta.admision")} <ArrowUpRight size={15} aria-hidden="true" />
     </a>
 
-    <button id="menu-open" type="button" class="rounded-full border border-ink/60 p-3 lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-panel">
+    <button id="menu-open" type="button" class="rounded-full border border-ink/60 p-3 lg:hidden" aria-label={t("a11y.openMenu")} aria-expanded="false" aria-controls="mobile-panel">
       <Menu size={20} aria-hidden="true" />
     </button>
   </div>
 </header>
 
-<div id="mobile-panel" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Menú">
+<div id="mobile-panel" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label={t("a11y.mobileNav")}>
   <div id="menu-backdrop" class="absolute inset-0 bg-ink/60"></div>
   <div class="absolute inset-y-0 right-0 flex w-[min(22rem,88vw)] translate-x-0 flex-col bg-ink text-white">
     <div class="flex items-center justify-between border-b border-white/15 px-6 py-5">
       <Image src={logoOscuro} alt="Conservatorio de Música de Carabobo" width={320} class="h-14 w-auto" loading="eager" />
-      <button id="menu-close" type="button" class="rounded-full border border-white/50 p-2.5" aria-label="Cerrar menú">
+      <button id="menu-close" type="button" class="rounded-full border border-white/50 p-2.5" aria-label={t("a11y.closeMenu")}>
         <X size={18} aria-hidden="true" />
       </button>
     </div>
-    <nav class="flex-1 overflow-y-auto px-6 py-6" aria-label="Navegación móvil">
+    <nav class="flex-1 overflow-y-auto px-6 py-6" aria-label={t("a11y.mobileNav")}>
       <ul class="flex flex-col gap-1">
         {nav.map((item) => (
           <li>
@@ -126,9 +144,10 @@ const isCurrent = (href: string) => {
       </ul>
     </nav>
     <div class="border-t border-white/15 px-6 py-5">
+      <LanguageSwitcher tone="dark" class="mb-4 justify-center" />
       <SocialLinks class="mb-5 justify-center" />
-      <a href="/formacion/admision" class="flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-5 py-3.5 text-sm font-extrabold text-ink transition hover:bg-white">
-        Admisión <ArrowUpRight size={15} aria-hidden="true" />
+      <a href={href("/formacion/admision")} class="flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-5 py-3.5 text-sm font-extrabold text-ink transition hover:bg-white">
+        {t("cta.admision")} <ArrowUpRight size={15} aria-hidden="true" />
       </a>
     </div>
   </div>

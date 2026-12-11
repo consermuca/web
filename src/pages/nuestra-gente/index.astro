@@ -4,25 +4,38 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
-import { ROLES_PERSONA } from "../../lib/labels";
+import { getRolLabel } from "../../lib/labels";
+import { getLocalizedData } from "../../i18n/content";
+import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/utils";
+import type { Locale } from "../../i18n/locales";
 import placeholder from "../../assets/personas/profile-placeholder.jpg";
 import { ArrowUpRight } from "@lucide/astro";
 
-const personas = (await getCollection("personas")).sort((a, b) => a.data.orden - b.data.orden);
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
+
+const personas = await Promise.all(
+  (await getCollection("personas"))
+    .sort((a, b) => a.data.orden - b.data.orden)
+    .map(async (persona) => ({ ...persona, data: await getLocalizedData(persona, "personas", lang) })),
+);
 const docentes = personas.filter(({ data }) => data.roles.includes("docente"));
 const equipo = personas.filter(({ data }) => data.roles.some((rol) => rol !== "docente"));
-const etiquetaRoles = (roles: string[]) => roles.map((rol) => ROLES_PERSONA[rol]).join(" · ");
+const etiquetaRoles = (roles: string[]) => roles.map((rol) => getRolLabel(rol, lang)).join(" · ");
+const fotoAlt = (persona: (typeof personas)[number]) =>
+  persona.data.fotos[0]?.alt ?? `${t("gente.photoPending")} ${persona.data.nombre}`;
 ---
 <BaseLayout
-  title="Nuestra Gente"
-  description="Claustro docente y personal del Conservatorio de Música de Carabobo."
+  title={t("gente.title")}
+  description={t("gente.description")}
 >
   <section class="bg-ink py-24 text-white md:py-32">
     <div class="container-shell">
-      <p class="eyebrow mb-4 text-brand-yellow">Comunidad</p>
-      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Las personas que hacen escuela.</h1>
+      <p class="eyebrow mb-4 text-brand-yellow">{t("gente.heroEyebrow")}</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">{t("gente.heroTitle")}</h1>
       <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
-        La excelencia del claustro docente y el compromiso del personal administrativo sostienen la formación musical del Conservatorio.
+        {t("gente.heroText")}
       </p>
     </div>
   </section>
@@ -30,13 +43,13 @@ const etiquetaRoles = (roles: string[]) => roles.map((rol) => ROLES_PERSONA[rol]
   <section class="container-shell py-24 md:py-32">
     {docentes.length > 0 && (
       <>
-        <SectionHeading eyebrow="Claustro" title="Docentes." description="Perfiles académicos y artísticos de nuestros profesores." />
+        <SectionHeading eyebrow={t("gente.facultyEyebrow")} title={t("gente.facultyTitle")} description={t("gente.facultyDescription")} />
         <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {docentes.map((persona) => (
-        <a href={`/nuestra-gente/${persona.id}`} class="group flex min-h-72 flex-col rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-1 hover:shadow-lift">
+        <a href={href(`/nuestra-gente/${persona.id}`)} class="group flex min-h-72 flex-col rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-1 hover:shadow-lift">
           <Image
             src={persona.data.fotos[0]?.src ?? placeholder}
-            alt={persona.data.fotos[0]?.alt ?? `Fotografía oficial de ${persona.data.nombre} pendiente`}
+            alt={fotoAlt(persona)}
             width={160}
             class="h-20 w-20 rounded-full object-cover"
           />
@@ -45,7 +58,7 @@ const etiquetaRoles = (roles: string[]) => roles.map((rol) => ROLES_PERSONA[rol]
           {persona.data.cargo && <p class="mt-2 text-xs font-extrabold uppercase tracking-wide text-muted">{persona.data.cargo}</p>}
           <p class="mt-4 line-clamp-3 text-sm leading-7 text-muted">{persona.data.resumen}</p>
           <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-ink transition group-hover:text-brand-red">
-            Ver perfil <ArrowUpRight size={16} aria-hidden="true" />
+            {t("common.viewProfile")} <ArrowUpRight size={16} aria-hidden="true" />
           </span>
         </a>
       ))}
@@ -55,13 +68,13 @@ const etiquetaRoles = (roles: string[]) => roles.map((rol) => ROLES_PERSONA[rol]
 
     {equipo.length > 0 && (
       <div class="mt-20">
-        <SectionHeading eyebrow="Equipo" title="Dirección y administración." />
+        <SectionHeading eyebrow={t("gente.teamEyebrow")} title={t("gente.teamTitle")} />
         <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {equipo.map((persona) => (
-            <a href={`/nuestra-gente/${persona.id}`} class="group flex flex-col rounded-2xl border border-line bg-surface p-8 transition hover:-translate-y-1 hover:shadow-lift">
+            <a href={href(`/nuestra-gente/${persona.id}`)} class="group flex flex-col rounded-2xl border border-line bg-surface p-8 transition hover:-translate-y-1 hover:shadow-lift">
               <Image
                 src={persona.data.fotos[0]?.src ?? placeholder}
-                alt={persona.data.fotos[0]?.alt ?? `Fotografía oficial de ${persona.data.nombre} pendiente`}
+                alt={fotoAlt(persona)}
                 width={112}
                 class="h-14 w-14 rounded-full object-cover"
               />
@@ -70,7 +83,7 @@ const etiquetaRoles = (roles: string[]) => roles.map((rol) => ROLES_PERSONA[rol]
               {persona.data.cargo && <p class="mt-2 text-xs font-extrabold uppercase tracking-wide text-muted">{persona.data.cargo}</p>}
               <p class="mt-3 line-clamp-2 text-sm leading-7 text-muted">{persona.data.resumen}</p>
               <span class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-extrabold transition group-hover:text-brand-red">
-                Ver perfil <ArrowUpRight size={16} aria-hidden="true" />
+                {t("common.viewProfile")} <ArrowUpRight size={16} aria-hidden="true" />
               </span>
             </a>
           ))}

@@ -1,5 +1,10 @@
 ---
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
+
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 <p class="inline-flex items-center gap-2 rounded-full border border-brand-orange/40 bg-brand-orange/10 px-4 py-2 text-xs font-bold text-brand-orange-ink" role="note">
-  <span aria-hidden="true">●</span> Contenido de demostración — pendiente de validación oficial
+  <span aria-hidden="true">●</span> {t("common.demoContent")}
 </p>

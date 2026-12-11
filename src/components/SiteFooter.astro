@@ -3,32 +3,39 @@ import { Image } from "astro:assets";
 import { ArrowUpRight } from "@lucide/astro";
 import logoOscuro from "../assets/brand/logo-oscuro.png";
 import SocialLinks from "./SocialLinks.astro";
+import LanguageSwitcher from "./LanguageSwitcher.astro";
+import { getLangFromUrl, localizePath, useTranslations } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
+
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
 
 const columns = [
   {
-    title: "Institución",
+    title: t("footer.institucion"),
     links: [
-      { href: "/conservatorio", label: "El Conservatorio" },
-      { href: "/nuestra-gente", label: "Nuestra Gente" },
-      { href: "/conservatorio#ubicacion", label: "Ubicación y contacto" },
-      { href: "/conservatorio#normativa", label: "Normativa" },
+      { href: href("/conservatorio"), label: t("nav.conservatorio") },
+      { href: href("/nuestra-gente"), label: t("nav.nuestraGente") },
+      { href: href("/conservatorio#ubicacion"), label: t("footer.ubicacion") },
+      { href: href("/conservatorio#normativa"), label: t("footer.normativa") },
     ],
   },
   {
-    title: "Formación",
+    title: t("footer.formacion"),
     links: [
-      { href: "/formacion#pensum", label: "Pensum académico" },
-      { href: "/formacion/consermuca-360", label: "Consermuca 360" },
-      { href: "/formacion/dictado", label: "Dictado de notas" },
-      { href: "/formacion/admision", label: "Admisión" },
+      { href: href("/formacion#pensum"), label: t("nav.pensum") },
+      { href: href("/formacion/consermuca-360"), label: t("nav.consermuca360") },
+      { href: href("/formacion/dictado"), label: t("nav.dictado") },
+      { href: href("/formacion/admision"), label: t("nav.admision") },
     ],
   },
   {
-    title: "Comunidad",
+    title: t("footer.comunidad"),
     links: [
-      { href: "/vida-musical", label: "Vida Musical" },
-      { href: "/vida-musical#agenda", label: "Conciertos y Agenda" },
-      { href: "/notas", label: "Notas del Conservatorio" },
+      { href: href("/vida-musical"), label: t("nav.vidaMusical") },
+      { href: href("/vida-musical#agenda"), label: t("nav.agenda") },
+      { href: href("/notas"), label: t("footer.notas") },
     ],
   },
 ];
@@ -36,11 +43,11 @@ const columns = [
 <footer class="bg-ink text-white">
   <div class="container-shell grid gap-12 py-16 md:grid-cols-[1.2fr_2fr] md:py-20">
     <div>
-      <a href="/" class="inline-block" aria-label="Conservatorio de Música de Carabobo, inicio">
+      <a href={href("/")} class="inline-block" aria-label={t("a11y.home")}>
         <Image src={logoOscuro} alt="Conservatorio de Música de Carabobo" width={480} class="h-24 w-auto" loading="lazy" />
       </a>
       <p class="mt-6 max-w-xs text-sm leading-7 text-white/55">
-        Formación musical, excelencia académica y sensibilidad artística en el estado Carabobo, Venezuela.
+        {t("footer.description")}
       </p>
       <address class="mt-6 flex max-w-xs flex-col gap-2 text-xs not-italic leading-6 text-white/55">
         <span>Av. 104-B, Urb. Santa Cecilia, casa 121-25. Valencia, Edo. Carabobo, Venezuela.</span>
@@ -52,15 +59,17 @@ const columns = [
           rel="noopener noreferrer"
           class="inline-flex w-fit items-center gap-2 font-semibold text-white/70 transition hover:text-brand-yellow"
         >
-          Cómo llegar <ArrowUpRight size={13} aria-hidden="true" />
+          {t("footer.comoLlegar")} <ArrowUpRight size={13} aria-hidden="true" />
         </a>
       </address>
       <div class="mt-6">
-        <p class="eyebrow text-white/55">Síguenos</p>
+        <p class="eyebrow text-white/55">{t("footer.siguenos")}</p>
         <SocialLinks class="mt-4" />
+        <p class="eyebrow mt-6 text-white/55">{t("footer.idioma")}</p>
+        <LanguageSwitcher tone="dark" class="mt-3" />
       </div>
     </div>
-    <nav class="grid gap-10 sm:grid-cols-3" aria-label="Navegación del pie de página">
+    <nav class="grid gap-10 sm:grid-cols-3" aria-label={t("a11y.footerNav")}>
       {columns.map((col) => (
         <div>
           <p class="eyebrow text-white/55">{col.title}</p>
@@ -80,12 +89,12 @@ const columns = [
   <div class="border-t border-white/10">
     <div class="container-shell flex flex-col justify-between gap-4 py-6 text-xs text-white/55 sm:flex-row sm:items-center">
       <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-        <p>© {new Date().getFullYear()} Conservatorio de Música de Carabobo. Todos los derechos reservados.</p>
+        <p>© {new Date().getFullYear()} Conservatorio de Música de Carabobo. {t("footer.rights")}</p>
         <span class="hidden sm:inline" aria-hidden="true">·</span>
-        <p>RIF J-307876387 · Registro MPPE R-008808</p>
+        <p>{t("footer.registro")}</p>
       </div>
-      <a href="/formacion/admision" class="inline-flex w-fit items-center gap-2 text-sm font-bold text-white/70 transition hover:text-brand-yellow">
-        Proceso de admisión <ArrowUpRight size={14} aria-hidden="true" />
+      <a href={href("/formacion/admision")} class="inline-flex w-fit items-center gap-2 text-sm font-bold text-white/70 transition hover:text-brand-yellow">
+        {t("footer.procesoAdmision")} <ArrowUpRight size={14} aria-hidden="true" />
       </a>
     </div>
   </div>

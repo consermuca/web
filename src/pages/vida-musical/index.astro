@@ -4,11 +4,28 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
-import { TIPOS_AGRUPACION, formatDateTime } from "../../lib/labels";
+import { getTipoAgrupacion, formatDateTime } from "../../lib/labels";
+import { getLocalizedData } from "../../i18n/content";
+import { getLocaleMeta, getLangFromUrl, localizePath, useTranslations } from "../../i18n/utils";
+import type { Locale } from "../../i18n/locales";
 import { ArrowUpRight, Users, CalendarDays, Clock } from "@lucide/astro";
 
-const agrupaciones = (await getCollection("agrupaciones")).sort((a, b) => a.data.orden - b.data.orden);
-const conciertos = await getCollection("conciertos");
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
+const dateLocale = getLocaleMeta(lang).htmlLang;
+
+const agrupaciones = await Promise.all(
+  (await getCollection("agrupaciones"))
+    .sort((a, b) => a.data.orden - b.data.orden)
+    .map(async (agrupacion) => ({ ...agrupacion, data: await getLocalizedData(agrupacion, "agrupaciones", lang) })),
+);
+const conciertos = await Promise.all(
+  (await getCollection("conciertos")).map(async (concierto) => ({
+    ...concierto,
+    data: await getLocalizedData(concierto, "conciertos", lang),
+  })),
+);
 const ahora = new Date();
 const proximos = conciertos
   .filter(({ data }) => data.fecha >= ahora)
@@ -18,28 +35,28 @@ const pasados = conciertos
   .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
 ---
 <BaseLayout
-  title="Vida Musical"
-  description="Agrupaciones estables, conciertos y agenda del Conservatorio de Música de Carabobo."
+  title={t("vida.title")}
+  description={t("vida.description")}
 >
   <section class="bg-ink py-24 text-white md:py-32">
     <div class="container-shell">
-      <p class="eyebrow mb-4 text-brand-yellow">Escenario</p>
-      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">La música sucede cuando la compartimos.</h1>
+      <p class="eyebrow mb-4 text-brand-yellow">{t("vida.heroEyebrow")}</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">{t("vida.heroTitle")}</h1>
       <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
-        Vitrina artística del Conservatorio: agrupaciones estables y agenda de conciertos.
+        {t("vida.heroText")}
       </p>
     </div>
   </section>
 
   <section id="agrupaciones" class="container-shell scroll-mt-24 py-24 md:py-32">
     <SectionHeading
-      eyebrow="Agrupaciones"
-      title="Nuestros elencos estables."
-      description="Orquestas, coros, ensambles y música de cámara del Conservatorio."
+      eyebrow={t("vida.ensemblesEyebrow")}
+      title={t("vida.ensemblesTitle")}
+      description={t("vida.ensemblesDescription")}
     />
     <div class="mt-14 grid gap-4 md:grid-cols-3">
       {agrupaciones.map((agrupacion) => (
-        <a href={`/vida-musical/agrupaciones/${agrupacion.id}`} class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-paper transition hover:-translate-y-1 hover:shadow-lift">
+        <a href={href(`/vida-musical/agrupaciones/${agrupacion.id}`)} class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-paper transition hover:-translate-y-1 hover:shadow-lift">
           {agrupacion.data.fotos.length > 0 ? (
             <div class="aspect-[4/3] w-full overflow-hidden bg-surface">
               <Image
@@ -56,14 +73,14 @@ const pasados = conciertos
             </div>
           )}
           <div class="flex flex-1 flex-col p-8">
-            <p class="eyebrow text-muted">{TIPOS_AGRUPACION[agrupacion.data.tipo]}</p>
+            <p class="eyebrow text-muted">{getTipoAgrupacion(agrupacion.data.tipo, lang)}</p>
             <h3 class="display-title mt-3 text-3xl leading-tight transition group-hover:text-brand-red">{agrupacion.data.nombre}</h3>
             {agrupacion.data.director && (
-              <p class="mt-2 text-xs font-extrabold uppercase tracking-wide text-muted">Dirección: {agrupacion.data.director}</p>
+              <p class="mt-2 text-xs font-extrabold uppercase tracking-wide text-muted">{t("common.directedBy")} {agrupacion.data.director}</p>
             )}
             <p class="mt-4 line-clamp-3 text-sm leading-7 text-muted">{agrupacion.data.dotacion}</p>
             <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-extrabold text-ink transition group-hover:text-brand-red">
-              Ver ficha <ArrowUpRight size={16} aria-hidden="true" />
+              {t("common.viewDetails")} <ArrowUpRight size={16} aria-hidden="true" />
             </span>
           </div>
         </a>
@@ -75,28 +92,28 @@ const pasados = conciertos
   <section id="agenda" class="scroll-mt-24 bg-surface py-24 md:py-32">
     <div class="container-shell">
       <SectionHeading
-        eyebrow="Conciertos y agenda"
-        title="Próximas presentaciones."
-        description="Fechas, lugares y programas de la temporada."
+        eyebrow={t("vida.agendaEyebrow")}
+        title={t("vida.agendaTitle")}
+        description={t("vida.agendaDescription")}
       />
       <div class="mt-14 flex flex-col gap-4">
         {proximos.length === 0 && (
           <p class="rounded-2xl border border-dashed border-line bg-paper p-8 text-sm font-semibold text-muted">
-            No hay conciertos programados por ahora. La agenda se actualizará con la programación oficial.
+            {t("vida.noConcerts")}
           </p>
         )}
         {proximos.map((concierto) => (
-          <a href={`/vida-musical/conciertos/${concierto.id}`} class="group flex flex-col justify-between gap-4 rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-0.5 hover:shadow-lift sm:flex-row sm:items-center">
+          <a href={href(`/vida-musical/conciertos/${concierto.id}`)} class="group flex flex-col justify-between gap-4 rounded-2xl border border-line bg-paper p-8 transition hover:-translate-y-0.5 hover:shadow-lift sm:flex-row sm:items-center">
             <div class="flex items-start gap-5">
               <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-red text-white"><CalendarDays size={22} aria-hidden="true" /></span>
               <div>
                 <h3 class="display-title text-2xl leading-tight transition group-hover:text-brand-red sm:text-3xl">{concierto.data.titulo}</h3>
-                <p class="mt-2 text-sm font-semibold capitalize">{formatDateTime(concierto.data.fecha)}</p>
+                <p class="mt-2 text-sm font-semibold capitalize">{formatDateTime(concierto.data.fecha, dateLocale)}</p>
                 <p class="mt-1 text-sm text-muted">{concierto.data.lugar}</p>
               </div>
             </div>
             <span class="inline-flex shrink-0 items-center gap-2 text-sm font-extrabold transition group-hover:text-brand-red">
-              Ver detalles <ArrowUpRight size={16} aria-hidden="true" />
+              {t("common.viewDetails")} <ArrowUpRight size={16} aria-hidden="true" />
             </span>
           </a>
         ))}
@@ -104,13 +121,13 @@ const pasados = conciertos
 
       {pasados.length > 0 && (
         <div class="mt-20">
-          <p class="eyebrow mb-8 flex items-center gap-2 text-muted"><Clock size={16} aria-hidden="true" /> Conciertos anteriores</p>
+          <p class="eyebrow mb-8 flex items-center gap-2 text-muted"><Clock size={16} aria-hidden="true" /> {t("vida.previousConcerts")}</p>
           <ul class="grid gap-4 md:grid-cols-2">
             {pasados.map((concierto) => (
               <li>
-                <a href={`/vida-musical/conciertos/${concierto.id}`} class="group block rounded-2xl border border-line bg-paper p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
+                <a href={href(`/vida-musical/conciertos/${concierto.id}`)} class="group block rounded-2xl border border-line bg-paper p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
                   <h4 class="display-title text-xl leading-tight transition group-hover:text-brand-red">{concierto.data.titulo}</h4>
-                  <p class="mt-2 text-xs font-semibold capitalize text-muted">{formatDateTime(concierto.data.fecha)}</p>
+                  <p class="mt-2 text-xs font-semibold capitalize text-muted">{formatDateTime(concierto.data.fecha, dateLocale)}</p>
                 </a>
               </li>
             ))}

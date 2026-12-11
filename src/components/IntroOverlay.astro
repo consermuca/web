@@ -1,13 +1,22 @@
 ---
 import { Image } from "astro:assets";
 import logoOscuro from "../assets/brand/logo-oscuro.png";
+import type { Locale } from "../i18n/locales";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const t = useTranslations(locale);
 ---
 <div
   id="intro"
   class="intro"
   role="button"
   tabindex="-1"
-  aria-label="Entrar al sitio del Conservatorio de Música de Carabobo"
+  aria-label={t("intro.aria")}
   aria-hidden="true"
 >
   <div class="intro__content">
@@ -19,7 +28,7 @@ import logoOscuro from "../assets/brand/logo-oscuro.png";
       width={640}
       priority
     />
-    <p class="intro__hint">Haz clic para entrar</p>
+    <p class="intro__hint">{t("intro.hint")}</p>
   </div>
   <audio id="intro-audio" src="/audio/intro-violin.mp3" preload="none"></audio>
 </div>

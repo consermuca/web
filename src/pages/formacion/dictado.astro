@@ -2,17 +2,22 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NoteDictation from "../../components/note-dictation/NoteDictation.tsx";
 import SectionHeading from "../../components/SectionHeading.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import type { Locale } from "../../i18n/locales";
 import { ArrowUpRight, Globe, Smartphone } from "@lucide/astro";
+
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 
 const paginasWeb = [
   {
     nombre: "Teoria.com",
-    descripcion: "Ejercicios de teoría musical.",
+    descripcion: t("dictado.resourceTeoria"),
     url: "https://www.teoria.com/es/ejercicios/",
   },
   {
     nombre: "LANDR Blog",
-    descripcion: "Teoría musical.",
+    descripcion: t("dictado.resourceLandr"),
     url: "https://blog.landr.com/es/teoria-musical/",
   },
 ];
@@ -36,15 +41,15 @@ const aplicaciones = [
 ];
 ---
 <BaseLayout
-  title="Dictado de notas"
-  description="Dictado de notas y recursos de estudio para estudiantes del Conservatorio de Música de Carabobo."
+  title={t("dictado.title")}
+  description={t("dictado.description")}
 >
   <section class="bg-ink py-24 text-white md:py-32">
     <div class="container-shell">
-      <p class="eyebrow mb-4 text-brand-yellow">Práctica auditiva</p>
-      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">Dictado de notas.</h1>
+      <p class="eyebrow mb-4 text-brand-yellow">{t("dictado.heroEyebrow")}</p>
+      <h1 class="display-title max-w-3xl text-5xl sm:text-7xl">{t("dictado.heroTitle")}</h1>
       <p class="mt-8 max-w-xl text-base leading-8 text-white/70">
-        Escucha una nota aislada y reconoce su nombre. Practica con una progresión de dificultad creciente o elige las notas que necesites reforzar.
+        {t("dictado.heroText")}
       </p>
     </div>
   </section>
@@ -52,18 +57,18 @@ const aplicaciones = [
   <section class="container-shell py-16 md:py-24">
     <noscript>
       <p class="mb-8 rounded-2xl border border-line bg-paper p-6 text-sm leading-7 text-muted">
-        El dictado interactivo necesita JavaScript y audio activado en el navegador.
+        {t("dictado.noscript")}
       </p>
     </noscript>
     <div class="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)] lg:items-start">
-      <NoteDictation client:load />
+      <NoteDictation client:load locale={lang} />
       <aside class="rounded-3xl border border-line bg-surface p-6">
-        <p class="eyebrow text-brand-cyan-ink">Cómo practicar</p>
+        <p class="eyebrow text-brand-cyan-ink">{t("dictado.practiceEyebrow")}</p>
         <ul class="mt-4 space-y-3 text-sm leading-6 text-muted">
-          <li>Activa el audio con el botón «Comenzar dictado».</li>
-          <li>Escucha la nota las veces que necesites antes de responder.</li>
-          <li>La octava no importa: identifica la clase de altura y su enarmonía.</li>
-          <li>En modo progresivo, cinco aciertos seguidos desbloquean una nota nueva.</li>
+          <li>{t("dictado.practiceItem1")}</li>
+          <li>{t("dictado.practiceItem2")}</li>
+          <li>{t("dictado.practiceItem3")}</li>
+          <li>{t("dictado.practiceItem4")}</li>
         </ul>
       </aside>
     </div>
@@ -71,9 +76,9 @@ const aplicaciones = [
 
   <section class="container-shell pb-24 md:pb-32">
     <SectionHeading
-      eyebrow="Recursos"
-      title="Otros recursos de estudio."
-      description="Kit de apoyo para estudiar en casa: páginas web y aplicaciones recomendadas para complementar tu práctica."
+      eyebrow={t("dictado.resourcesEyebrow")}
+      title={t("dictado.resourcesTitle")}
+      description={t("dictado.resourcesDescription")}
     />
     <div class="mt-10 grid gap-6 md:grid-cols-2">
       <article class="rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-8">
@@ -81,9 +86,9 @@ const aplicaciones = [
           <span class="grid h-11 w-11 place-items-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink">
             <Globe size={20} aria-hidden="true" />
           </span>
-          <h3 class="display-title text-3xl">Páginas web</h3>
+          <h3 class="display-title text-3xl">{t("dictado.websitesTitle")}</h3>
         </div>
-        <p class="mt-4 text-sm leading-7 text-muted">Páginas que pueden ayudarte a estudiar y alcanzar tus objetivos.</p>
+        <p class="mt-4 text-sm leading-7 text-muted">{t("dictado.websitesText")}</p>
         <ul class="mt-4">
           {paginasWeb.map((pagina) => (
             <li class="border-t border-line first:border-t-0">
@@ -109,9 +114,9 @@ const aplicaciones = [
           <span class="grid h-11 w-11 place-items-center rounded-full bg-brand-orange/10 text-brand-orange-ink">
             <Smartphone size={20} aria-hidden="true" />
           </span>
-          <h3 class="display-title text-3xl">Aplicaciones móviles</h3>
+          <h3 class="display-title text-3xl">{t("dictado.appsTitle")}</h3>
         </div>
-        <p class="mt-4 text-sm leading-7 text-muted">Aplicaciones de entrenamiento auditivo para practicar desde el teléfono.</p>
+        <p class="mt-4 text-sm leading-7 text-muted">{t("dictado.appsText")}</p>
         <ul class="mt-4">
           {aplicaciones.map((app) => (
             <li class="border-t border-line first:border-t-0">
@@ -130,7 +135,7 @@ const aplicaciones = [
             </li>
           ))}
         </ul>
-        <p class="mt-4 text-xs text-muted">Disponibles en Google Play.</p>
+        <p class="mt-4 text-xs text-muted">{t("dictado.appsAvailable")}</p>
       </article>
     </div>
   </section>

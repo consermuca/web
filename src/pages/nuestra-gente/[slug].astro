@@ -5,7 +5,10 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PlaceholderNote from "../../components/PlaceholderNote.astro";
 import ImageLightbox from "../../components/ImageLightbox.astro";
-import { ROLES_PERSONA } from "../../lib/labels";
+import { getRolLabel } from "../../lib/labels";
+import { getLocalizedData, getLocalizedEntry } from "../../i18n/content";
+import { getLangFromUrl, localizePath, useTranslations } from "../../i18n/utils";
+import type { Locale } from "../../i18n/locales";
 import placeholder from "../../assets/personas/profile-placeholder.jpg";
 import { ArrowUpRight, ArrowLeft, Link2, Play } from "@lucide/astro";
 
@@ -15,46 +18,59 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { persona } = Astro.props;
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const href = (path: string) => localizePath(lang, path);
+
 const { Content } = await render(persona);
-const catedras = await getEntries(persona.data.catedras);
-const etiquetaRoles = persona.data.roles.map((rol) => ROLES_PERSONA[rol]).join(" · ");
+const localized = await getLocalizedEntry(persona, "personas", lang);
+const data = localized.data;
+const Body = localized.Content ?? Content;
+const catedras = await Promise.all(
+  (await getEntries(persona.data.catedras)).map(async (catedra) => ({
+    ...catedra,
+    data: await getLocalizedData(catedra, "catedras", lang),
+  })),
+);
+const etiquetaRoles = data.roles.map((rol) => getRolLabel(rol, lang)).join(" · ");
+const fotoAlt = data.fotos[0]?.alt ?? `${t("gente.photoPending")} ${data.nombre}`;
 ---
-<BaseLayout title={persona.data.nombre} description={persona.data.resumen}>
+<BaseLayout title={data.nombre} description={data.resumen}>
   <article class="container-shell py-16 md:py-24">
-    <a href="/nuestra-gente" class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
-      <ArrowLeft size={16} aria-hidden="true" /> Volver a Nuestra Gente
+    <a href={href("/nuestra-gente")} class="inline-flex items-center gap-2 text-sm font-bold text-muted transition hover:text-brand-red">
+      <ArrowLeft size={16} aria-hidden="true" /> {t("gente.back")}
     </a>
 
     <header class="mt-10 flex flex-col gap-8 sm:flex-row sm:items-center">
-      {persona.data.fotos[0] ? (
+      {data.fotos[0] ? (
         <ImageLightbox
-          src={persona.data.fotos[0].src}
-          alt={persona.data.fotos[0].alt}
+          src={data.fotos[0].src}
+          alt={fotoAlt}
           thumbClass="h-32 w-32 rounded-full object-cover"
         />
       ) : (
         <Image
           src={placeholder}
-          alt={`Fotografía oficial de ${persona.data.nombre} pendiente`}
+          alt={fotoAlt}
           width={256}
           class="h-32 w-32 shrink-0 rounded-full object-cover"
         />
       )}
       <div>
         <p class="eyebrow mb-3 text-brand-cyan-ink">{etiquetaRoles}</p>
-        <h1 class="display-title text-4xl sm:text-6xl">{persona.data.nombre}</h1>
-        {persona.data.cargo && <p class="mt-3 text-sm font-extrabold uppercase tracking-wide text-muted">{persona.data.cargo}</p>}
+        <h1 class="display-title text-4xl sm:text-6xl">{data.nombre}</h1>
+        {data.cargo && <p class="mt-3 text-sm font-extrabold uppercase tracking-wide text-muted">{data.cargo}</p>}
       </div>
     </header>
 
     <div class="mt-14 grid gap-12 lg:grid-cols-[2fr_1fr]">
       <div>
         <section>
-          <h2 class="eyebrow text-muted">Trayectoria</h2>
-          <p class="mt-4 text-base leading-8 text-ink/80">{persona.data.resumen}</p>
+          <h2 class="eyebrow text-muted">{t("gente.career")}</h2>
+          <p class="mt-4 text-base leading-8 text-ink/80">{data.resumen}</p>
         </section>
         <section class="richtext mt-10">
-          <Content />
+          <Body />
         </section>
         <div class="mt-10"><PlaceholderNote /></div>
       </div>
@@ -62,11 +78,11 @@ const etiquetaRoles = persona.data.roles.map((rol) => ROLES_PERSONA[rol]).join("
       <aside class="flex flex-col gap-8">
         {catedras.length > 0 && (
           <section class="rounded-2xl border border-line bg-paper p-7">
-            <h2 class="eyebrow text-muted">Cátedras que imparte</h2>
+            <h2 class="eyebrow text-muted">{t("gente.chairsTaught")}</h2>
             <ul class="mt-5 flex flex-col gap-3">
               {catedras.map((catedra) => (
                 <li>
-                  <a href={`/formacion/catedras/${catedra.id}`} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
+                  <a href={href(`/formacion/catedras/${catedra.id}`)} class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-yellow/30">
                     {catedra.data.nombre}
                     <ArrowUpRight size={15} class="text-muted transition group-hover:text-brand-red" aria-hidden="true" />
                   </a>
@@ -76,11 +92,11 @@ const etiquetaRoles = persona.data.roles.map((rol) => ROLES_PERSONA[rol]).join("
           </section>
         )}
 
-        {persona.data.redes.length > 0 && (
+        {data.redes.length > 0 && (
           <section class="rounded-2xl border border-line bg-paper p-7">
-            <h2 class="eyebrow flex items-center gap-2 text-muted"><Link2 size={16} aria-hidden="true" /> Redes profesionales</h2>
+            <h2 class="eyebrow flex items-center gap-2 text-muted"><Link2 size={16} aria-hidden="true" /> {t("gente.professionalLinks")}</h2>
             <ul class="mt-5 flex flex-col gap-3">
-              {persona.data.redes.map((red) => (
+              {data.redes.map((red) => (
                 <li>
                   <a href={red.url} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-red-ink hover:text-white">
                     {red.etiqueta}
@@ -92,11 +108,11 @@ const etiquetaRoles = persona.data.roles.map((rol) => ROLES_PERSONA[rol]).join("
           </section>
         )}
 
-        {persona.data.videos.length > 0 && (
+        {data.videos.length > 0 && (
           <section class="rounded-2xl border border-line bg-paper p-7">
-            <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> Videos de ejecución</h2>
+            <h2 class="eyebrow flex items-center gap-2 text-muted"><Play size={16} aria-hidden="true" /> {t("gente.performanceVideos")}</h2>
             <ul class="mt-5 flex flex-col gap-3">
-              {persona.data.videos.map((video) => (
+              {data.videos.map((video) => (
                 <li>
                   <a href={video.url} target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-bold transition hover:bg-brand-red-ink hover:text-white">
                     {video.titulo}
@@ -110,11 +126,11 @@ const etiquetaRoles = persona.data.roles.map((rol) => ROLES_PERSONA[rol]).join("
       </aside>
     </div>
 
-    {persona.data.fotos.length > 1 && (
+    {data.fotos.length > 1 && (
       <section class="mt-16">
-        <h2 class="eyebrow text-muted">Galería</h2>
+        <h2 class="eyebrow text-muted">{t("common.gallery")}</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {persona.data.fotos.slice(1).map((foto) => (
+          {data.fotos.slice(1).map((foto) => (
             <Image src={foto.src} alt={foto.alt} width={640} class="aspect-square w-full rounded-2xl object-cover" />
           ))}
         </div>

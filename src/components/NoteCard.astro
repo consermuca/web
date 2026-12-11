@@ -3,6 +3,9 @@ import type { CollectionEntry } from "astro:content";
 import { Picture } from "astro:assets";
 import { ArrowUpRight } from "@lucide/astro";
 import { CATEGORIES, formatDate } from "../lib/labels";
+import { LOCALE_META } from "../i18n/locales";
+import { getLangFromUrl, localizePath } from "../i18n/utils";
+import type { Locale } from "../i18n/locales";
 
 interface Props {
   entry: CollectionEntry<"notas">;
@@ -10,6 +13,8 @@ interface Props {
 }
 
 const { entry, priority = false } = Astro.props;
+const lang = (Astro.currentLocale as Locale | undefined) ?? getLangFromUrl(Astro.url);
+const href = (path: string) => localizePath(lang, path);
 const category = CATEGORIES[entry.data.category] ?? CATEGORIES.blog;
 const imagen = entry.data.imagen;
 ---
@@ -40,10 +45,10 @@ const imagen = entry.data.imagen;
       <span class:list={["h-2 w-2 rounded-full", category.dot]} aria-hidden="true"></span>
       {category.label}
       <span aria-hidden="true">·</span>
-      <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+      <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, LOCALE_META[lang].htmlLang)}</time>
     </div>
     <h3 class="display-title mt-4 text-3xl leading-tight">
-      <a href={`/notas/${entry.id}`} class="transition group-hover:text-brand-red">
+      <a href={href(`/notas/${entry.id}`)} class="transition group-hover:text-brand-red">
         {entry.data.title}
         <span class="absolute inset-0" aria-hidden="true"></span>
       </a>

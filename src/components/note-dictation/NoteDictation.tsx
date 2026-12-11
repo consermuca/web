@@ -2,6 +2,8 @@ import { For, Show, createMemo, createSignal, onCleanup, onMount } from "solid-j
 import { noteAudio } from "../../lib/note-dictation/audio";
 import { getNextNoteToUnlock, getProgressionPool, generateChallenge, MAX_LEVEL, PROGRESSION_SEQUENCE, type Challenge } from "../../lib/note-dictation/generator";
 import { PITCH_CLASS_BUTTONS, canonicalNoteForChroma, chromasForNotes, chromaOf, noteLabel } from "../../lib/note-dictation/notes";
+import { ui, type UIKey } from "../../i18n/ui";
+import { DEFAULT_LOCALE, type Locale } from "../../i18n/locales";
 
 type Mode = "progressive" | "custom";
 type View = "config" | "game";
@@ -55,7 +57,8 @@ function ArrowRightIcon() {
   );
 }
 
-export default function NoteDictation() {
+export default function NoteDictation({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
+  const t = (key: UIKey) => ui[locale][key] ?? ui.es[key] ?? key;
   const [view, setView] = createSignal<View>("config");
   const [mode, setMode] = createSignal<Mode>("progressive");
   const [selectedChromas, setSelectedChromas] = createSignal<number[]>([0, 2]);
@@ -86,19 +89,19 @@ export default function NoteDictation() {
   const nextNote = createMemo(() => getNextNoteToUnlock(unlockedCount()));
   const nextNoteLabel = createMemo(() => {
     const note = nextNote();
-    return note ? noteLabel(note) : "Nivel máximo";
+    return note ? noteLabel(note) : t("dictado.maxLevelShort");
   });
 
   const feedbackText = createMemo(() => {
     const current = challenge();
     if (!current || !revealed()) return "";
-    return `Era ${noteLabel(current.note)}.`;
+    return `${t("dictado.wasNote")} ${noteLabel(current.note)}.`;
   });
 
   onMount(() => {
     const supported = noteAudio.supported;
     setAudioSupported(supported);
-    if (!supported) setAudioError("Tu navegador no permite reproducir audio.");
+    if (!supported) setAudioError(t("dictado.audioBrowserError"));
   });
   onCleanup(() => noteAudio.stop());
 
@@ -118,7 +121,7 @@ export default function NoteDictation() {
       noteAudio.play(current.note);
       setAudioError("");
     } catch {
-      setAudioError("No se pudo reproducir el audio. Revisa los permisos del navegador.");
+      setAudioError(t("dictado.audioPlayError"));
     }
   };
 
@@ -135,7 +138,7 @@ export default function NoteDictation() {
       noteAudio.play(next.note);
       setAudioError("");
     } catch {
-      setAudioError("No se pudo reproducir el audio. Revisa los permisos del navegador.");
+      setAudioError(t("dictado.audioPlayError"));
     }
     queueMicrotask(() => firstAnswerButton?.focus());
   };
@@ -144,13 +147,13 @@ export default function NoteDictation() {
     setAudioError("");
     if (!noteAudio.supported) {
       setAudioSupported(false);
-      setAudioError("Tu navegador no permite reproducir audio.");
+      setAudioError(t("dictado.audioBrowserError"));
       return;
     }
     try {
       await noteAudio.unlock();
     } catch {
-      setAudioError("No se pudo activar el audio. Pulsa de nuevo o revisa los permisos.");
+      setAudioError(t("dictado.audioActivateError"));
       return;
     }
     setUnlockedCount(2);
@@ -175,9 +178,9 @@ export default function NoteDictation() {
           if (nextUnlocked > unlockedCount()) {
             setUnlockedCount(nextUnlocked);
             const unlockedNote = PROGRESSION_SEQUENCE[nextUnlocked - 1];
-            if (unlockedNote) setAnnouncement(`Nueva nota desbloqueada: ${noteLabel(unlockedNote)}.`);
+            if (unlockedNote) setAnnouncement(`${t("dictado.newNoteUnlocked")} ${noteLabel(unlockedNote)}.`);
           } else {
-            setAnnouncement("Nivel máximo alcanzado.");
+            setAnnouncement(t("dictado.maxLevel"));
           }
           setStreak(0);
         } else {
@@ -225,21 +228,21 @@ export default function NoteDictation() {
   function Config() {
     return (
       <div class="rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-8">
-        <p class="eyebrow text-brand-cyan-ink">Práctica auditiva</p>
-        <h2 class="display-title mt-3 text-4xl">Escucha. Reconoce. Avanza.</h2>
+        <p class="eyebrow text-brand-cyan-ink">{t("dictado.configEyebrow")}</p>
+        <h2 class="display-title mt-3 text-4xl">{t("dictado.configTitle")}</h2>
         <p class="mt-3 max-w-2xl text-sm leading-7 text-muted">
-          Se reproduce una nota aislada y eliges su nombre. La octava no cuenta: lo importante es identificar la clase de altura, incluidas las enarmonías.
+          {t("dictado.configText")}
         </p>
 
-        <div class="mt-8 grid gap-3 sm:grid-cols-2" role="group" aria-label="Modo de dictado">
+        <div class="mt-8 grid gap-3 sm:grid-cols-2" role="group" aria-label={t("dictado.modeGroup")}>
           <button
             type="button"
             aria-pressed={mode() === "progressive"}
             onClick={() => setMode("progressive")}
             class={`rounded-2xl border-2 p-4 text-left transition ${mode() === "progressive" ? "border-ink bg-ink text-white" : "border-line bg-paper text-ink hover:bg-surface"}`}
           >
-            <span class="block text-sm font-extrabold">Progresivo</span>
-            <span class="mt-1 block text-xs opacity-70">Desbloquea notas nuevas con rachas de aciertos.</span>
+            <span class="block text-sm font-extrabold">{t("dictado.modeProgressive")}</span>
+            <span class="mt-1 block text-xs opacity-70">{t("dictado.modeProgressiveHint")}</span>
           </button>
           <button
             type="button"
@@ -247,23 +250,21 @@ export default function NoteDictation() {
             onClick={() => setMode("custom")}
             class={`rounded-2xl border-2 p-4 text-left transition ${mode() === "custom" ? "border-ink bg-ink text-white" : "border-line bg-paper text-ink hover:bg-surface"}`}
           >
-            <span class="block text-sm font-extrabold">Personalizado</span>
-            <span class="mt-1 block text-xs opacity-70">Elige las notas que quieres practicar.</span>
+            <span class="block text-sm font-extrabold">{t("dictado.modeCustom")}</span>
+            <span class="mt-1 block text-xs opacity-70">{t("dictado.modeCustomHint")}</span>
           </button>
         </div>
 
         <Show when={mode() === "progressive"}>
           <div class="mt-6 rounded-2xl border border-line bg-surface p-5">
-            <p class="text-sm leading-7 text-ink/80">
-              Empiezas con <strong>Do</strong> y <strong>Re</strong>. Cada <strong>5 aciertos seguidos</strong> desbloqueas una nota nueva. Un error reinicia la racha.
-            </p>
-            <p class="mt-2 text-xs text-muted">Próxima nota en la progresión: {noteLabel(getNextNoteToUnlock(2) ?? "E4")}.</p>
+            <p class="text-sm leading-7 text-ink/80">{t("dictado.progressiveExplain")}</p>
+            <p class="mt-2 text-xs text-muted">{t("dictado.nextInProgression")} {noteLabel(getNextNoteToUnlock(2) ?? "E4")}.</p>
           </div>
         </Show>
 
         <Show when={mode() === "custom"}>
           <div class="mt-6">
-            <p class="text-sm font-bold">Selecciona al menos 2 notas</p>
+            <p class="text-sm font-bold">{t("dictado.selectAtLeastTwo")}</p>
             <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
               <For each={PITCH_CLASS_BUTTONS}>
                 {(button) => (
@@ -279,7 +280,7 @@ export default function NoteDictation() {
                 )}
               </For>
             </div>
-            <p class="mt-3 text-xs text-muted">{selectedChromas().length} notas seleccionadas</p>
+            <p class="mt-3 text-xs text-muted">{selectedChromas().length} {t("dictado.notesSelected")}</p>
           </div>
         </Show>
 
@@ -296,9 +297,9 @@ export default function NoteDictation() {
           disabled={!audioSupported() || (mode() === "custom" && selectedChromas().length < 2)}
           class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
-          Comenzar dictado <ArrowRightIcon />
+          {t("dictado.start")} <ArrowRightIcon />
         </button>
-        <p class="mt-3 text-xs text-muted">El audio se activa al comenzar.</p>
+        <p class="mt-3 text-xs text-muted">{t("dictado.audioActivates")}</p>
       </div>
     );
   }
@@ -308,19 +309,19 @@ export default function NoteDictation() {
       <div class="rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <button type="button" onClick={backToConfig} class="rounded-full border border-ink/20 px-4 py-2 text-xs font-extrabold transition hover:bg-surface">
-            Cambiar modo
+            {t("dictado.changeMode")}
           </button>
           <div class="text-right">
-            <p class="eyebrow text-muted">{mode() === "progressive" ? `Nivel ${unlockedCount() - 1}` : "Personalizado"}</p>
+            <p class="eyebrow text-muted">{mode() === "progressive" ? `${t("dictado.level")} ${unlockedCount() - 1}` : t("dictado.custom")}</p>
             <p class="mt-1 text-sm font-bold">
-              {mode() === "progressive" ? `Próxima nota: ${nextNoteLabel()}` : `${selectedChromas().length} notas activas`}
+              {mode() === "progressive" ? `${t("dictado.nextNote")} ${nextNoteLabel()}` : `${selectedChromas().length} ${t("dictado.activeNotes")}`}
             </p>
           </div>
         </div>
 
         <Show when={mode() === "progressive"}>
           <div class="mt-6 flex items-center gap-3">
-            <p class="text-xs font-extrabold uppercase tracking-widest text-muted">Racha</p>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-muted">{t("dictado.streak")}</p>
             <div class="flex flex-1 gap-1.5">
               <For each={Array.from({ length: STREAK_GOAL }, (_, index) => index)}>
                 {(index) => (
@@ -336,13 +337,13 @@ export default function NoteDictation() {
           <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-cyan/10 text-brand-cyan-ink">
             <EarIcon />
           </div>
-          <p class="mt-4 text-sm text-muted">Escucha la nota y elige su nombre.</p>
+          <p class="mt-4 text-sm text-muted">{t("dictado.listenPrompt")}</p>
           <button
             type="button"
             onClick={playCurrent}
             class="mt-4 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-extrabold text-white transition hover:bg-brand-red-ink"
           >
-            <RepeatIcon /> Oír de nuevo
+            <RepeatIcon /> {t("dictado.hearAgain")}
           </button>
         </div>
 
@@ -351,7 +352,7 @@ export default function NoteDictation() {
             <div class={`rounded-2xl border-2 px-5 py-4 ${feedback() === "correct" ? "border-brand-green-ink bg-brand-green/10 text-brand-green-ink" : "border-brand-red-ink bg-brand-red/10 text-brand-red-ink"}`}>
               <p class="flex items-center gap-2 text-sm font-extrabold">
                 {feedback() === "correct" ? <CheckIcon /> : <XIcon />}
-                {feedback() === "correct" ? "Correcto" : "Incorrecto"}
+                {feedback() === "correct" ? t("dictado.correct") : t("dictado.incorrect")}
               </p>
               <p class="mt-1 text-sm">{feedbackText()}</p>
               <Show when={announcement()}>
@@ -361,7 +362,7 @@ export default function NoteDictation() {
           </Show>
         </div>
 
-        <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-muted">Elige entre las notas activas</p>
+        <p class="mt-5 text-xs font-extrabold uppercase tracking-widest text-muted">{t("dictado.chooseActiveNotes")}</p>
         <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
           <For each={answerOptions()}>
             {(button, index) => (
@@ -387,7 +388,7 @@ export default function NoteDictation() {
             onClick={nextChallenge}
             class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-sm font-extrabold text-white transition hover:bg-brand-red-ink"
           >
-            Siguiente nota <ArrowRightIcon />
+            {t("dictado.nextNoteButton")} <ArrowRightIcon />
           </button>
         </Show>
 
