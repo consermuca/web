@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import MapEmbed from "../components/MapEmbed.astro";
+import SocialLinks from "../components/SocialLinks.astro";
 import { Landmark, Compass, Sparkles, Clock, Network, FileText, MapPin, Phone, Mail, ArrowUpRight } from "@lucide/astro";
 
 const valores = [
@@ -199,7 +200,11 @@ const valores = [
             <span>Lunes a viernes, 9:00 a 17:00 (según programa y nivel).<br />Sábados, 8:00 a 15:00.</span>
           </p>
         </address>
-        <a href="/formacion/admision" class="mt-8 inline-flex items-center gap-3 rounded-full bg-brand-yellow px-6 py-4 text-sm font-extrabold text-ink transition hover:bg-white">
+        <div class="mt-8">
+          <p class="eyebrow text-brand-yellow">Síguenos</p>
+          <SocialLinks class="mt-4" />
+        </div>
+        <a href="/formacion/admision" class="mt-10 inline-flex items-center gap-3 rounded-full bg-brand-yellow px-6 py-4 text-sm font-extrabold text-ink transition hover:bg-white">
           Proceso de admisión <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>

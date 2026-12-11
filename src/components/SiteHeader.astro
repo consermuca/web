@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { Menu, X, ArrowUpRight, ChevronDown } from "@lucide/astro";
 import logoClaro from "../assets/brand/logo-claro.png";
 import logoOscuro from "../assets/brand/logo-oscuro.png";
+import SocialLinks from "./SocialLinks.astro";
 
 interface NavChild { href: string; label: string; }
 interface NavItem extends NavChild { children?: NavChild[]; }
@@ -125,6 +126,7 @@ const isCurrent = (href: string) => {
       </ul>
     </nav>
     <div class="border-t border-white/15 px-6 py-5">
+      <SocialLinks class="mb-5 justify-center" />
       <a href="/formacion/admision" class="flex items-center justify-center gap-2 rounded-full bg-brand-yellow px-5 py-3.5 text-sm font-extrabold text-ink transition hover:bg-white">
         Admisión <ArrowUpRight size={15} aria-hidden="true" />
       </a>
